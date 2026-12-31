@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101331">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Crie uma sala, compartilhe o código e jogue com seus amigos no Hub de Jogos.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
+  <title>Hub de Jogos · Entrar</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/controle.svg">
+  <link rel="preload" href="./assets/arcade.webp" as="image">
+  <link rel="preload" href="./assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js?v=031" type="module"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1.5A5.5 5.5 0 0 1 10 14h4a5.5 5.5 0 0 1 5.5 5.5V21"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 15v2"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="hide" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5.5A10.2 10.2 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.5 4.5M15.5 18.3A10.3 10.3 0 0 1 12 19C5.5 19 2 12 2 12a17 17 0 0 1 3.5-4.5M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-5.5-.5 4-4a4.25 4.25 0 0 1 6 6l-4 4m-1-1-4 4-1 1a4.25 4.25 0 0 1-6-6l4-4" /></symbol>
+    <symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6M16 5a3.3 3.3 0 0 1 0 6.5M18 14c2.5 1 4 3 4 6"/></symbol>
+    <symbol id="at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v6a2.5 2.5 0 0 0 5 0v-2a9 9 0 1 0-5 8"/></symbol>
+    <symbol id="keypad" viewBox="0 0 24 24"><path d="m10 3-4 18M18 3l-4 18M4 8h17M3 16h17"/></symbol>
+  </svg>
+  <div class="scene" aria-hidden="true"></div>
+  <main>
+    <article class="panel" id="panel">
+      <header>
+        <div class="logo"><img src="./assets/controle.svg" width="61" height="44" alt=""><h1>Hub de <span>Jogos</span></h1></div>
+        <button type="button" class="quiet small" id="logout" hidden>Sair da conta</button>
+        <button type="button" class="quiet small" id="leave" hidden>Sair da sala</button>
+      </header>
+      <section id="auth" aria-label="Acesso">
+        <p class="tagline">Entre para jogar com seus amigos.</p>
+        <p id="inviteNotice" class="invite" hidden></p>
+        <div class="tabs" role="group" aria-label="Tipo de acesso">
+          <button type="button" id="loginTab" aria-pressed="true">Entrar</button>
+          <button type="button" id="registerTab" aria-pressed="false">Criar conta</button>
+        </div>
+        <form id="credentials" method="post">
+          <div class="field">
+            <label for="username">Usuário</label>
+            <div class="input"><svg aria-hidden="true"><use href="#user"/></svg>
+              <input id="username" name="username" required maxlength="20" autocomplete="username" autocorrect="off" enterkeyhint="next" autocapitalize="none" placeholder="Seu usuário" spellcheck="false">
+            </div>
+          </div>
+          <div class="field" id="nameField" hidden>
+            <label for="name">Nome de exibição <span class="optional">(opcional)</span></label>
+            <div class="input"><svg aria-hidden="true"><use href="#at"/></svg>
+              <input id="name" name="nickname" maxlength="24" autocomplete="nickname" enterkeyhint="next" placeholder="Como vão te chamar?">
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Senha <span class="optional">· 3 dígitos</span></label>
+            <div class="input"><svg aria-hidden="true"><use href="#lock"/></svg>
+              <input type="password" id="password" name="password" required inputmode="numeric" pattern="[0-9]{3}" minlength="3" maxlength="3" autocomplete="current-password" enterkeyhint="go" placeholder="3 dígitos" title="Use exatamente 3 números de 0 a 9" autocapitalize="none" autocorrect="off" spellcheck="false">
+              <button type="button" id="reveal" class="iconButton" aria-label="Mostrar senha"><svg aria-hidden="true"><use href="#eye"/></svg></button>
+            </div>
+          </div>
+          <button class="primary submit" id="authenticate" type="submit">Entrar</button>
+        </form>
+      </section>
+      <section id="hub" hidden>
+        <h2 id="welcome"></h2>
+        <p class="intro">Crie uma sala ou entre com um código.</p>
+        <div class="choices" id="games"></div>
+        <button class="secondary full" id="showJoin"><svg aria-hidden="true"><use href="#keypad"/></svg>Entrar em uma sala</button>
+      </section>
+      <section id="join" hidden>
+        <h2>Entrar em uma sala</h2>
+        <p class="intro" id="joinHint">Digite os 4 números do convite.</p>
+        <form id="joinForm">
+          <label for="joinCode" class="sr-only">Código da sala</label>
+          <input id="joinCode" type="text" inputmode="numeric" enterkeyhint="go" pattern="[0-9]{4}" autocomplete="off" placeholder="0000" required maxlength="4" aria-describedby="joinHint">
+          <button class="primary" type="submit">Entrar na sala</button>
+        </form>
+        <button class="quiet full" id="backHub">Voltar ao hub</button>
+      </section>
+      <section id="lobby" hidden>
+        <div class="roomTitle"><h2 id="gameTitle"></h2><span id="connection" role="status"></span></div>
+        <div id="waiting">
+          <div class="invitation">
+            <div><span class="caption">Código da sala</span>
+              <button id="copyCode" aria-label="Copiar código da sala"><strong id="roomCode"></strong><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            </div>
+            <div class="inviteActions">
+              <button id="shareInvite" class="secondary small" hidden><svg aria-hidden="true"><use href="#shareIcon"/></svg>Convidar</button>
+              <button id="copyLink" aria-label="Copiar link" class="secondary small"><svg aria-hidden="true"><use href="#link"/></svg><span>Copiar link</span></button>
+            </div>
+          </div>
+          <div class="row"><h3>Jogadores</h3><span id="counter"></span></div>
+          <ul id="players" aria-live="polite"></ul>
+          <p class="roomStatus" id="roomStatus" role="status"></p>
+          <button class="primary full" id="ready" disabled>Iniciar partida</button>
+          <details id="manage" hidden>
+            <summary>Gerenciar sala</summary>
+            <div class="hostTools">
+              <button id="transfer" class="secondary small">Passar anfitrião</button>
+              <button id="kick" class="secondary small">Remover jogador</button>
+              <button id="closeRoom" class="small danger">Encerrar sala</button>
+            </div>
+          </details>
+        </div>
+        <section id="arena" hidden aria-label="Partida">
+          <div class="playInfo"><span id="round"></span><span id="goal"></span><b id="timer" role="timer"></b></div>
+          <div class="track" aria-hidden="true"><i id="remaining"></i></div>
+          <div id="duel">
+            <div class="side" id="self">
+              <b class="nick">Você</b><div class="hand"></div>
+              <span class="pickName"></span>
+            </div>
+            <div class="score" role="group" aria-label="Placar"><strong id="myScore">0</strong><span>×</span><strong id="theirScore">0</strong></div>
+            <div class="side" id="rival">
+              <b class="nick"></b><div class="hand"></div>
+              <span class="pickName"></span>
+            </div>
+          </div>
+          <div id="roundMessage" role="status"><h3 id="headline"></h3><p id="hint"></p></div>
+          <div id="moves" role="group" aria-label="Escolha sua jogada">
+            <button data-move="pedra"><span class="sprite pedra" aria-hidden="true"></span>Pedra</button>
+            <button data-move="papel"><span class="sprite papel" aria-hidden="true"></span>Papel</button>
+            <button data-move="tesoura"><span class="sprite tesoura" aria-hidden="true"></span>Tesoura</button>
+          </div>
+          <div id="pauseTools" hidden>
+            <button id="wait" class="primary full">Esperar sem limite</button>
+            <button id="cancel" class="quiet full danger">Encerrar partida sem resultado</button>
+          </div>
+          <div id="afterGame" hidden>
+            <p id="saved" class="caption"></p>
+            <button id="again" class="primary full">Voltar ao lobby</button>
+            <p id="waitingHost" class="caption">Aguarde o anfitrião voltar ao lobby.</p>
+          </div>
+          <p id="activeCode" class="caption"></p>
+        </section>
+        <!-- fim da arena -->
+      </section>
+      <p id="message" role="alert" hidden></p>
+      <noscript>Ative o JavaScript para entrar no Hub de Jogos.</noscript>
+    </article>
+  </main>
+  <dialog id="confirmBox" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+    <div class="dialogButtons"><button id="dismiss" autofocus class="secondary">Voltar</button><button id="accept" class="primary">Confirmar</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
