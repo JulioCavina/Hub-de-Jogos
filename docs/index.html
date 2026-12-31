@@ -11,8 +11,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/controle.svg">
   <link rel="preload" href="./assets/arcade.webp" as="image">
   <link rel="preload" href="./assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=040">
-  <script src="./app.js?v=040" type="module"></script>
+  <link rel="stylesheet" href="./style.css?v=050">
+  <script src="./app.js?v=050" type="module"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -122,22 +122,31 @@
             <div id="dogBoard">
               <div id="dogSeats"></div>
               <div id="tableCenter">
-                <button type="button" id="drawPile" aria-label="Ver opções de compra"></button>
+                <button type="button" id="drawPile" aria-label="Comprar do monte"></button>
                 <div id="centralCard"></div>
               </div>
             </div>
             <div id="dogChoice">
-              <div id="dogParks"></div>
+              <button type="button" class="primary full" id="buyCard">Comprar carta</button>
+              <div id="reactionBox" hidden>
+                <div id="playedPic"></div>
+                <div id="playedText"><b id="playedTitle"></b><span id="playedDetail"></span><small id="replyTime"></small></div>
+                <button type="button" class="small" id="sayNo" hidden>Não!</button>
+                <div class="replyTrack"><i id="replyLeft"></i></div>
+              </div>
               <p id="dogPeek" hidden></p>
               <div class="dogRow"><b id="handTitle">Sua mão</b><span id="deckCount"></span></div>
               <div id="dogHand"></div>
+              <div id="handHelp"><span class="touchTip">Toque para jogar · Segure para ler</span><span class="mouseTip">Clique para jogar · Passe o mouse para ler</span></div>
             </div>
             <div id="dogPosition" hidden>
               <label for="spot">Posição da bomba <span id="range"></span></label>
               <div class="spotButtons">
-                <button id="first" class="secondary small">Topo</button>
+                <button id="first" class="secondary small" aria-label="Primeira posição" title="Primeira posição">«</button>
+                <button id="prevSpot" class="secondary small" aria-label="Posição anterior" title="Anterior">‹</button>
                 <input id="spot" type="text" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="done" pattern="[0-9]+" aria-describedby="positionHelp">
-                <button id="last" class="secondary small">Última</button>
+                <button id="nextSpot" class="secondary small" aria-label="Próxima posição" title="Próxima">›</button>
+                <button id="last" class="secondary small" aria-label="Última posição" title="Última posição">»</button>
               </div>
               <label class="mixLabel"><input id="mix" type="checkbox"> Embaralhar as outras cartas antes</label>
               <div class="dropActions"><button id="exact" class="primary small">Colocar aqui</button><button id="random" class="secondary small">Sortear posição</button></div>
@@ -172,10 +181,12 @@
       <noscript>Ative o JavaScript para entrar no Hub de Jogos.</noscript>
     </article>
   </main>
+  <aside id="cardTip" role="tooltip" hidden></aside>
+  <div id="dogAlert" role="status" aria-live="assertive" aria-atomic="true" hidden></div>
   <dialog id="seatOrder" class="dogDialog" aria-labelledby="orderTitle">
     <div class="dogRow"><h2 id="orderTitle">Ordem da mesa</h2><button class="x" aria-label="Fechar">×</button></div>
     <div id="orderList"></div>
-    <p>Os turnos seguem no sentido horário. A carta Vai buscar! pode mudar quem joga a seguir.</p>
+    <p>Os turnos seguem no sentido horário. A carta Escolher próximo pode mudar quem joga a seguir.</p>
   </dialog>
   <dialog id="animalPick" class="dogDialog" aria-labelledby="animalTitle">
     <div class="dogRow"><h2 id="animalTitle">Seu personagem</h2><button class="x" aria-label="Fechar">×</button></div>
@@ -189,16 +200,18 @@
     <div id="dogSize" role="group" aria-label="Número de jogadores"></div>
     <p id="dogSizeInfo" role="status"></p>
     <button class="primary full" id="dogCreate">Criar sala</button>
-    <button class="quiet full" id="previewRules">Ver regras e as 15 cartas</button>
+    <button class="quiet full" id="previewRules">Ver regras e as 12 cartas</button>
   </dialog>
   <dialog id="dogGuide" class="dogDialog" aria-labelledby="guideTitle">
     <div class="dogRow"><h2 id="guideTitle">Como jogar</h2><button class="x" aria-label="Fechar">×</button></div>
     <div id="guideBody">
-      <p><b>Sobreviva à bagunça.</b> Você começa com duas vidas, um Capacete e quatro cartas sorteadas. A última pessoa com vida vence. Quem perde as duas pode observar ou sair. Toque em um personagem na mesa para ver a ordem, as vidas e o total de cartas.</p>
-      <p><b>Na sua vez</b>, use até um truque ou um par. Depois, escolha Parque ou Quintal para comprar do mesmo monte. Cada local tem seu próprio barulho. Cartas que entram na mão fazem +1 de barulho. Eventos aplicam o valor indicado.</p>
-      <p><b>Chegou a 5?</b> Você perde uma vida e o local volta a zero. O Capacete protege só contra o Cachorro-bomba. A bomba zera o local e tira uma vida se você estiver sem proteção.</p>
-      <p><b>Salvou a bomba?</b> Escolha a posição em segredo ou deixe o servidor sortear. Se marcar a opção de embaralhar, as outras cartas serão misturadas antes. Um novo Giro pode mudar a ordem.</p>
-      <p><b>O relógio dá 35 segundos.</b> Se acabar, você compra no local mais quieto. Na devolução, o prazo recomeça e a posição é sorteada se você demorar. Quando o monte acaba, o descarte volta embaralhado.</p>
+      <p><b>Seja o último na disputa.</b> Você começa com cinco cartas, incluindo Desarmar e Não. Toque em um avatar para ver a ordem dos jogadores.</p>
+      <p><b>Sua vez dura 1 minuto.</b> Use quantas cartas quiser, uma após a outra. Para terminar, compre uma carta no centro ou use Pular turno. Se o tempo acabar, você compra automaticamente.</p>
+      <p><b>Toque para jogar.</b> Se precisar escolher alguém, toque no nome do alvo. Para ler sem jogar, segure a carta no celular ou passe o mouse sobre ela no computador. Arraste a mão para os lados para ver mais cartas.</p>
+      <p><b>Bloqueie com Não.</b> A mesa tem 4 segundos para reagir a uma ação. Cada Não troca o resultado e abre mais 4 segundos. Quem acabou de jogar a última carta aguarda outra pessoa responder. O tempo do turno fica pausado até a decisão.</p>
+      <p><b>Ao comprar uma bomba</b>, você usa Desarmar automaticamente. Sem essa carta, você é eliminado na hora. A compra, a proteção e a devolução da bomba não podem ser bloqueadas.</p>
+      <p><b>Devolva a bomba em segredo.</b> Você ganha um minuto novo. Use as setas simples para avançar ou voltar uma posição, as duplas para ir às pontas, ou toque no número e digite. Posição 1 é a próxima compra. Se preferir, embaralhe as outras cartas antes. Ao zerar o relógio, o servidor sorteia a posição.</p>
+      <p><b>Se for eliminado</b>, você pode assistir ou sair sem interromper a mesa. A última pessoa na disputa vence.</p>
       <h3 id="guideCount"></h3><div id="cardCatalog"></div>
     </div>
   </dialog>

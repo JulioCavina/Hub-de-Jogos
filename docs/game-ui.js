@@ -1,4 +1,4 @@
-import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=040';
+import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=050';
 // A mesma interface mostra o estado recebido do Worker e o da demonstração local.
 const node = id=>document.getElementById(id);
 const captions = {pedra:'Pedra',papel:'Papel',tesoura:'Tesoura'};
@@ -14,7 +14,7 @@ export function gameCard(game,open) {
   b.querySelector('strong').textContent=game.name;
   if(game.id==='caes'){
     b.classList.add('puppyGame');
-    b.querySelector('.shelf').replaceChildren(...[5,9,0].map(dogArt));
+    b.querySelector('.shelf').replaceChildren(...[5,9,4].map(dogArt));
     b.querySelector('small').append('3 a 6 jogadores · Cartas');
   } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
   b.querySelector('.played').textContent=game.played??0;
@@ -135,7 +135,7 @@ export function bindHostActions(getRoom,getUser,send) {
   node('cancel').onclick=()=>{
     const matchId=getRoom()?.match?.id;
     const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
-      ['choose','reveal','paused','play','place'].includes(getRoom().match.phase);
+      ['choose','reveal','paused','play','place','react'].includes(getRoom().match.phase);
     ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
       ()=>send('cancel',{matchId}),valid);
   };
@@ -177,13 +177,17 @@ export function stopClock() { clearInterval(ticker); }
 function renderClock(m,game,now) {
   stopClock();
   const paused=m.phase==='paused';
-  const length=paused?300000:m.phase==='reveal'?game.revealMs:game.turnMs;
+  const length=paused?300000:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
   const arrived=performance.now();
   const paint=()=>{
     const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
+    if (m.phase==='react') {
+      node('replyLeft').style.width=Math.min(100,100*left/length)+'%';
+      node('replyTime').textContent=(left/1000).toFixed(1).replace('.',',')+' s';
+    }
     node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
     node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
-    node('remaining').classList.toggle('short',paused || (['choose','play','place'].includes(m.phase) && left<5000));
+    node('remaining').classList.toggle('short',paused || (['choose','play','place','react'].includes(m.phase) && left<5000));
     if (!left) stopClock();
   };
   paint();
@@ -205,7 +209,6 @@ export function renderMatch(room,username) {
   node('arena').classList.toggle('dogs',dogs);
   node('dogTable').hidden=!dogs;
   if(dogs) {
-    renderClock(m,room.game,room.now);
     node('moves').hidden=true;
     node('pauseTools').hidden=!(paused && host);
     node('wait').textContent=m.dueAt==null?'Retomar contagem':'Esperar sem limite';
@@ -215,6 +218,7 @@ export function renderMatch(room,username) {
     node('saved').hidden=!finished;
     node('saved').textContent=m.record==='saved'?'Resultado salvo na sua conta.':m.record==='pending'?'O servidor vai tentar salvar de novo.':'Salvando resultado…';
     paintDogs(room,username,clockString);
+    renderClock(m,room.game,room.now);
     return;
   }
   closeDogUI();

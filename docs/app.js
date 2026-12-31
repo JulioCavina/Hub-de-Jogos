@@ -1,5 +1,5 @@
-import { bindDogs, dogSetup, closeDogUI } from './dogs-ui.js?v=040';
-import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=040';
+import { bindDogs, dogSetup, closeDogUI } from './dogs-ui.js?v=050';
+import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=050';
 import { API_ORIGIN } from './config.js';
 import { credential, validPin, pinMessage } from './credencial.js?v=031';
 
@@ -356,7 +356,7 @@ function connect(ticket) {
 }
 
 function isPlaying(){
-  return ['choose','reveal','paused','play','place'].includes(current?.match?.phase);
+  return ['choose','reveal','paused','play','place','react'].includes(current?.match?.phase);
 }
 function renderLobby(){
   const {game,players,host,match}=current;
