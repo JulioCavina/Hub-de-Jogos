@@ -11,8 +11,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/controle.svg">
   <link rel="preload" href="./assets/arcade.webp" as="image">
   <link rel="preload" href="./assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js?v=031" type="module"></script>
+  <link rel="stylesheet" href="./style.css?v=040">
+  <script src="./app.js?v=040" type="module"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -23,6 +23,9 @@
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-5.5-.5 4-4a4.25 4.25 0 0 1 6 6l-4 4m-1-1-4 4-1 1a4.25 4.25 0 0 1-6-6l4-4" /></symbol>
     <symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+    <symbol id="removeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="expandIcon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="endIcon" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-5 9 4 15-1v10c-6 5-10-4-15 1"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6M16 5a3.3 3.3 0 0 1 0 6.5M18 14c2.5 1 4 3 4 6"/></symbol>
     <symbol id="at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v6a2.5 2.5 0 0 0 5 0v-2a9 9 0 1 0-5 8"/></symbol>
@@ -94,18 +97,11 @@
               <button id="copyLink" aria-label="Copiar link" class="secondary small"><svg aria-hidden="true"><use href="#link"/></svg><span>Copiar link</span></button>
             </div>
           </div>
-          <div class="row"><h3>Jogadores</h3><span id="counter"></span></div>
+          <div class="row"><h3>Jogadores</h3><span id="playerHint" hidden>Toque no nome</span><span id="counter"></span></div>
           <ul id="players" aria-live="polite"></ul>
           <p class="roomStatus" id="roomStatus" role="status"></p>
           <button class="primary full" id="ready" disabled>Iniciar partida</button>
-          <details id="manage" hidden>
-            <summary>Gerenciar sala</summary>
-            <div class="hostTools">
-              <button id="transfer" class="secondary small">Passar anfitrião</button>
-              <button id="kick" class="secondary small">Remover jogador</button>
-              <button id="closeRoom" class="small danger">Encerrar sala</button>
-            </div>
-          </details>
+          <button type="button" id="closeRoom" class="quiet full danger small" hidden>Encerrar sala</button>
         </div>
         <section id="arena" hidden aria-label="Partida">
           <div class="playInfo"><span id="round"></span><span id="goal"></span><b id="timer" role="timer"></b></div>
@@ -122,6 +118,36 @@
             </div>
           </div>
           <div id="roundMessage" role="status"><h3 id="headline"></h3><p id="hint"></p></div>
+          <section id="dogTable" hidden aria-label="Mesa de cartas">
+            <div id="dogBoard">
+              <div id="dogSeats"></div>
+              <div id="tableCenter">
+                <button type="button" id="drawPile" aria-label="Ver opções de compra"></button>
+                <div id="centralCard"></div>
+              </div>
+            </div>
+            <div id="dogChoice">
+              <div id="dogParks"></div>
+              <p id="dogPeek" hidden></p>
+              <div class="dogRow"><b id="handTitle">Sua mão</b><span id="deckCount"></span></div>
+              <div id="dogHand"></div>
+            </div>
+            <div id="dogPosition" hidden>
+              <label for="spot">Posição da bomba <span id="range"></span></label>
+              <div class="spotButtons">
+                <button id="first" class="secondary small">Topo</button>
+                <input id="spot" type="text" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="done" pattern="[0-9]+" aria-describedby="positionHelp">
+                <button id="last" class="secondary small">Última</button>
+              </div>
+              <label class="mixLabel"><input id="mix" type="checkbox"> Embaralhar as outras cartas antes</label>
+              <div class="dropActions"><button id="exact" class="primary small">Colocar aqui</button><button id="random" class="secondary small">Sortear posição</button></div>
+              <p id="positionHelp">A posição 1 é a próxima compra. Só você vê sua escolha.</p>
+            </div>
+            <div class="dogRow dogNews">
+              <div id="dogLast" aria-live="polite"></div>
+              <button type="button" id="dogHelp" class="secondary small">Regras</button>
+            </div>
+          </section>
           <div id="moves" role="group" aria-label="Escolha sua jogada">
             <button data-move="pedra"><span class="sprite pedra" aria-hidden="true"></span>Pedra</button>
             <button data-move="papel"><span class="sprite papel" aria-hidden="true"></span>Papel</button>
@@ -129,14 +155,16 @@
           </div>
           <div id="pauseTools" hidden>
             <button id="wait" class="primary full">Esperar sem limite</button>
-            <button id="cancel" class="quiet full danger">Encerrar partida sem resultado</button>
           </div>
           <div id="afterGame" hidden>
             <p id="saved" class="caption"></p>
             <button id="again" class="primary full">Voltar ao lobby</button>
             <p id="waitingHost" class="caption">Aguarde o anfitrião voltar ao lobby.</p>
           </div>
-          <p id="activeCode" class="caption"></p>
+          <div class="matchFooter">
+            <span id="activeCode" class="caption"></span>
+            <button id="cancel" type="button" class="danger small" hidden><svg aria-hidden="true"><use href="#endIcon"/></svg>Encerrar partida</button>
+          </div>
         </section>
         <!-- fim da arena -->
       </section>
@@ -144,6 +172,41 @@
       <noscript>Ative o JavaScript para entrar no Hub de Jogos.</noscript>
     </article>
   </main>
+  <dialog id="seatOrder" class="dogDialog" aria-labelledby="orderTitle">
+    <div class="dogRow"><h2 id="orderTitle">Ordem da mesa</h2><button class="x" aria-label="Fechar">×</button></div>
+    <div id="orderList"></div>
+    <p>Os turnos seguem no sentido horário. A carta Vai buscar! pode mudar quem joga a seguir.</p>
+  </dialog>
+  <dialog id="animalPick" class="dogDialog" aria-labelledby="animalTitle">
+    <div class="dogRow"><h2 id="animalTitle">Seu personagem</h2><button class="x" aria-label="Fechar">×</button></div>
+    <p>Estes três foram sorteados para você. Escolha um para esta sala.</p>
+    <div id="animalOptions"></div>
+  </dialog>
+  <dialog id="dogSetup" class="dogDialog" aria-labelledby="dogTitle">
+    <div class="dogRow"><h2 id="dogTitle">Cachorrinhos Explosivos</h2><button class="x" aria-label="Fechar">×</button></div>
+    <div id="setupArt" class="shelf" aria-hidden="true"></div>
+    <h3>Quantas pessoas vão jogar?</h3>
+    <div id="dogSize" role="group" aria-label="Número de jogadores"></div>
+    <p id="dogSizeInfo" role="status"></p>
+    <button class="primary full" id="dogCreate">Criar sala</button>
+    <button class="quiet full" id="previewRules">Ver regras e as 15 cartas</button>
+  </dialog>
+  <dialog id="dogGuide" class="dogDialog" aria-labelledby="guideTitle">
+    <div class="dogRow"><h2 id="guideTitle">Como jogar</h2><button class="x" aria-label="Fechar">×</button></div>
+    <div id="guideBody">
+      <p><b>Sobreviva à bagunça.</b> Você começa com duas vidas, um Capacete e quatro cartas sorteadas. A última pessoa com vida vence. Quem perde as duas pode observar ou sair. Toque em um personagem na mesa para ver a ordem, as vidas e o total de cartas.</p>
+      <p><b>Na sua vez</b>, use até um truque ou um par. Depois, escolha Parque ou Quintal para comprar do mesmo monte. Cada local tem seu próprio barulho. Cartas que entram na mão fazem +1 de barulho. Eventos aplicam o valor indicado.</p>
+      <p><b>Chegou a 5?</b> Você perde uma vida e o local volta a zero. O Capacete protege só contra o Cachorro-bomba. A bomba zera o local e tira uma vida se você estiver sem proteção.</p>
+      <p><b>Salvou a bomba?</b> Escolha a posição em segredo ou deixe o servidor sortear. Se marcar a opção de embaralhar, as outras cartas serão misturadas antes. Um novo Giro pode mudar a ordem.</p>
+      <p><b>O relógio dá 35 segundos.</b> Se acabar, você compra no local mais quieto. Na devolução, o prazo recomeça e a posição é sorteada se você demorar. Quando o monte acaba, o descarte volta embaralhado.</p>
+      <h3 id="guideCount"></h3><div id="cardCatalog"></div>
+    </div>
+  </dialog>
+  <dialog id="dogDetails" class="dogDialog" aria-labelledby="cardName">
+    <div class="dogRow"><h2 id="cardName"></h2><button class="x" aria-label="Fechar">×</button></div>
+    <div id="dogPic"></div><p id="dogDesc"></p>
+    <div id="dogActions"></div>
+  </dialog>
   <dialog id="confirmBox" aria-labelledby="confirmTitle">
     <h2 id="confirmTitle"></h2><p id="confirmText"></p>
     <div class="dialogButtons"><button id="dismiss" autofocus class="secondary">Voltar</button><button id="accept" class="primary">Confirmar</button></div>

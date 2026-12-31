@@ -188,10 +188,6 @@ h1 {font-size:clamp(1.7rem,8.7vw,2.5rem);letter-spacing:-.03em;white-space:nowra
 .roomTitle h2 {font-size:clamp(1.08rem,5.25vw,1.42rem);letter-spacing:-.01em}
 .player .state.host {color:#ffd883}
 #ready:disabled {opacity:.57;cursor:default}
-#manage {margin:15px 0 -7px;text-align:center}
-#manage summary {cursor:pointer;color:#d2d3f6;min-height:48px;font-weight:800;padding:13px 6px;font-size:.92rem}
-#manage summary:focus-visible {outline:2px solid var(--mint);border-radius:10px}
-.hostTools {display:grid;grid-template-columns:1fr;gap:8px;padding:6px 0 7px}
 .danger {color:#ffb3bd}
 
 button:disabled {cursor:default}
@@ -264,11 +260,7 @@ main:has(.playing) {padding-top:calc(var(--top) + clamp(9px,31svh - 207px,86px))
 #shareInvite:not([hidden])+#copyLink span {display:none}
 #shareInvite svg {width:18px}
 #copyCode {border-radius:10px}
-#manage summary {border-radius:12px}
-#manage[open] summary {background:#ffffff0b}
-#manage[open] {padding-bottom:4px}
-#manage summary:active,#copyCode:active,.quiet:active {background:#ffffff15}
-#manage summary::marker {color:#8b91bd}
+#copyCode:active,.quiet:active {background:#ffffff15}
 #timer {min-width:3em;text-align:right;font-size:1rem}
 #roundMessage {text-wrap:pretty}
 .side {min-width:0}
@@ -276,7 +268,6 @@ main:has(.playing) {padding-top:calc(var(--top) + clamp(9px,31svh - 207px,86px))
 #moves button {position:relative;line-height:1.25}
 #moves button:active:not(:disabled) {box-shadow:0 2px 0 #0c1b26;background:#225959;border-color:#86ffde;transform:scale(.96)}
 #moves .selected::after {content:'✓';position:absolute;top:3px;right:6px;font-size:.87rem}
-#pauseTools .quiet {margin-top:10px}
 .player .state {max-width:100px;line-height:1.2;text-align:right}
 .numbers {flex-wrap:wrap;row-gap:5px}
 button:focus-visible,summary:focus-visible {outline:3px solid #86ffde;outline-offset:2px}
@@ -338,7 +329,6 @@ dialog {max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);overflow-y:a
   .invitation {margin:11px 0 12px}
   .player {min-height:56px;padding-block:6px}
   .roomStatus {margin:12px 0}
-  #manage {margin-top:10px}
   .playInfo {margin-top:11px}
   .side {gap:6px}
   .track {margin:6px 0 10px}
@@ -362,8 +352,6 @@ dialog {max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);overflow-y:a
   .roomStatus {font-size:.86rem;margin:9px 0}
   .invitation {margin-block:9px}
   #players {gap:6px}
-  #manage {margin-top:7px}
-  #manage[open] {padding-bottom:10px}
   #duel {padding-block:8px}
   .side .hand {width:min(100%,58px)}
   .playInfo {margin-top:8px}
@@ -375,7 +363,6 @@ dialog {max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);overflow-y:a
   #moves .sprite {width:min(80%,50px)}
   #activeCode {margin-top:9px;font-size:.82rem}
   .roomTitle h2 {font-size:1.14rem}
-  #pauseTools .quiet {margin-top:6px}
   #saved {margin-bottom:7px}
   #joinForm {margin-top:12px;gap:12px}
   #joinCode {height:65px}
@@ -441,8 +428,6 @@ dialog {max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);overflow-y:a
   .game {padding:17px 18px 23px}
   .sprite {width:70px}
   .numbers {gap:18px}
-  .hostTools {grid-template-columns:1fr 1fr}
-  .hostTools #closeRoom {grid-column:1/-1}
   #moves button {min-height:107px}
 }
 @media (min-width:1280px) and (min-height:541px) {
@@ -498,13 +483,224 @@ dialog {max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);overflow-y:a
   #waiting .row {grid-area:list;margin:0}
   #waiting #players {grid-area:players}
   #waiting #ready {grid-area:ready;min-height:48px}
-  #waiting #manage {grid-area:manage;margin:0}
+  #waiting #closeRoom {grid-area:manage;margin:0}
   #waiting #roomStatus {grid-area:notice;margin:2px 0}
-  #waiting:has(#manage[open]) {grid-template-areas:"invite list" "invite players" "notice players" "ready ready" "manage manage"}
   #waiting #copyCode {font-size:1.56rem;gap:3px}
   .inviteActions {gap:5px}
   #players .player {padding:6px;gap:7px}
   #players .avatar {width:30px;height:30px}
   .roomStatus {line-height:1.28}
-  .hostTools {grid-template-columns:repeat(3,1fr)}
 }
+
+/* A linha inteira é um botão somente quando o anfitrião pode agir. */
+#players {grid-template-columns:minmax(0,1fr)}
+#playerHint {font-weight:700;color:#b9bfe5;font-size:.8rem;margin-left:auto;margin-right:6px}
+#players .player.actionable {display:block;min-width:0;padding:0}
+.playerToggle {display:flex;width:100%;min-height:59px;justify-content:flex-start;padding:8px 10px;text-align:left;border-radius:13px}
+.playerToggle svg {color:var(--mint);height:18px;width:18px;stroke-width:2.5}
+.playerToggle[aria-expanded=true] svg {transform:rotate(180deg)}
+.playerToggle[aria-expanded=true] {background:#9b97ff0d}
+.player:has(.playerToggle[aria-expanded=true]) {border-color:#797ec2}
+.playerActions {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;padding:0 8px 8px}
+.playerActions button {min-width:0;padding:4px;line-height:1.2;gap:4px}
+.playerActions .removePlayer,#cancel {border-radius:12px;background:#ff81940d;border:1px solid #ff9eb445}
+.removePlayer svg {width:19px;stroke-width:2.6}
+#closeRoom {margin:12px 0 -5px}
+.matchFooter {grid-area:code;display:flex;gap:5px;align-items:center;justify-content:space-between;margin-top:16px}
+.matchFooter #activeCode {margin:0;white-space:nowrap}
+.matchFooter:has(#cancel[hidden]) {justify-content:center}
+#cancel {min-height:48px}
+#cancel svg {width:18px}
+@media(hover:hover) {
+  .playerToggle:hover {background:#ffffff0b}
+  #cancel:hover,.playerActions .removePlayer:hover {background:#ff8ca01c}
+}
+@media(max-width:365px),(max-height:540px) and (orientation:landscape) {
+  .playerToggle {padding:6px;gap:6px;min-height:54px}
+  .playerToggle svg {width:16px}
+  .playerActions {padding:0 6px 6px;gap:6px}
+  .playerActions button,#cancel {font-size:.83rem;gap:3px}
+  #cancel {padding:0 7px}
+  .matchFooter {margin-top:8px}
+  #playerHint {font-size:.75rem;margin-right:2px}
+  .player .state {font-size:.76rem}
+}
+@media(max-width:340px),(max-width:650px) and (orientation:landscape) {
+  .playerToggle .avatar {display:none}
+  #cancel svg {display:none}
+}
+@media(max-height:670px) {.matchFooter {margin-top:9px}}
+
+/* Cachorrinhos Explosivos */
+.dogArt {display:block;flex:none;aspect-ratio:1;background:url(assets/caes.webp) no-repeat;background-size:300% 300%;border-radius:9px}
+.extraArt {background-image:url(assets/caes-extra.webp);background-size:300% 200%}
+.animal {position:relative;display:inline-grid;place-items:center;flex:none;width:40px;aspect-ratio:1;border-radius:50%;background-image:url(assets/avatares.webp);background-size:400% 500%;box-shadow:0 0 0 2px #aba4eb,0 3px 0 #11152f}
+.animal.unknown {background:#33395f;color:#b8c6eb}
+.animal.unknown svg {width:60%;height:60%}
+#players .player .avatar:has(.animal) {background:none;padding:0;border-radius:50%;height:48px;width:48px}
+#players .player .avatar.chooseAvatar {position:relative;display:grid}
+.chooseAvatar .animal {box-shadow:0 0 0 2px var(--mint)}
+.chooseAvatar:after {content:'+';position:absolute;right:0;bottom:0;width:18px;height:18px;line-height:16px;border-radius:50%;color:#0b1430;background:var(--mint);font-size:18px}
+.pack .who small {font-size:.76rem}
+.pack .player:has(.chooseAvatar) .who small {color:var(--mint)}
+.shelf .dogArt {width:clamp(52px,17vw,77px);border:2px solid #ffe9d4;box-shadow:0 3px 0 #240d29}
+.shelf .dogArt:first-child {transform:rotate(-13deg) translateX(7px)}
+.shelf .dogArt:nth-child(2) {transform:translateY(-4px) scale(1.05);z-index:1}
+.shelf .dogArt:last-child {transform:rotate(13deg) translateX(-7px)}
+.game.puppyGame {border-color:#b76a6f;background:radial-gradient(ellipse at 50% 0%,#cf5f43 0%,#763452 57%,#412039)}
+.puppyGame .create {background:#ffcf62;color:#361a23;box-shadow:0 4px 0 #de8147}
+main:has(#hub:not([hidden])) {padding-top:calc(var(--top) + clamp(8px,46svh - 352px,105px))}
+main:has(#waiting.pack:not([hidden])) {padding-top:calc(var(--top) + 8px)}
+#hub:has(.puppyGame) .game {padding:11px 12px 15px}
+#hub:has(.puppyGame) .numbers {margin:8px 0 10px;font-size:.85rem}
+#hub:has(.puppyGame) .shelf :is(.sprite,.dogArt) {width:clamp(44px,7svh,61px)}
+#hub:has(.puppyGame) .game strong {font-size:clamp(1.1rem,5.2vw,1.38rem)}
+#hub:has(.puppyGame) .shelf {margin:2px auto 5px}
+#hub:has(.puppyGame) .game small {margin-top:3px}
+#hub:has(.puppyGame) .choices {margin:12px 0}
+.dogRow {display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dogDialog {width:min(94vw,425px);padding:10px 18px 19px;max-height:90svh;overscroll-behavior:contain;scrollbar-width:thin}
+.dogDialog .dogRow {position:sticky;top:-10px;z-index:2;background:#1c2042;padding-block:2px 4px}
+.dogDialog h2 {font-size:clamp(1.15rem,5vw,1.42rem)}
+.dogDialog .x {font-size:1.8rem;padding:0;line-height:1;color:var(--soft);border-radius:50%}
+.dogDialog .x:hover {background:#ffffff12}
+#dogSetup {text-align:center}
+#setupArt {margin:16px 0 22px}
+#dogSize,#animalOptions {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 5px}
+#dogSize button {min-width:0;padding:0 5px;font-size:1.1rem}
+#dogSize button[aria-pressed=true], .animalOption[aria-pressed=true] {background:#155851;color:var(--mint);border-color:var(--mint)}
+#dogSizeInfo,#positionHelp {font-size:.87rem;color:var(--soft);line-height:1.35}
+#animalOptions {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.animalOption {flex-direction:column;padding:8px 3px 6px;border:1px solid #5e6287;border-radius:13px;font-size:clamp(.74rem,3.2vw,.9rem)}
+.animalOption .animal {width:min(100% - 8px,84px)}
+#dogGuide p,#dogDetails p {font-size:.96rem;margin:10px 0 15px}
+#dogGuide b {color:#fff}
+#guideCount {color:var(--mint);margin-top:18px}
+.sample {display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--stroke);align-items:center}
+.sample .dogArt {width:69px}
+.sample div span {display:block;color:#cdd3f2;line-height:1.3;font-size:.86rem;margin-top:3px}
+#dogPic .dogArt {width:min(100%,30svh,235px);margin:6px auto 16px;border:3px solid #ffedd1;border-radius:14px}
+#dogActions {display:grid;gap:9px}
+#dogActions h3 {margin-top:9px}
+#dogActions .target {justify-content:flex-start;text-align:left;padding:7px 10px;overflow-wrap:anywhere;min-width:0;font-size:.94rem}
+.target .animal {width:32px}
+#lobby:has(#arena.dogs:not([hidden])) .roomTitle h2 {font-size:clamp(1rem,4.8vw,1.35rem)}
+#arena.dogs {display:block}
+.dogs #roundMessage {margin:6px 0 10px;min-height:0}
+.dogs #headline {font-size:1.24rem;line-height:1.15}
+.dogs #hint {font-size:.87rem;margin:4px 0;line-height:1.28}
+#dogTable {min-width:0}
+#dogBoard {position:relative;height:clamp(235px,32svh,300px);isolation:isolate;margin:3px 0 6px}
+#dogBoard:before {content:'';position:absolute;inset:7% 4%;border:4px solid #7761a5;outline:2px solid #36325a;border-radius:50%;z-index:-1;
+background:radial-gradient(ellipse,#246e73 0%, #164b5a 52%,#153244 82%);box-shadow:inset 0 0 0 4px #112b42,inset 0 0 0 5px #c9fff141,0 6px 0 #070c27}
+#dogBoard:after {content:'';position:absolute;inset:17% 13%;border:1.5px dashed #88dbbe47;border-radius:50%;z-index:-1}
+.dogSeat {display:flex;align-items:center;flex-direction:column;position:absolute;transform:translate(-50%,-50%);width:28%;text-align:center;gap:0;font-weight:850}
+.dogSeat .animal {width:clamp(32px,4.9svh,44px);margin-bottom:4px}
+.dogSeat strong,.dogSeat small {background:#171a38;display:block;line-height:1.22;padding:1px 5px;font-size:.78rem;border-radius:6px;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dogSeat small {font-weight:850;color:#ffb6bb;font-size:clamp(.64rem,2.8vw,.745rem);margin-top:-2px}
+.dogSeat.turn .animal {box-shadow:0 0 0 3px #ffda62,0 0 0 6px #fab81e41,0 0 22px #ffa6328c}
+.dogSeat.turn strong,.dogSeat.turn small {background:#ffdc6b;color:#3b1b17}
+.dogSeat.next small {color:#77f8d7}
+.dogSeat.out .animal {filter:grayscale(1);opacity:.54}
+.dogSeat.out strong {text-decoration:line-through;color:#b9bfd6}
+.dogSeat .animal i,.miniCard i {font:900 .71rem Nunito,sans-serif;position:absolute;right:-7px;bottom:-1px;display:grid;place-items:center;min-width:19px;height:19px;background:#131937;border:1px solid #8889c9;color:#fff;border-radius:20px;padding:0 3px}
+#tableCenter {position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;gap:12px;transform:translate(-50%,-50%)}
+#drawPile,.flyCard,#centralCard {width:clamp(46px,13vw,65px);height:clamp(59px,16vw,77px);border-radius:9px;display:grid;place-items:center;padding:0;overflow:hidden}
+#drawPile,.cardBack {transform:rotate(-7deg);color:#fff;border:3px solid #fff4de;background:radial-gradient(circle at 50% 50%,#2c1c58 0 39%,transparent 40%),repeating-linear-gradient(45deg,#9165d8 0 5px,#6e50bc 5px 11px);box-shadow:-2px 3px 0 #342354,-4px 5px 0 #c6adf4,-6px 7px 0 #372e6b;opacity:1;font-size:1.02rem}
+#drawPile:disabled {opacity:1}
+#centralCard {transform:rotate(7deg);border:2px dashed #97c6c5;color:#87bfbd;background:#12253e55}
+#centralCard:has(.dogArt),.flyCard {border:2px solid #fff1d0;background-color:#ffecba;box-shadow:0 3px 1px #091f33a1}
+#centralCard .dogArt,.flyCard .dogArt {width:100%;border-radius:5px}
+.flyCard {position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+#dogParks {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.park {width:100%;padding:6px 4px;border-radius:12px;border:1px solid #6af2d3;background:#1b504e;flex-direction:column;color:#cffdf2;gap:2px;font-size:.94rem}
+.park small {font-size:.8rem;color:var(--mint)}
+.park:enabled:hover {background:#286967}
+.park:disabled {opacity:1;border-color:#484e79;background:#222646;color:#dce2ff}
+.park:disabled small {color:var(--soft)}
+.park.loud {border-color:#ff9696}
+.volume {display:flex;gap:3px;margin:2px auto}
+.volume i {width:clamp(12px,4vw,20px);height:5px;border-radius:4px;background:#0e1d31}
+.volume .lit {background:#ffd06d}
+.loud .volume .lit {background:#ff8d96}
+#dogHand {display:flex;gap:8px;overflow-x:auto;padding:6px 2px 9px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+#dogChoice .dogRow {margin:10px 0 0;font-size:.86rem}
+#deckCount {color:var(--soft);font-size:.8rem}
+#dogPeek {color:var(--mint);font-size:.86rem;padding-top:7px}
+.miniCard {position:relative;flex:none;display:block;padding:2px;border:1px solid #8880c6;background:#302956;color:#fff;border-radius:10px;width:clamp(76px,20vw,94px);scroll-snap-align:start}
+.miniCard .dogArt {width:100%;border-radius:7px}
+.miniCard strong {display:block;font-size:.72rem;line-height:1.1;padding:6px 0}
+.miniCard.paired {border-color:#fec86b;background:#6c3939}
+.miniCard i {top:3px;right:3px;border-color:#ffe3b8}
+.dogNews {gap:8px;min-height:48px;font-size:.85rem;color:var(--soft);line-height:1.28;overflow-wrap:anywhere}
+#dogHelp {padding-inline:9px;font-size:.83rem}
+#dogPosition {padding:12px;border-radius:15px;background:#282349;border:1px solid #997ac0;margin:9px auto}
+.spotButtons,.dropActions {display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px}
+.dropActions {grid-template-columns:1fr 1fr;margin:0 0 12px}
+.dropActions button,.spotButtons button {font-size:.87rem;padding:4px}
+#spot {min-width:0;width:100%;padding:5px;text-align:center;min-height:48px;background:#10152e;border:1px solid #938bce;border-radius:12px;font-weight:900;font-size:1.2rem}
+.mixLabel {display:flex;align-items:center;min-height:53px;gap:7px;line-height:1.2;font-size:.9rem}
+#mix {appearance:auto;min-height:20px;width:22px;height:22px;flex:none;accent-color:var(--mint)}
+.dogs .matchFooter {margin-top:4px}
+@media(max-width:360px) {
+  .animal {width:34px}
+  .pack .playerToggle .avatar:has(.animal) {width:35px!important}
+  .pack .playerToggle .state {font-size:.71rem}
+  #tableCenter {gap:7px}
+  .dogSeat strong {font-size:.73rem}
+  .dogSeat small {font-size:.625rem;padding-inline:2px}
+  .dogDialog {padding-inline:12px}
+  .dropActions button {font-size:.8rem}
+  .miniCard {width:72px}
+}
+@media(min-width:780px) and (min-height:541px) {
+  .panel.inside.playing:has(.dogs:not([hidden])) {width:min(96%,800px)}
+  #dogTable {display:grid;grid-template-columns:1.1fr 1fr;gap:12px 22px;align-items:center}
+  #dogChoice,#dogPosition {min-width:0}
+  #dogBoard {height:321px}
+  .dogNews {grid-column:1/-1}
+  .dogSeat .animal {width:49px}
+  .miniCard {width:88px}
+  .dogs #pauseTools,.dogs #afterGame {max-width:380px;margin:0 auto}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  #arena.dogs {display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"info message" "track message" "table table" "code actions";column-gap:10px}
+  #dogTable {grid-area:table;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;align-items:center}
+  #dogBoard {height:226px}
+  .dogNews {grid-column:1/-1}
+  #dogChoice,#dogPosition {min-width:0}
+  .miniCard {width:71px}
+  #centralCard,#drawPile {width:47px;height:58px}
+  .dogSeat .animal {width:32px}
+  .dogSeat small {font-size:.65rem}
+  #tableCenter {gap:8px}
+  #arena.dogs #roundMessage {margin-block:0}
+  #lobby:has(#arena.dogs:not([hidden])) .roomTitle h2 {font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce) {.flyCard{display:none}}
+@media(max-width:779px) and (orientation:portrait) {
+  main:has(.playing .dogs:not([hidden])) {padding-block:calc(5px + var(--top)) calc(9px + var(--bottom))}
+  .panel.playing:has(.dogs:not([hidden])) {position:relative;padding-block:4px 9px}
+  .playing:has(.dogs:not([hidden])) header {justify-content:flex-end;margin-bottom:6px;padding:0}
+  .playing:has(.dogs:not([hidden])) .logo {display:none}
+  .playing:has(.dogs:not([hidden])) .roomTitle {position:absolute;left:var(--pad);right:105px;top:4px;height:48px;align-items:center}
+  #lobby:has(#arena.dogs:not([hidden])) .roomTitle h2 {line-height:1.02;font-size:1rem}
+  .playing:has(.dogs:not([hidden])) #connection.on {font-size:0;gap:0;min-width:9px}
+  .dogs .playInfo {margin-top:3px}
+  .dogs .track {margin-block:5px}
+  #dogChoice .dogRow {margin-top:6px}
+  .dogs #hint {font-size:.81rem}
+  #dogBoard {height:clamp(216px,30svh,265px)}
+}
+@media(max-width:365px),(orientation:landscape) and (max-height:540px) {
+  .dogSeat strong {font-size:.71rem}
+  .dogSeat small {font-size:.61rem;padding-inline:2px}
+}
+
+button.dogSeat {padding:0;min-width:48px;min-height:48px;border-radius:12px}
+button.dogSeat:active:not(:disabled) {transform:translate(-50%,-50%) scale(.96)}
+#orderList {display:grid;gap:7px}
+.orderRow {display:flex;align-items:center;gap:12px;padding:10px;background:#141930;border-radius:12px;overflow-wrap:anywhere}
+.orderRow strong,.orderRow small {display:block}
+.orderRow small {color:#c1c7e7}
+.orderRow:first-child small {color:var(--mint)}

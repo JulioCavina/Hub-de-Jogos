@@ -1,4 +1,5 @@
-import { gameCard, participant, renderMatch, stopClock } from './game-ui.js';
+import { bindDogs, dogSetup, closeDogUI } from './dogs-ui.js?v=040';
+import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=040';
 import { API_ORIGIN } from './config.js';
 import { credential, validPin, pinMessage } from './credencial.js?v=031';
 
@@ -18,7 +19,9 @@ let token = recall('token'), user, games, registering = false, busy = false;
 let active = null, ws = null, current = null, retryTimer, connectionTimer, readyTimer, toastTimer;
 let generation = 0, retrySince = 0, attempt = 0, sessionTimer, syncTimer;
 let pendingInvite = readInvitation(), pendingPick = null;
-let actionLocked=false,connected=false,saveSeen='',confirmAction;
+let actionLocked=false,connected=false,saveSeen='';
+bindDogs(()=>current,()=>user?.username,send);
+const playerAction=bindHostActions(()=>current,()=>user?.username,send);
 const views = { auth:'Entrar', hub:'Início', join:'Entrar em uma sala', lobby:'Sala' };
 
 function readInvitation() {
@@ -45,6 +48,7 @@ function toast(text) {
 }
 
 function show(view) {
+  closeDogUI(true);
   message();
   if ($('confirmBox').open) $('confirmBox').close();
   for (const id of Object.keys(views)) $(id).hidden = view !== id;
@@ -144,9 +148,13 @@ function setupAccount(data) {
 }
 
 function gameButton(game) {
-  return gameCard(game,button=>action(async()=>{
-    begin(await api('rooms',{gameId:game.id}),game);
-  },button,'Criando…'));
+  return gameCard(game,button=>{
+    const create=capacity=>action(async()=>{
+      begin(await api('rooms',{gameId:game.id,capacity}),game);
+    },button,'Criando…');
+    if(game.id==='caes') dogSetup(game,create);
+    else create(game.capacity);
+  });
 }
 async function refreshStats() {
   const owner=token;
@@ -185,8 +193,8 @@ function hub(text='') {
   if(reload) refreshStats();
   message(text);
 }
-async function enterRoom(code, id) {
-  const reservation = await api('rooms/' + code, { roomId:id });
+async function enterRoom(code, id, resumeOnly=false) {
+  const reservation = await api('rooms/' + code, { roomId:id, resumeOnly });
   begin(reservation);
 }
 function begin(reservation, game) {
@@ -197,8 +205,8 @@ function begin(reservation, game) {
   remember('room',active);
   remember(returnKey(),null);
   $('shareInvite').hidden=typeof navigator.share!=='function';
-  $('manage').open=false;
-  $('manage').hidden=true;
+  $('closeRoom').hidden=true;
+  $('playerHint').hidden=true;
   $('waiting').hidden=false;
   $('arena').hidden=true;
   $('panel').classList.remove('playing');
@@ -236,6 +244,8 @@ function resetConnection() {
 function online(flag) {
   connected=flag;
   if (!flag) {
+    closeDogUI();
+    if ($('confirmBox').open) $('confirmBox').close();
     for(const b of $('lobby').querySelectorAll('button')) {
       if (!['leave','copyLink','copyCode','shareInvite'].includes(b.id)) b.disabled=true;
     }
@@ -275,7 +285,7 @@ function retry() {
     const dest = active;
     if (!dest || stamp!==generation) return;
     try {
-      const result = await api('rooms/'+dest.code,{roomId:dest.id});
+      const result = await api('rooms/'+dest.code,{roomId:dest.id,resumeOnly:true});
       if (stamp===generation) connect(result.ticket);
     } catch (error) {
       if (stamp!==generation) return;
@@ -316,6 +326,7 @@ function connect(ticket) {
     clearTimeout(connectionTimer);
     clearTimeout(syncTimer);
     retrySince = attempt = 0;
+    const ended=isPlaying() && !data.room.match;
     current = data.room;
     // A mensagem pode ser da outra pessoa ou uma sincronização mais antiga.
     // Só a própria escolha confirmada (ou o fim da rodada) libera o envio.
@@ -330,6 +341,7 @@ function connect(ticket) {
     }
     online(true);
     renderLobby();
+    if (ended) toast('Partida encerrada sem resultado.');
     if (waiting) showSending();
   };
   socket.onclose = event => {
@@ -344,24 +356,24 @@ function connect(ticket) {
 }
 
 function isPlaying(){
-  return ['choose','reveal','paused'].includes(current?.match?.phase);
+  return ['choose','reveal','paused','play','place'].includes(current?.match?.phase);
 }
 function renderLobby(){
   const {game,players,host,match}=current;
   const admin=user.username===host;
   const me=players.find(p=>p.username===user.username);
-  const other=players.find(p=>p!==me);
+  const owner=players.find(p=>p.username===host);
   $('gameTitle').textContent=game.name;
   const changedScreen = $('waiting').hidden!==!!match;
   $('waiting').hidden=!!match;
   if (changedScreen) {
-    $('manage').open=false;
+    $('players').replaceChildren();
     window.scrollTo(0,0);
   }
   $('arena').hidden=!match;
   $('panel').classList.toggle('playing',!!match);
-  if ($('confirmBox').open && confirmAction?.phase!==match?.phase) $('confirmBox').close();
-  for (const id of ['again','wait','cancel','closeRoom']) $(id).disabled=!connected;
+  validatePrompt();
+  for (const id of ['again','wait','cancel','closeRoom','first','last','random','dogHelp']) $(id).disabled=!connected;
   if(match) {
     renderMatch(current,user.username);
     if(match.record==='saved' && saveSeen!==match.id) {
@@ -371,19 +383,15 @@ function renderLobby(){
     return;
   }
   stopClock();
-  $('counter').textContent=players.length+' / '+game.capacity;
-  $('players').replaceChildren(...Array.from({length:game.capacity},(_,i)=>participant(players[i],user.username,host)));
-  $('manage').hidden=!admin;
-  if(!admin) $('manage').open=false;
-  $('kick').disabled=!other;
-  $('transfer').disabled=!other?.online;
+  if(changedScreen) closeDogUI();
+  renderPlayers(current,user.username,playerAction);
   $('roomStatus').classList.toggle('ok',current.canStart);
-  $('roomStatus').textContent=players.length<game.capacity ? 'Envie o código ou o link para convidar alguém.' :
-    !players.every(p=>p.online)?'Aguardando o outro jogador se conectar…':
-    admin ? (current.canStart?'Tudo pronto para começar!':'Aguardando a confirmação do convidado…') :
+  $('roomStatus').textContent=players.length<game.capacity ? 'Convide mais '+(game.capacity-players.length)+(game.capacity-players.length===1?' pessoa.':' pessoas.') :
+    !players.every(p=>p.online)?'Aguardando a conexão dos jogadores…':
+    admin ? (current.canStart?'Tudo pronto para começar!':'Aguardando as confirmações…') :
     me.ready?'Aguardando o anfitrião iniciar…':'Confirme quando estiver pronto.';
   $('ready').classList.toggle('confirmed',!admin && me.ready);
-  $('ready').disabled=admin ? !current.canStart : !other?.online;
+  $('ready').disabled=admin ? !current.canStart : !owner?.online;
   $('ready').textContent=admin?'Iniciar partida':me.ready?'Cancelar confirmação':'Estou pronto';
 }
 
@@ -493,6 +501,7 @@ $('shareInvite').onclick = async () => {
   }
 };
 function showSending() {
+  $('cancel').disabled=true;
   $('headline').textContent='Enviando jogada…';
   $('moves').setAttribute('aria-busy','true');
   for (const button of $('moves').querySelectorAll('button')) button.disabled=true;
@@ -516,6 +525,7 @@ function send(type,params={}) {
     pendingPick={id:m.id,round:m.round,leave:false};
     showSending();
   }
+  $('cancel').disabled=true;
   ws.send(JSON.stringify({type,matchId:m?.id,round:m?.round,...params}));
   clearTimeout(readyTimer);
   readyTimer=setTimeout(()=>{
@@ -526,39 +536,16 @@ function send(type,params={}) {
     retry();
   },6500);
 }
-function ask(title,detail,label,run) {
-  confirmAction={run,phase:current?.match?.phase};
-  $('confirmTitle').textContent=title;
-  $('confirmText').textContent=detail;
-  $('accept').textContent=label;
-  $('confirmBox').showModal();
-}
-$('dismiss').onclick=()=>$('confirmBox').close();
-$('accept').onclick=()=>{
-  $('confirmBox').close();
-  confirmAction?.run();
-};
 $('ready').onclick=()=>{
   if(!current) return;
   const me=current.players.find(p=>p.username===user.username);
   if (current.host===user.username) send('start');
   else send('ready',{value:!me.ready});
 };
-const opponent=()=>current?.players.find(p=>p.username!==user.username);
-$('transfer').onclick=()=>{
-  const to=opponent();
-  if (to) ask('Passar a sala?',to.name+' poderá iniciar partidas, remover jogadores e encerrar a sala.','Transferir',()=>send('transfer',{username:to.username}));
-};
-$('kick').onclick=()=>{
-  const to=opponent();
-  if(to) ask('Remover jogador?',to.name+' vai sair da sala. A vaga ficará livre.','Remover',()=>send('kick',{username:to.username}));
-};
-$('closeRoom').onclick=()=>ask('Encerrar sala?','Todos voltarão ao hub. O convite deixará de funcionar.','Encerrar',()=>send('close'));
 for (const button of $('moves').querySelectorAll('button')) {
   button.onclick=()=>send('pick',{choice:button.dataset.move});
 }
 $('wait').onclick=()=>send(current.match.dueAt==null?'countdown':'wait');
-$('cancel').onclick=()=>ask('Encerrar partida?','A partida será cancelada para todos e não entrará nas estatísticas.','Encerrar',()=>send('cancel'));
 $('again').onclick=()=>send('lobby');
 
 function leaveRoom() {
@@ -571,7 +558,7 @@ function leaveRoom() {
   }
   action(async()=>{
     const leaving=active;
-    const ongoing=isPlaying();
+    const ongoing=isPlaying() && !current.players.find(q=>q.username===user.username)?.eliminated;
     if(ongoing) remember(returnKey(),{...leaving,until:Date.now()+300000});
     hub();
     if (ongoing) toast('Volte com o código '+leaving.code+'.');
@@ -585,9 +572,10 @@ function logout() {
   });
 }
 function leaving(fn) {
-  if (!isPlaying()) return fn();
+  if (!isPlaying() || current.players.find(q=>q.username===user.username)?.eliminated) return fn();
   const code=active.code;
-  ask('Sair durante a partida?', 'A rodada ficará pausada. Para voltar, entre na sala '+code+' com a mesma conta antes do fim da espera.','Sair',fn);
+  const matchId=current.match.id;
+  ask('Sair durante a partida?', 'A rodada ficará pausada. Para voltar, entre na sala '+code+' com a mesma conta antes do fim da espera.','Sair',fn,()=>isPlaying() && current.match.id===matchId);
 }
 $('leave').onclick=()=>leaving(leaveRoom);
 $('logout').onclick=()=>leaving(logout);
@@ -633,7 +621,7 @@ async function start() {
       setupAccount(await api('me'));
       if (pendingInvite) openJoin();
       else if (last?.code && last?.id) {
-        try { await enterRoom(last.code,last.id); }
+        try { await enterRoom(last.code,last.id,true); }
         catch (err) { if (err.status===401) throw err; hub(err.message); }
       } else hub();
     } catch (err) { signOut(err.message); }

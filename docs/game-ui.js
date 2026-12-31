@@ -1,3 +1,4 @@
+import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=040';
 // A mesma interface mostra o estado recebido do Worker e o da demonstração local.
 const node = id=>document.getElementById(id);
 const captions = {pedra:'Pedra',papel:'Papel',tesoura:'Tesoura'};
@@ -11,19 +12,29 @@ export function gameCard(game,open) {
     '<span class="numbers"><span>Partidas <b class="played"></b></span><span>Vitórias <b class="wins"></b></span></span>'+
     '<span class="create">Criar sala</span>';
   b.querySelector('strong').textContent=game.name;
-  b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
+  if(game.id==='caes'){
+    b.classList.add('puppyGame');
+    b.querySelector('.shelf').replaceChildren(...[5,9,0].map(dogArt));
+    b.querySelector('small').append('3 a 6 jogadores · Cartas');
+  } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
   b.querySelector('.played').textContent=game.played??0;
   b.querySelector('.wins').textContent=game.wins??0;
   b.addEventListener('click',()=>open(b.querySelector('.create')));
   return b;
 }
 
-export function participant(p,user,host) {
+function participant(p,user,host,act,expanded) {
   const row=document.createElement('li');
   row.className='player';
-  const avatar=document.createElement('span');
+  const mine=p && p.username===user && 'avatar' in p;
+  const avatar=document.createElement(mine?'button':'span');
   avatar.className='avatar';
-  avatar.setAttribute('aria-hidden','true');
+  if(mine) {
+    avatar.type='button';
+    avatar.setAttribute('aria-label','Escolher seu personagem');
+    avatar.classList.add('chooseAvatar');
+    avatar.onclick=pickAnimal;
+  } else avatar.setAttribute('aria-hidden','true');
   row.append(avatar);
   if (!p) {
     avatar.textContent='+';
@@ -31,13 +42,14 @@ export function participant(p,user,host) {
     row.classList.add('empty');
     return row;
   }
-  avatar.textContent=p.name[0].toUpperCase();
-  const who=document.createElement('div');
+  if('avatar' in p) avatar.append(animalIcon(p.avatar));
+  else avatar.textContent=p.name[0].toUpperCase();
+  const who=document.createElement('span');
   who.className='who';
   const name=document.createElement('strong'), handle=document.createElement('small');
   name.textContent=p.name;
   name.title=p.name;
-  handle.textContent='@'+p.username+(p.username===user?' · Você':'');
+  handle.textContent=mine?'Toque na foto · Você':'@'+p.username+(p.username===user?' · Você':'');
   who.append(name,handle);
   const status=document.createElement('span');
   status.className='state';
@@ -46,7 +58,97 @@ export function participant(p,user,host) {
   else if (p.ready) {status.textContent='✓ Pronto';status.classList.add('yes');}
   else status.textContent='Na sala';
   row.append(who,status);
+  if (user!==host || p.username===user) return row;
+
+  row.classList.add('actionable');
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='playerToggle';
+  toggle.dataset.player=p.username;
+  toggle.setAttribute('aria-label','Ações de '+p.name+' (@'+p.username+'), '+status.textContent);
+  toggle.innerHTML='<svg aria-hidden="true"><use href="#expandIcon"/></svg>';
+  toggle.prepend(avatar,who,status);
+  const options=document.createElement('div');
+  options.className='playerActions';
+  options.id='actions-'+p.username;
+  toggle.setAttribute('aria-controls',options.id);
+  const transfer=document.createElement('button');
+  transfer.type='button';
+  transfer.className='secondary small';
+  transfer.textContent='Passar anfitrião';
+  transfer.disabled=!p.online;
+  transfer.onclick=()=>act('transfer',p);
+  const remove=document.createElement('button');
+  remove.type='button';
+  remove.className='danger small removePlayer';
+  remove.innerHTML='<svg aria-hidden="true"><use href="#removeIcon"/></svg>Remover';
+  remove.onclick=()=>act('kick',p);
+  options.append(transfer,remove);
+  row.append(toggle,options);
+  setOpen(toggle,expanded===p.username);
+  toggle.onclick=()=>{
+    const open=options.hidden;
+    for (const other of node('players').querySelectorAll('.playerToggle')) setOpen(other,open && other===toggle);
+    if(open) options.scrollIntoView?.({block:'nearest'});
+  };
   return row;
+}
+function setOpen(toggle,open) {
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.nextElementSibling.hidden=!open;
+}
+
+export function renderPlayers(room,user,act) {
+  const {players,host,game}=room;
+  node('waiting').classList.toggle('pack',game.id==='caes');
+  const list=node('players');
+  const expanded=list.querySelector('.playerToggle[aria-expanded="true"]')?.dataset.player;
+  node('playerHint').hidden=host!==user || players.length<2;
+  node('counter').textContent=players.length+' / '+game.capacity;
+  node('closeRoom').hidden=host!==user;
+  list.replaceChildren(...Array.from({length:game.capacity},(_,i)=>participant(players[i],user,host,act,expanded)));
+}
+
+// Lembrar o alvo evita aplicar uma confirmação antiga a uma nova partida ou pessoa.
+let promptAction;
+export function ask(title,detail,label,run,valid=()=>true) {
+  if(!valid()) return;
+  promptAction={run,valid};
+  node('confirmTitle').textContent=title;
+  node('confirmText').textContent=detail;
+  node('accept').textContent=label;
+  node('confirmBox').showModal();
+}
+export function validatePrompt() {
+  if (node('confirmBox').open && !promptAction?.valid()) node('confirmBox').close();
+}
+export function bindHostActions(getRoom,getUser,send) {
+  const host=()=>!!getRoom() && getRoom().host===getUser();
+  const inLobby=()=>host() && !getRoom().match;
+  node('dismiss').onclick=()=>node('confirmBox').close();
+  node('accept').onclick=()=>{
+    const action=promptAction;
+    node('confirmBox').close();
+    if(action?.valid()) action.run();
+  };
+  node('closeRoom').onclick=()=>ask('Encerrar sala?','Todos voltarão ao hub. O convite deixará de funcionar.','Encerrar',()=>send('close'),inLobby);
+  node('cancel').onclick=()=>{
+    const matchId=getRoom()?.match?.id;
+    const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
+      ['choose','reveal','paused','play','place'].includes(getRoom().match.phase);
+    ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
+      ()=>send('cancel',{matchId}),valid);
+  };
+  return (type,p)=>{
+    const username=p.username;
+    const valid=()=>inLobby() && username!==getUser() &&
+      getRoom().players.some(q=>q.username===username && (type==='kick' || q.online));
+    const label=p.name+' (@'+username+')';
+    if(type==='kick') ask('Remover jogador?',label+' vai sair da sala. A vaga fica livre agora. A pessoa poderá entrar de novo com o código.',
+      'Remover',()=>send('kick',{username}),valid);
+    if(type==='transfer') ask('Passar anfitrião?',label+' poderá iniciar e encerrar partidas, remover jogadores e encerrar a sala.',
+      'Transferir',()=>send('transfer',{username}),valid);
+  };
 }
 
 function hand(id,p,winner) {
@@ -75,13 +177,13 @@ export function stopClock() { clearInterval(ticker); }
 function renderClock(m,game,now) {
   stopClock();
   const paused=m.phase==='paused';
-  const length=paused?300000:m.phase==='choose'?game.turnMs:game.revealMs;
+  const length=paused?300000:m.phase==='reveal'?game.revealMs:game.turnMs;
   const arrived=performance.now();
   const paint=()=>{
     const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
     node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
     node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
-    node('remaining').classList.toggle('short',paused || (m.phase==='choose' && left<5000));
+    node('remaining').classList.toggle('short',paused || (['choose','play','place'].includes(m.phase) && left<5000));
     if (!left) stopClock();
   };
   paint();
@@ -96,7 +198,26 @@ export function renderMatch(room,username) {
   const choosing=m.phase==='choose', paused=m.phase==='paused', finished=m.phase==='finished';
   const over=finished || m.phase==='cancelled';
   node('arena').dataset.phase=m.phase;
-  node('activeCode').textContent='Sala '+room.code+(host?' · Você é o anfitrião':'');
+  node('activeCode').textContent='Sala '+room.code;
+  node('cancel').hidden=!host || over;
+  const dogs=room.game.id==='caes';
+  node('duel').hidden=dogs;
+  node('arena').classList.toggle('dogs',dogs);
+  node('dogTable').hidden=!dogs;
+  if(dogs) {
+    renderClock(m,room.game,room.now);
+    node('moves').hidden=true;
+    node('pauseTools').hidden=!(paused && host);
+    node('wait').textContent=m.dueAt==null?'Retomar contagem':'Esperar sem limite';
+    node('afterGame').hidden=!over;
+    node('again').hidden=!host;
+    node('waitingHost').hidden=host;
+    node('saved').hidden=!finished;
+    node('saved').textContent=m.record==='saved'?'Resultado salvo na sua conta.':m.record==='pending'?'O servidor vai tentar salvar de novo.':'Salvando resultado…';
+    paintDogs(room,username,clockString);
+    return;
+  }
+  closeDogUI();
   node('round').textContent='Rodada '+m.round;
   node('goal').textContent='Até '+room.game.goal+' pontos';
   node('myScore').textContent=me.score;
