@@ -1,6 +1,6 @@
 import { gameCard, participant, renderMatch, stopClock } from './game-ui.js';
 import { API_ORIGIN } from './config.js';
-import { credential } from './credencial.js';
+import { credential, validPin, pinMessage } from './credencial.js?v=031';
 
 const $ = id => document.getElementById(id);
 const apiOrigin = location.hostname.endsWith('.github.io') ? API_ORIGIN : location.origin;
@@ -70,7 +70,9 @@ function mode(register) {
   $('name').disabled = !register;
   $('name').placeholder='Apelido (opcional)';
   $('password').autocomplete = register ? 'new-password' : 'current-password';
-  $('password').placeholder = register ? 'Mín. 8 caracteres' : 'Sua senha';
+  $('password').value = '';
+  $('password').setCustomValidity('');
+  $('password').placeholder = register ? 'Crie um PIN (3 dígitos)' : 'PIN de 3 dígitos';
   $('authenticate').textContent = register ? 'Criar e entrar' : 'Entrar';
   setPasswordVisible(false);
 }
@@ -94,7 +96,7 @@ async function api(path, body) {
       method: body ? 'POST' : 'GET',
       headers: { ...(body && {'Content-Type':'application/json'}), ...(token && {Authorization:'Bearer ' + token}) },
       body: body ? JSON.stringify(body) : undefined,
-      cache: 'no-store', signal: AbortSignal.timeout(15000)
+      cache: 'no-store', redirect:'error', signal: AbortSignal.timeout(15000)
     });
   } catch {
     throw new Error('Não consegui conectar ao servidor. Confira a conexão e tente novamente.');
@@ -135,6 +137,7 @@ function setupAccount(data) {
   clearTimeout(sessionTimer);
   sessionTimer = setTimeout(() => signOut('Sua sessão expirou. Entre novamente.'), Math.max(0,data.expires-Date.now()));
   $('credentials').reset();
+  $('password').setCustomValidity('');
   setPasswordVisible(false);
   $('welcome').textContent = 'Olá, ' + user.name + '!';
   $('games').replaceChildren(...games.map(gameButton));
@@ -421,6 +424,27 @@ $('joinCode').addEventListener('paste',event=>{
   if (id) pendingInvite={code,id};
   message();
 });
+// Evita que o maxlength transforme um PIN colado de quatro dígitos em outro de três.
+const pinInput=$('password');
+function rejectInvalidInsertion(event, text) {
+  if (typeof text!=='string') return;
+  const candidate=pinInput.value.slice(0,pinInput.selectionStart)+text+pinInput.value.slice(pinInput.selectionEnd);
+  if (!/^[0-9]{0,3}$/.test(candidate)) {
+    event.preventDefault();
+    pinInput.setCustomValidity(pinMessage);
+    message(pinMessage);
+    pinInput.select();
+  }
+}
+pinInput.addEventListener('paste', event=>rejectInvalidInsertion(event,event.clipboardData?.getData('text')));
+pinInput.addEventListener('beforeinput',event=>{
+  if (event.cancelable && event.inputType?.startsWith('insert')) rejectInvalidInsertion(event,event.data);
+});
+pinInput.addEventListener('input',()=>{
+  pinInput.setCustomValidity(validPin(pinInput.value) ? '' : pinMessage);
+  message();
+});
+pinInput.addEventListener('invalid',()=>pinInput.setCustomValidity(pinMessage));
 $('registerTab').onclick = () => mode(true);
 $('loginTab').onclick = () => mode(false);
 $('reveal').onclick = () => setPasswordVisible($('password').type==='password');
@@ -428,10 +452,10 @@ $('credentials').onsubmit = event => {
   event.preventDefault();
   action(async () => {
     const username = $('username').value.trim().toLowerCase();
-    const password = $('password').value;
+    const pin = pinInput.value;
     if (!/^[a-z0-9_][a-z0-9_.-]{2,19}$/.test(username)) throw new Error('Use de 3 a 20 caracteres no usuário, sem espaços nem acentos.');
-    if (password.length<8) throw new Error('A senha precisa de pelo menos 8 caracteres.');
-    const body = {username, name:$('name').value.trim(), credential:await credential(username,password)};
+    if (!validPin(pin)) throw new Error(pinMessage);
+    const body = {username, name:$('name').value.trim(), pin, proof:await credential(username,pin)};
     const data = await api(registering?'register':'login',body);
     setupAccount(data);
     if (pendingInvite) openJoin();

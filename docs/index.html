@@ -12,7 +12,7 @@
   <link rel="preload" href="./assets/arcade.webp" as="image">
   <link rel="preload" href="./assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" type="module"></script>
+  <script src="./app.js?v=031" type="module"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,7 @@
           <button type="button" id="loginTab" aria-pressed="true">Entrar</button>
           <button type="button" id="registerTab" aria-pressed="false">Criar conta</button>
         </div>
-        <form id="credentials">
+        <form id="credentials" method="post">
           <div class="field">
             <label for="username">Usuário</label>
             <div class="input"><svg aria-hidden="true"><use href="#user"/></svg>
@@ -57,9 +57,9 @@
             </div>
           </div>
           <div class="field">
-            <label for="password">Senha</label>
+            <label for="password">Senha <span class="optional">· 3 dígitos</span></label>
             <div class="input"><svg aria-hidden="true"><use href="#lock"/></svg>
-              <input type="password" id="password" name="password" required maxlength="128" autocomplete="current-password" enterkeyhint="go" placeholder="Sua senha">
+              <input type="password" id="password" name="password" required inputmode="numeric" pattern="[0-9]{3}" minlength="3" maxlength="3" autocomplete="current-password" enterkeyhint="go" placeholder="3 dígitos" title="Use exatamente 3 números de 0 a 9" autocapitalize="none" autocorrect="off" spellcheck="false">
               <button type="button" id="reveal" class="iconButton" aria-label="Mostrar senha"><svg aria-hidden="true"><use href="#eye"/></svg></button>
             </div>
           </div>
