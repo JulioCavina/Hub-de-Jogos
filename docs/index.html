@@ -3,16 +3,2290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="hub-build" content="0.5.1">
   <meta name="theme-color" content="#101331">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Crie uma sala, compartilhe o código e jogue com seus amigos no Hub de Jogos.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7N43VGuH3uTDo8ZxWlRTPOtIs6t5KFMZt4CFV7j1N+I='; style-src 'self' 'sha256-s3Z1oxktlvyiNdb7PQya7Ph011N1EDaOcK+G38Xy+Ro='; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
   <title>Hub de Jogos · Entrar</title>
   <link rel="icon" type="image/svg+xml" href="./assets/controle.svg">
   <link rel="preload" href="./assets/arcade.webp" as="image">
   <link rel="preload" href="./assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=050">
-  <script src="./app.js?v=050" type="module"></script>
+  <!-- Pacote gerado por npm run montar. Edite scripts/modelo.html e os módulos em docs. -->
+  <style>@font-face{font-family:Nunito;src:url(assets/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:Fredoka;src:url(assets/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root {
+  color-scheme:dark;
+  font-family:Nunito,system-ui,sans-serif;
+  color:#f7f7ff;
+  background:#0b0f29;
+  --mint:#63f5d0;
+  --soft:#b6bddc;
+  --stroke:#383d65;
+  --field:#0c0f27;
+  --purple:#302e59;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,ul {margin:0;padding:0}
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-block:14px }
+body {min-width:280px;-webkit-tap-highlight-color:transparent}
+button, summary {touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input,button,summary {scroll-margin-block:12px}
+input {font-size:max(16px,1rem)}
+button {min-width:48px}
+:root {
+  --gutter:clamp(10px,3.5vw,20px);
+  --pad:clamp(14px,4.5vw,24px);
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  --right:env(safe-area-inset-right,0px);
+  --left:env(safe-area-inset-left,0px);
+}
+button,input {font:inherit;border:0;color:inherit;background:none}
+button {display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;
+  min-height:48px;padding:0 14px;font-weight:850;transition:background .16s,color .16s,box-shadow .16s,transform .16s}
+button:disabled {cursor:wait;opacity:.68}
+button:focus-visible,input:focus-visible {outline:3px solid var(--mint);outline-offset:4px}
+button:active:not(:disabled) {transform:translateY(2px)}
+svg {width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.defs {position:absolute;width:0;height:0;overflow:hidden}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scene {position:absolute;inset:0 0 auto;height:clamp(310px,52svh,580px);pointer-events:none;background:url(assets/arcade.webp) 17% 42% / cover no-repeat}
+.scene::before {content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0f29 1%,#0b0f2970 24%,transparent 55%)}
+main {
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  min-height:100vh;min-height:100svh;min-height:100dvh;
+  padding:calc(var(--top) + 10px) max(var(--gutter),var(--right)) calc(var(--bottom) + 13px) max(var(--gutter),var(--left));
+}
+.panel {
+  margin-block:auto;position:relative;top:0;min-width:0;
+  width:min(100%,452px);padding:24px var(--pad) 27px;
+  border:1px solid #52577f;border-radius:23px;
+  background:linear-gradient(155deg,rgba(29,31,67,.975),rgba(15,17,43,.985) 86%);
+  box-shadow:0 26px 80px #05071d80,0 6px 0 #090b26cc,inset 0 1px 0 #ffffff18;
+
+}
+header,.logo,.roomTitle,.row,.invitation {display:flex;align-items:center}
+header {justify-content:center}
+.logo {user-select:none}
+.logo img {height:auto;filter:drop-shadow(0 3px 10px #40f6c325)}
+h1,h2 {font-family:Fredoka,Nunito,sans-serif}
+h1 {font-weight:650;line-height:1;color:#fff}
+h1 span {color:var(--mint)}
+.tagline,.intro {font-size:1rem;line-height:1.5;font-weight:600;color:var(--soft)}
+.tagline {text-align:center;margin-top:9px}
+.tabs {display:grid;grid-template-columns:repeat(2,1fr);margin:20px 0 17px;gap:4px;
+  background:#0c0f2a;border:1px solid #2a2e52;border-radius:15px;padding:5px}
+.tabs button {color:var(--soft);font-size:1rem;border-radius:10px;min-height:48px;padding-inline:5px}
+.tabs button[aria-pressed=true] {color:var(--mint);background:#292d51;
+  box-shadow:0 2px 5px #04051a47,inset 0 0 0 1px #9babe41e}
+
+form,.field,.choices {display:flex;flex-direction:column}
+form {gap:14px}
+.field {gap:6px}
+label,h3,.row {font-size:.975rem;font-weight:800}
+.optional {font-size:.875rem;font-weight:600;color:var(--soft)}
+.input,#joinCode {display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;
+  border-radius:13px;background:var(--field);border:1px solid var(--stroke);color:#98a1c6;
+  transition:border-color .15s,box-shadow .15s}
+.input:focus-within,#joinCode:focus {border-color:var(--mint);box-shadow:0 0 0 3px #63f5d01a;outline:none}
+.input:focus-within>svg {color:var(--mint)}
+.input input {width:100%;min-width:0;color:#fff;line-height:1.4;padding:13px 0;outline:none;font-size:max(16px,1rem);font-weight:600}
+input::placeholder {opacity:1;color:#8992b6}
+input:-webkit-autofill {-webkit-box-shadow:0 0 0 100px var(--field) inset;-webkit-text-fill-color:#fff}
+.iconButton {padding:0;width:48px;flex-shrink:0;margin-right:-11px;border-radius:8px;color:#acb5d5}
+.primary,.secondary,.quiet {border-radius:13px}
+.primary {min-height:53px;font-weight:900;font-size:1.125rem;letter-spacing:.005em;
+  background:var(--mint);color:#0c2031;box-shadow:0 4px 0 #24ae9e,0 4px 26px #42f9c81c}
+.primary.submit {margin-top:9px}
+.primary:active:not(:disabled) {box-shadow:0 2px 0 #24ae9e}
+.secondary {min-height:52px;border:1px solid #555e8a;background:#282d51;font-weight:850;color:white}
+.quiet {color:var(--soft);margin-top:12px}
+.small {font-size:.9rem;min-height:48px;padding:0 12px;margin-top:0;gap:6px}
+.full {width:100%}
+#message,.invite,.roomStatus {margin-top:17px;line-height:1.45;font-size:.93rem;text-align:center;font-weight:700}
+#message {color:#ffafbe}
+.invite,.roomStatus.ok {color:var(--mint)}
+.invite:not([hidden])+.tabs {margin-top:12px}
+#toast {position:fixed;z-index:1;bottom:max(30px,env(safe-area-inset-bottom));left:50%;
+  transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 22px;
+  background:#141838;border-radius:14px;border:1px solid #4e6e7e;box-shadow:0 8px 30px #050819a0;
+  font-size:1rem;font-weight:800;color:var(--mint);text-align:center}
+.panel.inside {width:min(100%,470px);padding:14px var(--pad) 22px}
+.inside header {justify-content:space-between;border-bottom:1px solid var(--stroke)}
+.inside #logout,.inside #leave {margin-right:-6px;padding:0 8px;border-radius:11px;white-space:nowrap;font-size:.875rem}
+h2 {font-weight:570;line-height:1.13;letter-spacing:-.015em;font-size:1.75rem;overflow-wrap:anywhere}
+.intro {margin-top:7px}
+.choices {margin:19px 0 16px;gap:14px}
+#joinForm {margin:22px 0 0;gap:22px}
+#joinCode {height:85px;font-size:2.4rem;letter-spacing:.32em;padding:0 0 0 .32em;text-align:center;
+  font-weight:900;width:100%;color:white;font-variant-numeric:tabular-nums}
+#joinCode::placeholder {color:#535b86}
+.roomTitle,.row,.invitation {justify-content:space-between;gap:6px}
+#connection {display:flex;gap:7px;align-items:center;color:var(--soft);font-size:.88rem;font-weight:750}
+#connection.on {color:var(--mint)}
+#connection::before {content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.invitation {border:1px solid #434775;border-radius:16px;margin:16px 0 17px;padding:10px 12px 7px;background:#0d112c}
+.caption,.roomStatus {color:var(--soft)}
+.caption {font-size:.88rem;font-weight:750;display:block}
+#copyCode {color:var(--mint);font-size:clamp(1.66rem,7.7vw,2.1rem);padding:0 2px 0 0;line-height:1.1;gap:6px}
+#copyCode strong {font-variant-numeric:tabular-nums;letter-spacing:.1em;font-weight:950}
+#copyCode svg {width:19px}
+.row {margin-bottom:9px}
+#counter {color:var(--soft)}
+#players {display:grid;gap:8px;list-style:none}
+.player {display:flex;align-items:center;gap:9px;border:1px solid var(--stroke);border-radius:14px;
+  padding:8px 10px;min-height:61px;background:#202444}
+.player .avatar {display:grid;place-items:center;flex:none;background:#48417e;color:#e7e4ff;
+  font:600 1.25rem Fredoka;width:38px;height:38px;border-radius:11px}
+.player:first-child .avatar {background:#1a555e;color:#a4ffe8}
+.player .who {min-width:0;flex:1}
+.who strong,.who small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who strong {font-weight:850}
+.who small,.player .state {font-size:.84rem;color:var(--soft);font-weight:700}
+.player .state.yes {color:var(--mint)}
+.player.empty {border:1px dashed #545a86;color:var(--soft);background:transparent;font-size:.93rem;font-weight:700}
+.player.empty .avatar {background:#2c2f52;color:var(--soft)}
+.roomStatus {margin:16px 0 17px}
+#ready.confirmed {color:var(--mint);border:1px solid #418d88;background:#173643;box-shadow:none}
+#ready:disabled {cursor:default}
+#backHub {margin-bottom:-7px}
+@media (hover:hover) and (pointer:fine) {
+  .tabs button[aria-pressed=false]:hover,.quiet:hover,.iconButton:hover {color:white}
+  button.danger:hover {color:#ffdaea;background:#ff83951c;border-radius:12px}
+  .primary:hover:not(:disabled) {background:#86ffde}
+  .secondary:hover,.game:hover {border-color:#9794e6;filter:brightness(1.12)}
+  .game:hover {transform:translateY(-2px)}
+  .quiet:hover,.iconButton:hover {background:#ffffff0c}
+  #copyCode:hover {color:white}
+}
+/* Identidade e catálogo */
+.logo {gap:12px}
+.logo img {width:2.65rem}
+h1 {font-size:clamp(1.7rem,8.7vw,2.5rem);letter-spacing:-.03em;white-space:nowrap}
+.inside .logo img {width:1.9rem}
+.inside h1 {font-size:clamp(1.18rem,5.7vw,1.6rem)}
+.inside header {margin-bottom:16px;padding-bottom:9px}
+.game {display:flex;flex-direction:column;align-items:center;gap:0;width:100%;overflow:hidden;
+  position:relative;isolation:isolate;border:1px solid #6655a6;border-radius:19px;
+  padding:16px 13px 20px;color:white;background:radial-gradient(ellipse at 48% 0%,#5747a9 0%,#372e73 44%,#282450 93%);
+  box-shadow:0 5px 0 #0f1126}
+.game::before {content:'';position:absolute;z-index:-1;inset:0 0 46%;opacity:.32;
+  background:radial-gradient(#d4c7ff 1px,transparent 2px) 0 0 / 24px 24px;
+  mask-image:linear-gradient(#000,transparent)}
+.sprite {display:inline-block;flex:none;width:clamp(48px,15vw,70px);aspect-ratio:1;background:url(assets/ppt.webp) no-repeat;
+  background-size:300% 100%;filter:drop-shadow(0 4px 2px #10102b4a)}
+.sprite.pedra {background-position:left center}
+.sprite.papel {background-position:center}
+.sprite.tesoura {background-position:right center}
+.shelf {display:flex;justify-content:center;gap:8px;align-items:center;margin:0 auto 6px}
+.shelf .pedra {transform:rotate(-10deg) translateY(4px)}
+.shelf .papel {transform:translateY(-4px)}
+.shelf .tesoura {transform:rotate(7deg) translateY(5px)}
+.game strong {font-family:Fredoka,Nunito,sans-serif;font-size:clamp(1.17rem,5.5vw,1.48rem);font-weight:580;line-height:1.2}
+.game small {display:flex;align-items:center;gap:6px;font-size:.925rem;font-weight:650;color:#deddfc;margin-top:6px}
+.game small svg {width:17px;height:17px}
+.numbers {display:flex;align-items:center;justify-content:center;gap:13px;margin:16px 0 17px;width:100%;
+  font-weight:700;color:#d0cef3;font-size:.94rem}
+.numbers>span {display:flex;align-items:center;gap:8px}
+.numbers>span+span {border-left:1px solid #ffffff38;padding-left:13px}
+.numbers b {font-size:1.1rem;font-weight:950;color:#fff}
+.numbers .wins {color:var(--mint)}
+.game .create {width:100%;display:grid;place-items:center;background:var(--mint);color:#102139;font-size:1.07rem;
+  font-weight:900;border-radius:12px;min-height:48px;box-shadow:0 4px 0 #24ae9e}
+@media(hover:hover) and (pointer:fine) {
+  .game:hover {border-color:#b4a7ff;transform:translateY(-2px);filter:brightness(1.05)}
+  .game:hover .shelf .papel {transform:translateY(-7px)}
+}
+.roomTitle {align-items:baseline}
+.roomTitle h2 {font-size:clamp(1.08rem,5.25vw,1.42rem);letter-spacing:-.01em}
+.player .state.host {color:#ffd883}
+#ready:disabled {opacity:.57;cursor:default}
+.danger {color:#ffb3bd}
+
+button:disabled {cursor:default}
+dialog {width:min(360px,90vw);background:#1c2042;color:#fff;padding:25px;border:1px solid #6d74a3;
+  border-radius:21px;box-shadow:0 26px 60px #0009}
+dialog::backdrop {background:#040720aa;backdrop-filter:blur(5px)}
+dialog h2 {font-size:1.6rem}
+dialog p {margin:12px 0 21px;color:#cdd3f2;line-height:1.5;overflow-wrap:anywhere}
+.dialogButtons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dialogButtons button {font-size:1rem;padding-inline:7px;min-height:48px}
+/* Partida */
+
+.panel.playing {width:min(100%,500px);padding:12px var(--pad) 19px}
+.playInfo {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;
+  font-size:.9rem;font-weight:800;color:var(--soft)}
+#round {color:white}
+#goal {font-weight:630}
+#timer {color:var(--mint);font-weight:900;font-variant-numeric:tabular-nums}
+.track {height:6px;border-radius:6px;background:#37375e;overflow:hidden;margin:8px 0 20px}
+#remaining {display:block;height:100%;border-radius:inherit;background:var(--mint);transition:width .12s linear}
+#remaining.short {background:#ffb873}
+#duel {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;
+  align-items:center;border-radius:18px;padding:clamp(10px,2svh,18px) 8px;background:#0e102b;border:1px solid #333862}
+.side {display:grid;justify-items:center;min-width:0;grid-template-columns:minmax(0,1fr);gap:9px}
+.side .nick {font-size:1rem;font-weight:850;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:100%}
+.side .hand {display:grid;place-items:center;width:min(100%,clamp(62px,11.5svh,106px));aspect-ratio:1;
+  border-radius:20px;border:2px dashed #46496e;background:#171938;color:#868cb2;font:600 2.4rem Fredoka}
+.hand .sprite {width:82%}
+.picked .hand {background:linear-gradient(135deg,#403777,#25244d);color:var(--mint);border:2px solid #6358a4}
+.side .pickName {color:var(--soft);font-size:.85rem;font-weight:700}
+.winner .hand {border-color:#59e7c5;box-shadow:0 0 23px #57eec225;background:#19414c}
+.winner .pickName,.victory {color:var(--mint)}
+.score {display:flex;gap:6px;align-items:center;font:600 clamp(1.6rem,8vw,2.25rem) Fredoka;line-height:1}
+.score span {font:800 1.25rem Nunito;color:#777fa4}
+#roundMessage {text-align:center;margin:clamp(13px,2.5svh,24px) 0;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+#headline {font:570 clamp(1.24rem,5.65vw,1.58rem)/1.2 Fredoka,Nunito,sans-serif;overflow-wrap:anywhere}
+#hint,.caption {font-size:.9375rem;color:var(--soft);line-height:1.42;margin-top:6px;font-weight:650;overflow-wrap:anywhere}
+#moves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.2vw,12px)}
+#moves button {padding:10px 3px;min-height:92px;font-size:clamp(.875rem,4vw,1.05rem);flex-direction:column;gap:5px;border:1px solid #535a8e;min-width:0;
+  border-radius:16px;background:linear-gradient(165deg,#323864,#202344);box-shadow:0 4px 0 #080c24}
+#moves .sprite {width:min(85%,clamp(50px,10svh,86px))}
+#moves button.selected {opacity:1;color:var(--mint);border-color:var(--mint);background:#173842}
+#moves button:disabled:not(.selected) {opacity:.5}
+#arena[data-phase="reveal"] .hand .sprite,#arena[data-phase="finished"] .hand .sprite {animation:pop .28s ease-out both}
+@keyframes pop {from {transform:scale(.72) rotate(-6deg)} to {transform:scale(1) rotate(0)}}
+@media(hover:hover) and (pointer:fine) {
+  #moves button:hover:not(:disabled) {border-color:#8dffdf;transform:translateY(-3px);background:#373868}
+}
+#afterGame,#activeCode {text-align:center}
+#activeCode {margin:17px 0 0;font-size:.875rem}
+#saved {margin:0 0 16px}
+#waitingHost {color:#d2d5ff}
+#arena[data-phase=paused] #timer {color:#ffd199}
+
+/* No celular apenas o espaço livre acima do formulário vai para o cenário. */
+main:has(#auth:not([hidden])),main:has(#hub:not([hidden])) {padding-top:calc(var(--top) + clamp(10px,49svh - 250px,212px))}
+main:has(#join:not([hidden])) {padding-top:calc(var(--top) + clamp(8px,42svh - 210px,154px))}
+main:has(#waiting:not([hidden])) {padding-top:calc(var(--top) + clamp(8px,38svh - 231px,132px))}
+main:has(.playing) {padding-top:calc(var(--top) + clamp(9px,31svh - 207px,86px))}
+#connection {flex:none;white-space:nowrap;font-size:.825rem;gap:5px}
+#connection::before {flex:none}
+.inside .logo {gap:6px}
+.inside header {gap:7px}
+.invitation {flex-wrap:wrap}
+.invitation .caption {font-size:.83rem;line-height:1.25;margin-top:0}
+.inviteActions {display:flex;gap:8px;align-items:center;justify-content:center}
+.inviteActions button {padding:0 9px}
+#shareInvite {background:#214b51;color:#9affea;border-color:#43877e}
+#shareInvite:not([hidden])+#copyLink {padding:0;width:48px}
+#shareInvite:not([hidden])+#copyLink span {display:none}
+#shareInvite svg {width:18px}
+#copyCode {border-radius:10px}
+#copyCode:active,.quiet:active {background:#ffffff15}
+#timer {min-width:3em;text-align:right;font-size:1rem}
+#roundMessage {text-wrap:pretty}
+.side {min-width:0}
+.side .pickName {white-space:nowrap;line-height:1.2}
+#moves button {position:relative;line-height:1.25}
+#moves button:active:not(:disabled) {box-shadow:0 2px 0 #0c1b26;background:#225959;border-color:#86ffde;transform:scale(.96)}
+#moves .selected::after {content:'✓';position:absolute;top:3px;right:6px;font-size:.87rem}
+.player .state {max-width:100px;line-height:1.2;text-align:right}
+.numbers {flex-wrap:wrap;row-gap:5px}
+button:focus-visible,summary:focus-visible {outline:3px solid #86ffde;outline-offset:2px}
+#toast {pointer-events:none;bottom:calc(var(--bottom) + 12px)}
+dialog {max-height:calc(100dvh - var(--top) - var(--bottom) - 28px);overflow-y:auto;overscroll-behavior:contain}
+#joinCode {min-width:0}
+@media (max-width:369px) {
+  :root {--gutter:10px;--pad:13px}
+  .inside .logo img {width:25px}
+  .inside #logout,.inside #leave {padding-inline:6px;font-size:.84rem}
+  .invitation {padding:9px 8px 6px}
+  .inviteActions {gap:6px}
+  #shareInvite {gap:5px;padding-inline:7px}
+  #shareInvite svg {display:none}
+  #copyCode {font-size:1.62rem;gap:4px}
+  .game small,.numbers {font-size:.84rem}
+  .game {padding-inline:11px}
+  .numbers {gap:8px}
+  .numbers>span+span {padding-left:8px}
+  .side .pickName,.player .state {font-size:.78rem}
+  .player {gap:7px;padding-inline:7px}
+  .player .avatar {width:33px;height:33px}
+  .score {gap:4px}
+  .side .nick {font-size:.91rem}
+  .playInfo {font-size:.85rem;gap:4px}
+  .roomTitle h2 {font-size:1.11rem}
+  #connection {font-size:.78rem}
+  .panel.playing {padding-inline:11px}
+  #roundMessage {min-height:72px}
+  #hint {font-size:.87rem}
+  #moves button {font-size:.86rem}
+  .dialogButtons {gap:8px}
+  dialog {padding:18px}
+}
+@media (max-width:325px) {
+  .inside .logo img {display:none}
+  .inside h1 {font-size:1.18rem}
+  .inside #leave {font-size:.8rem}
+  .side .hand {max-width:72px}
+  #connection::before {display:none}
+  .player .who small {font-size:.775rem}
+  #copyCode {font-size:1.52rem}
+  .tagline,.intro {font-size:.93rem}
+}
+/* Telas baixas e teclado virtual. O documento sempre aceita rolagem. */
+@media (max-height:735px) {
+  .panel {padding-block:18px 21px}
+  .tabs {margin:15px 0 13px}
+  .inside header {padding-bottom:5px;margin-bottom:10px}
+  .panel.inside {padding-block:8px 16px}
+  .primary.submit {margin-top:4px}
+  form {gap:12px}
+  .choices {margin:14px 0}
+  .game {padding-block:11px 16px}
+  .shelf {margin-bottom:4px}
+  .shelf .sprite {width:clamp(48px,8svh,58px)}
+  .numbers {margin-block:11px 13px}
+  .game small {margin-top:5px}
+  .invitation {margin:11px 0 12px}
+  .player {min-height:56px;padding-block:6px}
+  .roomStatus {margin:12px 0}
+  .playInfo {margin-top:11px}
+  .side {gap:6px}
+  .track {margin:6px 0 10px}
+  #duel {padding-block:10px}
+  #roundMessage {margin:12px 0}
+  #activeCode {margin-top:13px}
+  .playInfo {font-size:.86rem}
+}
+@media (max-height:610px) {
+  .panel {padding-block:14px 16px}
+  .panel.inside {padding-block:5px 10px}
+  .tabs {margin:10px 0}
+  form {gap:8px}
+  .field {gap:4px}
+  .input {min-height:50px}
+  .input input {padding-block:11px}
+  .tagline {margin-top:4px}
+  .inside header {padding-bottom:3px;margin-bottom:9px}
+  #hub h2 {font-size:1.42rem}
+  .intro {margin-top:4px}
+  .roomStatus {font-size:.86rem;margin:9px 0}
+  .invitation {margin-block:9px}
+  #players {gap:6px}
+  #duel {padding-block:8px}
+  .side .hand {width:min(100%,58px)}
+  .playInfo {margin-top:8px}
+  .track {margin:4px 0 9px}
+  #roundMessage {min-height:64px;margin:8px 0}
+  #headline {font-size:1.21rem}
+  #hint {margin-top:4px;font-size:.86rem}
+  #moves button {padding-block:6px;min-height:84px}
+  #moves .sprite {width:min(80%,50px)}
+  #activeCode {margin-top:9px;font-size:.82rem}
+  .roomTitle h2 {font-size:1.14rem}
+  #saved {margin-bottom:7px}
+  #joinForm {margin-top:12px;gap:12px}
+  #joinCode {height:65px}
+}
+@media (max-height:500px) {
+  main:has(.panel) {padding-block:calc(var(--top) + 5px) calc(var(--bottom) + 9px)}
+  #joinCode {height:56px}
+  #backHub {margin-top:5px}
+}
+@media (pointer:coarse) and (max-width:850px) {
+  main:has(form:focus-within) {padding-top:calc(var(--top) + 6px)}
+  input {scroll-margin-block:16px 76px}
+}
+/* Na horizontal as jogadas ficam à direita e o placar, à esquerda. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px) {
+  main:has(.playing) {padding-block:calc(var(--top) + 5px) calc(var(--bottom) + 9px)}
+  .panel.playing {width:min(100%,840px);position:relative;padding:4px 13px 10px}
+  .playing header {justify-content:flex-end;min-height:48px;margin-bottom:5px;padding:0}
+  .playing .logo {display:none}
+  .playing .roomTitle {position:absolute;top:4px;left:13px;right:126px;height:48px;align-items:center;justify-content:start;gap:12px}
+  .playing .roomTitle h2 {font-size:1.14rem}
+  #arena {display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);column-gap:16px;
+    grid-template-areas:"info message" "track message" "duel message" "duel actions" "code actions";align-items:center}
+  #arena .playInfo {grid-area:info;margin:0}
+  #arena .track {grid-area:track;margin-block:4px 8px}
+  #duel {grid-area:duel;gap:4px;padding:8px 5px}
+  .side .hand {width:min(100%,clamp(49px,17svh,79px))}
+  .side .nick {font-size:.86rem}
+  .side .pickName {font-size:.77rem}
+  .side {gap:5px}
+  .score {font-size:1.6rem;gap:4px}
+  #activeCode {grid-area:code;font-size:.81rem;margin-top:6px}
+  #roundMessage {grid-area:message;margin:5px 0 9px;min-height:68px}
+  #hint {font-size:.85rem;margin-top:4px}
+  #headline {font-size:1.19rem}
+  #moves,#afterGame,#pauseTools {grid-area:actions;align-self:start}
+  #moves {gap:7px}
+  #moves button {font-size:.88rem;min-height:85px}
+  #moves .sprite {width:min(87%,17svh,70px)}
+  #pauseTools button {font-size:.92rem}
+  #moves button:disabled {touch-action:pan-y pinch-zoom}
+  #lobby #simulate {margin-top:8px}
+}
+/* Desktop. A faixa à esquerda mantém a arte do fliperama. */
+@media (min-width:900px) and (min-height:541px) {
+  .scene {position:fixed;height:auto;inset:0;background-position:20% 50%}
+  .scene::before {background:linear-gradient(90deg,rgba(8,10,37,.02) 30%,rgba(10,10,36,.04) 52%,rgba(7,8,33,.28) 100%)}
+  main:has(.panel),main {flex-direction:row;align-items:center;justify-content:flex-end;
+    padding:clamp(12px,3vh,64px) max(5vw,calc((100vw - 1590px)/2 + 135px)) clamp(16px,3vh,64px) 24px}
+  .panel,.panel.inside,.panel.playing {margin-block:0;backdrop-filter:blur(12px)}
+  .panel {width:clamp(410px,34vw,475px);padding:36px clamp(26px,3vw,42px) 42px;border-radius:27px}
+  .logo img {width:3.2rem}
+  h1 {font-size:clamp(2.12rem,3vw,2.65rem)}
+  .tabs {margin:24px 0 22px}
+  form {gap:16px}
+  .field {gap:8px}
+  .panel.inside {width:clamp(423px,36vw,495px);padding:21px 30px 27px}
+  .panel.playing {width:min(48vw,535px);padding:17px 26px 23px}
+  .inside.playing header {padding-bottom:12px}
+  .inside h1 {font-size:1.6rem}
+  .inside header {padding-bottom:10px;margin-bottom:18px}
+  .roomTitle h2 {font-size:1.4rem}
+  .game {padding:17px 18px 23px}
+  .sprite {width:70px}
+  .numbers {gap:18px}
+  #moves button {min-height:107px}
+}
+@media (min-width:1280px) and (min-height:541px) {
+  main:has(.panel),main {padding-right:max(9vw,calc((100vw - 1600px)/2 + 154px))}
+}
+@media(prefers-reduced-motion:reduce) {* {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Nos celulares deitados, o menu e o convite também aproveitam a largura. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:540px) {
+  main:has(.inside), main:has(#auth:not([hidden])) {padding-block:calc(var(--top) + 5px) calc(var(--bottom) + 8px)}
+  .panel:not(.playing) {width:min(100%,800px);padding:7px 14px 12px}
+  .panel:not(.inside) {display:grid;grid-template-columns:minmax(0,1fr) 1.25fr;column-gap:24px;align-items:center}
+  .panel:not(.inside) .logo {gap:7px;flex-direction:column}
+  .panel:not(.inside) .logo img {width:3.3rem}
+  .panel:not(.inside) h1 {font-size:clamp(1.52rem,4.5vw,2.05rem)}
+  .panel:not(.inside) #message {grid-column:1/-1;margin-top:9px}
+  .panel:not(.inside) .tagline {font-size:.91rem}
+  .panel:not(.inside) .field {gap:2px}
+  .panel:not(.inside) .tabs {margin:6px 0 8px;padding:3px}
+  .panel:not(.inside) form {gap:6px}
+  .panel:not(.inside) .input {gap:7px;padding-inline:10px}
+  .panel:not(.inside) .iconButton {margin-right:-7px}
+  .panel:not(.inside) .primary.submit {margin-top:0;min-height:48px}
+  .panel:has(#nameField:not([hidden])) .tagline {display:none}
+  .panel:not(.inside) #auth label {
+    position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+  }
+  .inside:not(.playing) header {margin:0 0 7px;padding:0}
+  .inside h1 {font-size:1.4rem}
+  .inside .logo img {width:28px}
+  #hub {display:grid;grid-template-columns:.92fr 1.08fr;grid-template-rows:auto auto auto;align-items:center;gap:7px 16px}
+  #hub h2 {align-self:end;font-size:1.45rem}
+  #hub .choices {grid-column:2;grid-row:1/4;margin:0}
+  #hub .game {padding:7px 7px 11px}
+  #hub .shelf {margin-bottom:3px}
+  #hub .sprite {width:46px}
+  #hub .game strong {font-size:1.1rem}
+  #hub .game small {font-size:.79rem;margin-top:3px}
+  #hub .numbers {margin:8px 0}
+  #hub .intro {font-size:.96rem;margin:0;align-self:start}
+  #showJoin {align-self:start;padding-inline:6px;gap:6px}
+  #join {max-width:440px;margin:auto;text-align:center}
+  #join h2 {font-size:1.4rem}
+  #joinForm {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+  #joinForm button {padding-inline:8px}
+  .inside:not(.playing):has(#lobby:not([hidden])) .logo {display:none}
+  .inside:not(.playing):has(#lobby:not([hidden])) header {justify-content:flex-end}
+  #lobby:has(#waiting:not([hidden])) .roomTitle {position:absolute;top:7px;left:14px;right:115px;height:48px;align-items:center;justify-content:start;gap:10px}
+  #waiting {display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-items:center;
+    grid-template-areas:"invite list" "invite players" "notice players" "ready manage"}
+  #waiting .invitation {grid-area:invite;flex-wrap:wrap;justify-content:space-around;gap:6px;padding:7px;margin:0}
+  #waiting .inviteActions button {padding-inline:6px;font-size:.86rem}
+  #waiting .inviteActions #shareInvite svg {display:none}
+  #waiting .row {grid-area:list;margin:0}
+  #waiting #players {grid-area:players}
+  #waiting #ready {grid-area:ready;min-height:48px}
+  #waiting #closeRoom {grid-area:manage;margin:0}
+  #waiting #roomStatus {grid-area:notice;margin:2px 0}
+  #waiting #copyCode {font-size:1.56rem;gap:3px}
+  .inviteActions {gap:5px}
+  #players .player {padding:6px;gap:7px}
+  #players .avatar {width:30px;height:30px}
+  .roomStatus {line-height:1.28}
+}
+
+/* A linha inteira é um botão somente quando o anfitrião pode agir. */
+#players {grid-template-columns:minmax(0,1fr)}
+#playerHint {font-weight:700;color:#b9bfe5;font-size:.8rem;margin-left:auto;margin-right:6px}
+#players .player.actionable {display:block;min-width:0;padding:0}
+.playerToggle {display:flex;width:100%;min-height:59px;justify-content:flex-start;padding:8px 10px;text-align:left;border-radius:13px}
+.playerToggle svg {color:var(--mint);height:18px;width:18px;stroke-width:2.5}
+.playerToggle[aria-expanded=true] svg {transform:rotate(180deg)}
+.playerToggle[aria-expanded=true] {background:#9b97ff0d}
+.player:has(.playerToggle[aria-expanded=true]) {border-color:#797ec2}
+.playerActions {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;padding:0 8px 8px}
+.playerActions button {min-width:0;padding:4px;line-height:1.2;gap:4px}
+.playerActions .removePlayer,#cancel {border-radius:12px;background:#ff81940d;border:1px solid #ff9eb445}
+.removePlayer svg {width:19px;stroke-width:2.6}
+#closeRoom {margin:12px 0 -5px}
+.matchFooter {grid-area:code;display:flex;gap:5px;align-items:center;justify-content:space-between;margin-top:16px}
+.matchFooter #activeCode {margin:0;white-space:nowrap}
+.matchFooter:has(#cancel[hidden]) {justify-content:center}
+#cancel {min-height:48px}
+#cancel svg {width:18px}
+@media(hover:hover) {
+  .playerToggle:hover {background:#ffffff0b}
+  #cancel:hover,.playerActions .removePlayer:hover {background:#ff8ca01c}
+}
+@media(max-width:365px),(max-height:540px) and (orientation:landscape) {
+  .playerToggle {padding:6px;gap:6px;min-height:54px}
+  .playerToggle svg {width:16px}
+  .playerActions {padding:0 6px 6px;gap:6px}
+  .playerActions button,#cancel {font-size:.83rem;gap:3px}
+  #cancel {padding:0 7px}
+  .matchFooter {margin-top:8px}
+  #playerHint {font-size:.75rem;margin-right:2px}
+  .player .state {font-size:.76rem}
+}
+@media(max-width:340px),(max-width:650px) and (orientation:landscape) {
+  .playerToggle .avatar {display:none}
+  #cancel svg {display:none}
+}
+@media(max-height:670px) {.matchFooter {margin-top:9px}}
+
+/* Cachorrinhos Explosivos */
+.dogArt {display:block;flex:none;aspect-ratio:1;background:url(assets/caes.webp) no-repeat;background-size:300% 300%;border-radius:9px}
+.extraArt {background-image:url(assets/caes-extra.webp);background-size:300% 200%}
+.animal {position:relative;display:inline-grid;place-items:center;flex:none;width:40px;aspect-ratio:1;border-radius:50%;background-image:url(assets/avatares.webp);background-size:400% 500%;box-shadow:0 0 0 2px #aba4eb,0 3px 0 #11152f}
+.animal.unknown {background:#33395f;color:#b8c6eb}
+.animal.unknown svg {position:absolute;inset:20%;width:60%;height:60%}
+#players .player .avatar:has(.animal) {background:none;padding:0;border-radius:50%;height:48px;width:48px}
+#players .player .avatar.chooseAvatar {position:relative;display:grid}
+.chooseAvatar .animal {box-shadow:0 0 0 2px var(--mint)}
+.chooseAvatar:after {content:'+';position:absolute;right:0;bottom:0;width:18px;height:18px;line-height:16px;border-radius:50%;color:#0b1430;background:var(--mint);font-size:18px}
+.pack .who small {font-size:.76rem}
+.pack .player:has(.chooseAvatar) .who small {color:var(--mint)}
+.shelf .dogArt {width:clamp(52px,17vw,77px);border:2px solid #ffe9d4;box-shadow:0 3px 0 #240d29}
+.shelf .dogArt:first-child {transform:rotate(-13deg) translateX(7px)}
+.shelf .dogArt:nth-child(2) {transform:translateY(-4px) scale(1.05);z-index:1}
+.shelf .dogArt:last-child {transform:rotate(13deg) translateX(-7px)}
+.game.puppyGame {border-color:#b76a6f;background:radial-gradient(ellipse at 50% 0%,#cf5f43 0%,#763452 57%,#412039)}
+.puppyGame .create {background:#ffcf62;color:#361a23;box-shadow:0 4px 0 #de8147}
+main:has(#hub:not([hidden])) {padding-top:calc(var(--top) + clamp(8px,46svh - 352px,105px))}
+main:has(#waiting.pack:not([hidden])) {padding-top:calc(var(--top) + 8px)}
+#hub:has(.puppyGame) .game {padding:11px 12px 15px}
+#hub:has(.puppyGame) .numbers {margin:8px 0 10px;font-size:.85rem}
+#hub:has(.puppyGame) .shelf :is(.sprite,.dogArt) {width:clamp(44px,7svh,61px)}
+#hub:has(.puppyGame) .game strong {font-size:clamp(1.1rem,5.2vw,1.38rem)}
+#hub:has(.puppyGame) .shelf {margin:2px auto 5px}
+#hub:has(.puppyGame) .game small {margin-top:3px}
+#hub:has(.puppyGame) .choices {margin:12px 0}
+.dogRow {display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dogDialog {width:min(94vw,425px);padding:10px 18px 19px;max-height:90svh;overscroll-behavior:contain;scrollbar-width:thin}
+.dogDialog .dogRow {position:sticky;top:-10px;z-index:2;background:#1c2042;padding-block:2px 4px}
+.dogDialog h2 {font-size:clamp(1.15rem,5vw,1.42rem)}
+.dogDialog .x {font-size:1.8rem;padding:0;line-height:1;color:var(--soft);border-radius:50%}
+.dogDialog .x:hover {background:#ffffff12}
+#dogSetup {text-align:center}
+#setupArt {margin:16px 0 22px}
+#dogSize,#animalOptions {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 5px}
+#dogSize button {min-width:0;padding:0 5px;font-size:1.1rem}
+#dogSize button[aria-pressed=true], .animalOption[aria-pressed=true] {background:#155851;color:var(--mint);border-color:var(--mint)}
+#dogSizeInfo,#positionHelp {font-size:.87rem;color:var(--soft);line-height:1.35}
+#animalOptions {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.animalOption {flex-direction:column;padding:8px 3px 6px;border:1px solid #5e6287;border-radius:13px;font-size:clamp(.74rem,3.2vw,.9rem)}
+.animalOption .animal {width:min(100% - 8px,84px)}
+#dogGuide p,#dogDetails p {font-size:.96rem;margin:10px 0 15px}
+#dogGuide b {color:#fff}
+#guideCount {color:var(--mint);margin-top:18px}
+.sample {display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--stroke);align-items:center}
+.sample .dogArt {width:69px}
+.sample div span {display:block;color:#cdd3f2;line-height:1.3;font-size:.86rem;margin-top:3px}
+#dogPic .dogArt {width:min(100%,30svh,235px);margin:6px auto 16px;border:3px solid #ffedd1;border-radius:14px}
+#dogActions {display:grid;gap:9px}
+#dogActions h3 {margin-top:9px}
+#dogActions .target {justify-content:flex-start;text-align:left;padding:7px 10px;overflow-wrap:anywhere;min-width:0;font-size:.94rem}
+.target .animal {width:32px}
+#lobby:has(#arena.dogs:not([hidden])) .roomTitle h2 {font-size:clamp(1rem,4.8vw,1.35rem)}
+#arena.dogs {display:block}
+.dogs #roundMessage {margin:6px 0 10px;min-height:0}
+.dogs #headline {font-size:1.24rem;line-height:1.15}
+.dogs #hint {font-size:.87rem;margin:4px 0;line-height:1.28}
+#dogTable {min-width:0}
+#dogBoard {position:relative;height:clamp(235px,32svh,300px);isolation:isolate;margin:3px 0 6px}
+#dogBoard:before {content:'';position:absolute;inset:7% 4%;border:4px solid #7761a5;outline:2px solid #36325a;border-radius:50%;z-index:-1;
+background:radial-gradient(ellipse,#246e73 0%, #164b5a 52%,#153244 82%);box-shadow:inset 0 0 0 4px #112b42,inset 0 0 0 5px #c9fff141,0 6px 0 #070c27}
+#dogBoard:after {content:'';position:absolute;inset:17% 13%;border:1.5px dashed #88dbbe47;border-radius:50%;z-index:-1}
+.dogSeat {display:flex;align-items:center;flex-direction:column;position:absolute;transform:translate(-50%,-50%);width:28%;text-align:center;gap:0;font-weight:850}
+.dogSeat .animal {width:clamp(32px,4.9svh,44px);margin-bottom:4px}
+.dogSeat strong,.dogSeat small {background:#171a38;display:block;line-height:1.22;padding:1px 5px;font-size:.78rem;border-radius:6px;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dogSeat small {font-weight:850;color:#ffb6bb;font-size:clamp(.64rem,2.8vw,.745rem);margin-top:-2px}
+.dogSeat.turn .animal {box-shadow:0 0 0 3px #ffda62,0 0 0 6px #fab81e41,0 0 22px #ffa6328c}
+.dogSeat.turn strong,.dogSeat.turn small {background:#ffdc6b;color:#3b1b17}
+.dogSeat.next small {color:#77f8d7}
+.dogSeat.out .animal {filter:grayscale(1);opacity:.54}
+.dogSeat.out strong {text-decoration:line-through;color:#b9bfd6}
+.dogSeat .animal i,.miniCard i {font:900 .71rem Nunito,sans-serif;position:absolute;right:-7px;bottom:-1px;display:grid;place-items:center;min-width:19px;height:19px;background:#131937;border:1px solid #8889c9;color:#fff;border-radius:20px;padding:0 3px}
+#tableCenter {position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;gap:12px;transform:translate(-50%,-50%)}
+#drawPile,.flyCard,#centralCard {width:clamp(46px,13vw,65px);height:clamp(59px,16vw,77px);border-radius:9px;display:grid;place-items:center;padding:0;overflow:hidden}
+#drawPile,.cardBack {transform:rotate(-7deg);color:#fff;border:3px solid #fff4de;background:radial-gradient(circle at 50% 50%,#2c1c58 0 39%,transparent 40%),repeating-linear-gradient(45deg,#9165d8 0 5px,#6e50bc 5px 11px);box-shadow:-2px 3px 0 #342354,-4px 5px 0 #c6adf4,-6px 7px 0 #372e6b;opacity:1;font-size:1.02rem}
+#drawPile:disabled {opacity:1}
+#centralCard {transform:rotate(7deg);border:2px dashed #97c6c5;color:#87bfbd;background:#12253e55}
+#centralCard:has(.dogArt),.flyCard {border:2px solid #fff1d0;background-color:#ffecba;box-shadow:0 3px 1px #091f33a1}
+#centralCard .dogArt,.flyCard .dogArt {width:100%;border-radius:5px}
+.flyCard {position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+#dogHand {display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:7px;overflow-y:auto;overflow-x:hidden;max-height:284px;padding:6px 4px 8px;scrollbar-width:thin}
+#dogChoice .dogRow {margin:10px 0 0;font-size:.86rem}
+#deckCount {color:var(--soft);font-size:.8rem}
+#dogPeek {color:var(--mint);font-size:.86rem;padding-top:7px}
+.miniCard {position:relative;flex:none;display:block;padding:2px;border:1px solid #8880c6;background:#302956;color:#fff;border-radius:10px;width:clamp(76px,20vw,94px);scroll-snap-align:start}
+.miniCard .dogArt {width:100%;border-radius:7px}
+.miniCard strong {display:block;font-size:.72rem;line-height:1.1;padding:6px 0}
+.miniCard.paired {border-color:#fec86b;background:#6c3939}
+.miniCard i {top:3px;right:3px;border-color:#ffe3b8}
+.dogNews {gap:8px;min-height:48px;font-size:.85rem;color:var(--soft);line-height:1.28;overflow-wrap:anywhere}
+#dogHelp {flex:none;padding-inline:9px;font-size:.83rem;white-space:nowrap}
+#dogPosition {padding:12px;border-radius:15px;background:#282349;border:1px solid #997ac0;margin:9px auto}
+.spotButtons,.dropActions {display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px}
+.dropActions {grid-template-columns:1fr 1fr;margin:0 0 12px}
+.dropActions button,.spotButtons button {font-size:.87rem;padding:4px}
+#spot {min-width:0;width:100%;padding:5px;text-align:center;min-height:48px;background:#10152e;border:1px solid #938bce;border-radius:12px;font-weight:900;font-size:1.2rem}
+.mixLabel {display:flex;align-items:center;min-height:53px;gap:7px;line-height:1.2;font-size:.9rem}
+#mix {appearance:auto;min-height:20px;width:22px;height:22px;flex:none;accent-color:var(--mint)}
+.dogs .matchFooter {margin-top:4px}
+@media(max-width:360px) {
+  .animal {width:34px}
+  .pack .playerToggle .avatar:has(.animal) {width:35px!important}
+  .pack .playerToggle .state {font-size:.71rem}
+  #tableCenter {gap:7px}
+  .dogSeat strong {font-size:.73rem}
+  .dogSeat small {font-size:.625rem;padding-inline:2px}
+  .dogDialog {padding-inline:12px}
+  .dropActions button {font-size:.8rem}
+  .miniCard {width:72px}
+}
+@media(min-width:780px) and (min-height:541px) {
+  .panel.inside.playing:has(.dogs:not([hidden])) {width:min(96%,800px)}
+  #dogTable {display:grid;grid-template-columns:1.1fr 1fr;gap:12px 22px;align-items:center}
+  #dogChoice,#dogPosition {min-width:0}
+  #dogBoard {height:321px}
+  .dogNews {grid-column:1/-1}
+  .dogSeat .animal {width:49px}
+  .miniCard {width:88px}
+  .dogs #pauseTools,.dogs #afterGame {max-width:380px;margin:0 auto}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  #arena.dogs {display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"info message" "track message" "table table" "code actions";column-gap:10px}
+  #dogTable {grid-area:table;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;align-items:center}
+  #dogBoard {height:226px}
+  .dogNews {grid-column:1/-1}
+  #dogChoice,#dogPosition {min-width:0}
+  .miniCard {width:71px}
+  #centralCard,#drawPile {width:47px;height:58px}
+  .dogSeat .animal {width:32px}
+  .dogSeat small {font-size:.65rem}
+  #tableCenter {gap:8px}
+  #arena.dogs #roundMessage {margin-block:0}
+  #lobby:has(#arena.dogs:not([hidden])) .roomTitle h2 {font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce) {.flyCard{display:none}}
+@media(max-width:779px) and (orientation:portrait) {
+  main:has(.playing .dogs:not([hidden])) {padding-block:calc(5px + var(--top)) calc(9px + var(--bottom))}
+  .panel.playing:has(.dogs:not([hidden])) {position:relative;padding-block:4px 9px}
+  .playing:has(.dogs:not([hidden])) header {justify-content:flex-end;margin-bottom:6px;padding:0}
+  .playing:has(.dogs:not([hidden])) .logo {display:none}
+  .playing:has(.dogs:not([hidden])) .roomTitle {position:absolute;left:var(--pad);right:105px;top:4px;height:48px;align-items:center}
+  #lobby:has(#arena.dogs:not([hidden])) .roomTitle h2 {line-height:1.02;font-size:1rem}
+  .playing:has(.dogs:not([hidden])) #connection.on {font-size:0;gap:0;min-width:9px}
+  .dogs .playInfo {margin-top:3px}
+  .dogs .track {margin-block:5px}
+  #dogChoice .dogRow {margin-top:6px}
+  .dogs #hint {font-size:.81rem}
+  #dogBoard {height:clamp(216px,30svh,265px)}
+}
+@media(max-width:365px),(orientation:landscape) and (max-height:540px) {
+  .dogSeat strong {font-size:.71rem}
+  .dogSeat small {font-size:.61rem;padding-inline:2px}
+}
+
+button.dogSeat {padding:0;min-width:48px;min-height:48px;border-radius:12px}
+button.dogSeat:active:not(:disabled) {transform:translate(-50%,-50%) scale(.96)}
+#orderList {display:grid;gap:7px}
+.orderRow {display:flex;align-items:center;gap:12px;padding:10px;background:#141930;border-radius:12px;overflow-wrap:anywhere}
+.orderRow strong,.orderRow small {display:block}
+.orderRow small {color:#c1c7e7}
+.orderRow:first-child small {color:var(--mint)}
+
+/* Controles da mão e da devolução */
+#buyCard {min-height:50px;margin-bottom:3px;background:linear-gradient(180deg,#86ffdf,#49eac2);color:#0b3043;box-shadow:0 3px 0 #238177}
+#drawPile:enabled {border-color:var(--mint)}
+#drawPile:disabled,.spotButtons button:disabled {cursor:default}
+#dogChoice,#dogPosition {width:100%;min-width:0}
+#dogPosition {padding-inline:clamp(7px,2vw,12px)}
+.spotButtons {grid-template-columns:repeat(2,minmax(0,1fr)) minmax(47px,1.28fr) repeat(2,minmax(0,1fr));gap:4px}
+.spotButtons button {font:700 1.65rem/1 Nunito,sans-serif;min-width:0;min-height:48px;padding:0 0 3px}
+#first,#last {color:var(--mint)}
+.spotButtons button:disabled {opacity:.38}
+#positionHelp {color:var(--soft);font-size:.82rem;line-height:1.25}
+#handHelp {font-size:.78rem;text-align:center;line-height:1.2;color:#c5c9e8}
+.mouseTip {display:none}
+.miniCard {width:clamp(83px,22vw,98px);min-width:0;-webkit-touch-callout:none;touch-action:manipulation}
+.miniCard strong {display:grid;place-items:center;overflow-wrap:anywhere;font-size:.72rem;min-height:36px;line-height:1.06;padding:4px 0}
+.miniCard.playable {border-color:#7df2d8;box-shadow:inset 0 -3px #377570}
+.miniCard.playable.paired {border-color:#ffc884;box-shadow:inset 0 -3px #ad633e}
+.miniCard.canVeto {border-color:#ffaeaa;background:#a1304e;box-shadow:0 0 0 2px #ff6a87}
+#cardTip,#dogAlert {position:fixed;background:#121735;border-radius:16px;box-shadow:0 10px 36px #050719ab;display:grid;pointer-events:none;line-height:1.25;overflow-wrap:anywhere}
+#cardTip {z-index:60;gap:4px;width:min(276px,100vw - 16px);padding:13px 15px;border:1px solid #7be1d0;font-size:.94rem}
+#cardTip b {color:var(--mint);font-size:1.03rem}
+@media (hover:hover) and (pointer:fine) {
+  .mouseTip {display:inline}
+  .touchTip {display:none}
+  .miniCard:hover {transform:translateY(-3px);border-color:white}
+  .miniCard:not(.playable) {cursor:help}
+}
+#reactionBox {position:relative;display:flex;align-items:center;gap:10px;background:#272849;border:1px solid #8274b2;border-radius:14px;overflow:hidden;padding:9px 10px 13px}
+#playedPic .dogArt {width:clamp(42px,12vw,54px);border:2px solid #fbe2c9}
+#playedText {flex:1;display:grid;min-width:0;font-size:.97rem;line-height:1.17;overflow-wrap:anywhere}
+#playedDetail {color:#e3ddff;font-size:.8rem}
+#replyTime {color:#ffd379;font-weight:900;font-variant-numeric:tabular-nums}
+.replyTrack {position:absolute;inset:auto 0 0;height:5px;background:#151632}
+#replyLeft {display:block;width:100%;height:100%;background:linear-gradient(90deg,#ff7d88,#ffdc7b);transition:width .09s linear}
+#sayNo {background:#ff767e;border:1px solid #ffb6b1;color:#390e2b;font-size:1rem;min-width:83px;padding:0 12px;border-radius:12px;box-shadow:0 3px 0 #ad3551}
+.vetoArt {position:relative;container-type:inline-size}
+.vetoArt:after {content:'×';display:grid;place-items:center;position:absolute;right:3%;bottom:3%;width:42%;height:42%;color:white;border-radius:50%;background:#d01848;border:2px solid #fff9eb;font:900 40cqi/.9 Nunito,sans-serif;box-shadow:0 2px 5px #260821b5}
+/* Avise tanto a pessoa atingida quanto quem assiste à mesa. */
+#dogAlert {inset:calc(10px + var(--top)) 0 auto;z-index:68;width:min(375px,100vw - 20px);margin-inline:auto;padding:10px;grid-template-columns:auto 1fr;gap:11px;align-items:center;border:2px solid #ffbf69;background:linear-gradient(120deg,#5d2a28,#2f233f)}
+#dogAlert .dogArt {width:54px}
+#dogAlert b,#dogAlert div span {display:block}
+#dogAlert b {color:#ffe5a0;line-height:1.13;margin-bottom:4px}
+#dogAlert div span {font-size:.88rem}
+#dogAlert.stopCard {border-color:#ff8598;background:linear-gradient(120deg,#691a45,#341932)}
+#dogAlert.stopCard b {color:#ffd4de}
+.comicBoom,.comicVeto {position:absolute;inset:0;z-index:8;margin:auto;display:grid;place-items:center;pointer-events:none;transform:rotate(-9deg);animation:stamp 1.3s both}
+.comicBoom {width:144px;height:112px;font:700 2rem Fredoka,sans-serif;background:radial-gradient(#ffed82 0 33%,#ffad45 53%,#ff5147 68%);color:#601530;text-shadow:0 2px #fff8cd;clip-path:polygon(0 42%,22% 35%,10% 7%,36% 22%,50% 0,58% 19%,86% 3%,77% 29%,100% 24%,87% 48%,100% 71%,75% 66%,89% 92%,61% 81%,51% 100%,41% 78%,13% 99%,23% 70%,0 73%,16% 56%)}
+.comicVeto {width:88px;height:88px;border-radius:50%;border:5px solid #fff8e0;box-shadow:0 3px 0 #9a1439,0 6px 20px #1506137d;color:white;background:#db1542;font:900 5.1rem/.83 Nunito,sans-serif;animation-duration:.85s}
+.blastRing {position:absolute;inset:-6px;border-radius:50%;border:4px solid #ffbe48;box-shadow:0 0 12px #ff762d;animation:shock 1s both;pointer-events:none}
+.dogSeat.out .animal:has(.blastRing) {filter:none;opacity:1}
+.dogSeat .animal .blastRing .spark {position:absolute;inset:50% auto auto 50%;width:7px;height:11px;min-width:0;padding:0;border-radius:3px;border:none;background:#ffcb57}
+.dogSeat .animal .blastRing .spark:nth-child(3n) {background:#ff694e}
+.dogSeat .animal .blastRing .spark:nth-child(3n+1) {background:#fff1b6}
+.animal.burstSeat {animation:bounceSeat .64s both}
+@keyframes stamp {0%{opacity:0;transform:rotate(12deg) scale(.45)}17%{opacity:1;transform:rotate(-12deg) scale(1.14)}29%,73%{opacity:1;transform:rotate(-9deg) scale(1)}100%{opacity:0;transform:rotate(-9deg) scale(1.18)}}
+@keyframes shock {0%,48%{border-color:#ffcc51}100%{border-color:transparent;box-shadow:none}}
+@keyframes bounceSeat {0%,100%{transform:none}24%,49%{transform:rotate(-11deg) scale(1.23)}40%,70%{transform:rotate(11deg) scale(1.05)}}
+@media(max-width:360px),(orientation:landscape) and (max-height:540px) {
+  #reactionBox {gap:6px;padding-inline:7px}
+  #sayNo {min-width:70px;padding-inline:7px;font-size:.92rem}
+  .miniCard {width:79px}
+  .miniCard strong {font-size:.685rem}
+  #playedText {font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce) {.comicVeto,.comicBoom {transform:none}}
+
+/* A mão inicial inteira cabe em duas linhas, mesmo com cópias repetidas. */
+#dogHand .miniCard {width:calc((100% - 14px) / 3);max-width:96px;min-height:84px;display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+#dogHand .miniCard .dogArt {width:100%;min-height:0}
+#dogHand .miniCard strong {width:100%;min-height:30px;flex:1}
+#dogHand .miniCard.paired i {background:#633a1e;color:#ffe2a6;line-height:1}
+#dogHand .miniCard:focus-visible {outline-offset:0}
+.build {grid-column:1/-1;text-align:center;letter-spacing:.035em;font-size:.72rem;font-weight:800;line-height:1.2;color:var(--soft);margin:10px 0 0}
+#tableIssue {border:1px solid #eeab78;border-radius:16px;background:#42273b;padding:15px;margin-block:16px}
+#tableIssue h3 {color:#ffdc9c}
+#tableIssue p {margin:7px 0 16px}
+#tableIssue button {margin-top:6px}
+@media(max-width:380px) {
+  #dogHand .miniCard strong {font-size:clamp(.64rem,3vw,.71rem)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  #dogHand .miniCard {max-width:76px}
+  #dogHand {max-width:265px;max-height:257px;margin-inline:auto}
+}
+</style>
+  <script type="module">// Sempre use texto para que 007, por exemplo, mantenha os três dígitos.
+const validPin = pin => typeof pin === 'string' && /^[0-9]{3}$/.test(pin);
+const pinMessage = 'Use exatamente 3 números de 0 a 9.';
+
+// O site envia os dados de autenticação via POST por HTTPS, sem gravá-los no navegador.
+// O custo maior fica no dispositivo, uma vez por login, fora da CPU do Worker.
+async function credential(username, password) {
+  if (!validPin(password)) throw new Error(pinMessage);
+  const utf8 = text => new TextEncoder().encode(text);
+  const key = await crypto.subtle.importKey('raw', utf8(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({
+    name: 'PBKDF2', hash: 'SHA-256', iterations: 600000,
+    salt: utf8('hub-de-jogos:login:v1:' + username.trim().toLowerCase())
+  }, key, 256);
+  return Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2,'0')).join('');
+}
+
+// As casas iniciais reservadas mantêm os índices das ilustrações já existentes.
+const dn=id=>document.getElementById(id);
+const cardInfo=[
+  null,null,null,null,
+  ['Pular turno','Termine sua vez sem comprar.'],
+  ['Ver o topo','Veja em segredo as duas próximas cartas do monte, na ordem da compra.'],
+  ['Desarmar','Proteção automática. Ao comprar uma bomba, descarte esta carta e devolva a bomba em segredo.'],
+  ['Embaralhar','Misture todas as cartas do monte, inclusive as bombas.'],
+  ['Escolher próximo','Escolha quem joga depois de você. A ordem continua a partir dessa pessoa.'],
+  ['Cachorro-bomba','Use Desarmar automaticamente ou seja eliminado. A compra não aceita Não.'],
+  ['Atacar','Mande uma carta aleatória da mão de um rival para o fundo do monte.'],
+  ['Roubar','Escolha outro jogador e pegue uma carta aleatória da mão dele.'],
+  ...['X-doguinho','Rosquinha','Taco-pug'].map(n=>[n,'Junte duas iguais para roubar uma carta aleatória. Toque numa das duas e escolha o alvo.']),
+  ['Não','Bloqueie uma ação ou reverta outro Não em até 4 segundos. Só vale durante uma janela de reação.']
+];
+const nicknames=['Bombeiro','Astronauta','Chef','Pirata','Guarda','Rockstar','Lorde','Diva','Sapinho','Mago','Marujo','Cientista','Caubói','Príncipe','Esquiador','Abelhinha','Skatista','Florista','Ninja','Piloto'];
+const dogEl=(tag,cls,value)=>{
+  const el=document.createElement(tag);
+  el.className=cls;
+  if(value!=null) el.textContent=value;
+  return el;
+};
+const dogBtn=(label,click,cls='secondary small')=>{
+  const b=dogEl('button',cls,label);b.type='button';b.onclick=click;return b;
+};
+function dogArt(i){
+  const veto=i===15;
+  if(veto) i=1;
+  const el=dogEl('span','dogArt'+(i>=9?' extraArt':'')+(veto?' vetoArt':''));
+  const k=i%9;
+  el.setAttribute('aria-hidden','true');
+  el.style.backgroundPosition=(k%3*50)+'% '+(Math.floor(k/3)*(i>=9?100:50))+'%';
+  return el;
+}
+function animalIcon(i){
+  const el=dogEl('span','animal');
+  if(i==null) {
+    el.classList.add('unknown');
+    el.innerHTML='<svg aria-hidden="true"><use href="#user"/></svg>';
+  } else el.style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*25)+'%';
+  return el;
+}
+let dogRoom,dogUser,dogSend,detailKey,placeKey,previousPlay='';
+function pickAnimal(){
+  const room=dogRoom();
+  if(room?.match || !room?.avatars?.length) return;
+  const p=room.players.find(p=>p.username===dogUser());
+  dn('animalOptions').replaceChildren(...room.avatars.map(i=>{
+    const b=dogBtn(nicknames[i],()=>{
+      dn('animalPick').close();
+      dogSend('avatar',{value:i});
+    },'animalOption');
+    b.setAttribute('aria-pressed',String(p?.avatar===i));
+    b.prepend(animalIcon(i));
+    return b;
+  }));
+  dn('animalPick').showModal();
+}
+function guide(game,n) {
+  const total=game.copies.reduce((a,b)=>a+b,0)*n;
+  dn('guideCount').textContent=total+' cartas para '+n+' pessoas';
+  dn('cardCatalog').replaceChildren(...cardInfo.flatMap((info,i)=>{
+    if(!info || !game.copies[i]) return [];
+    const [title,text]=info;
+    const row=dogEl('div','sample');
+    const d=dogEl('div','');d.append(dogEl('b','',title+'  ·  '+game.copies[i]*n+'×'),dogEl('span','',text));
+    row.append(dogArt(i),d);return row;
+  }));
+  dn('dogGuide').showModal();
+  dn('dogGuide').scrollTop=0;
+}
+function dogSetup(game,create) {
+  let n=3;
+  const change=k=>{
+    n=k;
+    for(const b of dn('dogSize').children) b.setAttribute('aria-pressed',String(b.value===String(n)));
+    const total=game.copies.reduce((a,b)=>a+b,0)*n;
+    dn('dogSizeInfo').textContent=total+' cartas · '+(total-5*n)+' no monte · 5 por pessoa';
+    dn('dogCreate').textContent='Criar sala para '+n;
+  };
+  dn('setupArt').replaceChildren(...[10,9,11].map(dogArt));
+  dn('dogSize').replaceChildren(...[3,4,5,6].map(k=>{
+    const b=dogBtn(k,()=>change(k));b.value=String(k);return b;
+  }));
+  dn('dogCreate').onclick=()=>{dn('dogSetup').close();create(n);};
+  dn('previewRules').onclick=()=>guide(game,n);
+  change(n);dn('dogSetup').showModal();
+}
+function closeDogUI(all=false) {
+  for(const id of ['animalPick','dogDetails','dogGuide','seatOrder',...(all?['dogSetup']:[])]) if(dn(id)?.open) dn(id).close();
+  placeKey=detailKey=null;
+  previousPlay='';
+  clearTip();clearTimeout(alertEnd);dn('dogAlert').hidden=true;
+}
+let tipDelay,tipEnd,tipFor,alertEnd;
+const samePlay=m=>m && [m.id,m.round,m.event,m.phase].join('.');
+function clearTip(){
+  clearTimeout(tipDelay);clearTimeout(tipEnd);
+  tipFor=null;
+  dn('cardTip').hidden=true;
+}
+function readCard(c,button,sticky=false){
+  clearTip();
+  if(!button.isConnected) return;
+  const box=dn('cardTip'),label=cardInfo[c];
+  tipFor=button;
+  box.replaceChildren(dogEl('b','',label[0]),dogEl('span','',label[1]));
+  box.hidden=false;
+  const anchor=button.getBoundingClientRect();
+  let y=anchor.top-box.offsetHeight-10;
+  if(y<6) y=Math.min(window.innerHeight-box.offsetHeight-8,anchor.bottom+9);
+  box.style.top=Math.max(6,y)+'px';
+  box.style.left=Math.max(8,Math.min(window.innerWidth-box.offsetWidth-8,anchor.left+anchor.width/2-box.offsetWidth/2))+'px';
+  if(sticky) tipEnd=setTimeout(clearTip,5000);
+}
+function enableCardHelp(button,c,play){
+  let press=null,skip=false,holdTimer;
+  const release=()=>{clearTimeout(holdTimer);press=null;};
+  button.setAttribute('aria-description',cardInfo[c][1]);
+  button.addEventListener('pointerenter',e=>{
+    if(e.pointerType!=='mouse') return;
+    clearTip();
+    tipDelay=setTimeout(()=>readCard(c,button),330);
+  });
+  button.addEventListener('pointerleave',e=>{
+    if(e.pointerType==='mouse'){clearTimeout(tipDelay);if(tipFor===button) clearTip();}
+  });
+  button.addEventListener('pointerdown',e=>{
+    clearTip();release();skip=false;
+    if(e.pointerType==='mouse' || e.button!==0) return;
+    press={x:e.clientX,y:e.clientY,id:e.pointerId};
+    holdTimer=setTimeout(()=>{
+      if(!press) return;
+      skip=true;readCard(c,button,true);
+    },420);
+  });
+  button.addEventListener('pointermove',e=>{
+    if(!press || press.id!==e.pointerId) return;
+    if(Math.hypot(press.x-e.clientX,press.y-e.clientY)>10){release();skip=true;clearTip();}
+  });
+  button.addEventListener('pointerup',release);
+  button.addEventListener('pointercancel',()=>{release();skip=true;});
+  button.addEventListener('contextmenu',e=>{e.preventDefault();if(press){skip=true;readCard(c,button,true);}});
+  button.addEventListener('focus',()=>{if(button.matches(':focus-visible')) readCard(c,button);});
+  button.addEventListener('blur',()=>{if(tipFor===button && !skip)clearTip();});
+  button.onclick=()=>{
+    release();
+    if(skip){skip=false;return;}
+    clearTip();play();
+  };
+}
+function eligible(m,user){
+  return !!(m.reaction && m.phase==='react' && m.reaction.last!==user && m.hand.includes(15) &&
+    m.seats.some(q=>q.username===user && q.lives>0));
+}
+function sendNo(m,user){
+  const current=dogRoom()?.match;
+  if(!current || !eligible(current,user) || samePlay(current)!==samePlay(m)) return;
+  dogSend('veto',{window:m.reaction.window,matchId:m.id,round:m.round});
+}
+function playCard(c,room,user,button) {
+  const m=room.match;
+  if(samePlay(dogRoom()?.match)!==samePlay(m)) return;
+  if(c===15 && eligible(m,user)) return sendNo(m,user);
+  if(m.phase!=='play' || m.turn!==user || c===6 || c===15) return readCard(c,button,true);
+  const pair=c>=12 && c<=14;
+  if(pair && m.hand.filter(k=>k===c).length<2) return readCard(c,button,true);
+  const use=target=>{
+    if(dn('dogDetails').open) dn('dogDetails').close();
+    if(samePlay(dogRoom()?.match)===samePlay(m))
+      dogSend('trick',{card:c,pair,target,matchId:m.id,round:m.round});
+  };
+  if(!pair && ![8,10,11].includes(c)) return use(null);
+  detailKey=samePlay(m);
+  dn('cardName').textContent=pair?'Roubar com um par':cardInfo[c][0];
+  dn('dogDesc').textContent=pair?'Escolha alguém para roubar uma carta aleatória com o par.':cardInfo[c][1];
+  dn('dogPic').replaceChildren(dogArt(c));
+  const actions=dn('dogActions');
+  actions.replaceChildren();
+  const others=m.seats.filter(q=>q.username!==user && q.lives && (c===8 || q.count));
+  if(!others.length) actions.append(dogEl('p','','Os outros jogadores estão sem cartas.'));
+  for(const q of others) {
+    const target=dogBtn(q.name+' · @'+q.username,()=>use(q.username),'secondary full target');
+    target.prepend(animalIcon(q.avatar));actions.append(target);
+  }
+  dn('dogDetails').showModal();
+}
+function setSpot(v) {
+  dn('spot').value=String(v);
+  updateSpot();
+}
+function updateSpot(){
+  const v=dn('spot').value;
+  const max=(dogRoom()?.match?.count??0)+1;
+  const ok=/^[1-9]\d*$/.test(v) && Number(v)<=max;
+  dn('exact').disabled=!ok;
+  dn('exact').textContent=ok?'Colocar na '+v+'ª':'Colocar';
+  dn('positionHelp').textContent=ok?'1 é a próxima compra. Toque no número para digitar.':'Digite uma posição entre 1 e '+max+'.';
+  dn('prevSpot').disabled=dn('first').disabled=ok && Number(v)===1;
+  dn('nextSpot').disabled=dn('last').disabled=ok && Number(v)===max;
+}
+function bindDogs(room,user,send) {
+  dogRoom=room;dogUser=user;dogSend=send;
+  for(const d of document.querySelectorAll('.dogDialog')) d.querySelector('.x').onclick=()=>d.close();
+  const spot=dn('spot');
+  const max=()=>dogRoom().match.count+1;
+  const step=change=>setSpot(Math.min(max(),Math.max(1,(Number(spot.value)||0)+change)));
+  dn('first').onclick=()=>setSpot(1);
+  dn('prevSpot').onclick=()=>step(-1);
+  dn('nextSpot').onclick=()=>step(1);
+  dn('last').onclick=()=>setSpot(max());
+  spot.oninput=updateSpot;
+  spot.onfocus=()=>spot.select();
+  spot.onclick=()=>spot.select();
+  spot.onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();spot.blur();}
+    if(e.key==='ArrowUp' || e.key==='ArrowDown'){e.preventDefault();step(e.key==='ArrowUp'?1:-1);}
+  };
+  dn('exact').onclick=()=>dogSend('place',{mode:'exact',position:Number(spot.value),mix:dn('mix').checked});
+  dn('random').onclick=()=>dogSend('place',{mode:'random',mix:dn('mix').checked});
+  dn('dogHelp').onclick=()=>guide(dogRoom().game,dogRoom().game.capacity);
+  window.addEventListener('resize',clearTip);
+  window.addEventListener('scroll',clearTip,true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')clearTip();});
+  document.addEventListener('pointerdown',e=>{if(tipFor && !tipFor.contains(e.target))clearTip();},true);
+}
+const spots={
+  3:[[50,84],[20,22],[80,22]],
+  4:[[50,84],[14,50],[50,16],[86,50]],
+  5:[[50,84],[14,59],[26,17],[74,17],[86,59]],
+  6:[[50,84],[14,65],[14,28],[50,16],[86,28],[86,65]]
+};
+function dogNews(m,name){
+  const e=m.log[0];
+  if(!e) return 'A mesa foi sorteada. Boa partida!';
+  const actor=name(e.actor);
+  if(e.kind==='return') return actor+' devolveu a bomba em segredo.';
+  if(e.kind==='draw') {
+    if(e.card!==9) return actor+(e.auto?' comprou pelo tempo.':' comprou uma carta.');
+    return actor+' comprou uma bomba. '+(e.out?'Eliminação imediata.':'Usou Desarmar.');
+  }
+  const what=cardInfo[e.card][0];
+  if(e.kind==='veto') return actor+' jogou Não. '+(e.blocked?'Ação bloqueada.':'Ação reativada.');
+  if(e.kind==='offer') return actor+' jogou '+(e.pair?'um par de ':'')+what+'.';
+  if(e.blocked) return 'Ação bloqueada. As cartas usadas foram descartadas.';
+  if(e.empty) return 'O alvo ficou sem cartas antes da ação.';
+  const other=e.target?name(e.target):'';
+  if(e.pair || e.card===11) return actor+' roubou uma carta de '+other+(e.pair?' com um par.':'.');
+  if(e.card===10) return 'Uma carta de '+other+' foi para o fundo do monte.';
+  if(e.card===8) return other+' vai jogar em seguida.';
+  if(e.card===4) return actor+' pulou o turno.';
+  if(e.card===7) return actor+' embaralhou o monte.';
+  return actor+' viu o topo do monte.';
+}
+function effect(m,user,points,name) {
+  const e=m.log[0],stamp=m.id+'|'+m.event;
+  if(!e || stamp===previousPlay) return;
+  const alert=dn('dogAlert'), board=dn('dogBoard');
+  const bomb=e.kind==='draw' && e.card===9;
+  const veto=e.kind==='veto';
+  if(!bomb && !veto) return;
+  const pic=points.get(e.actor);
+  const self=e.actor===user;
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if(bomb) {
+    const ring=dogEl('span','blastRing');
+    pic.append(ring);
+    if(!reduced) {
+      pic.classList.add('burstSeat');
+      for(let i=0;i<18;i++){
+        const a=i*Math.PI/9, r=32+(i%4)*9;
+        const dot=dogEl('i','spark');
+        ring.append(dot);
+        const x=Math.cos(a)*r,y=Math.sin(a)*r;
+        dot.animate?.([
+          {transform:'translate(0,0) scale(.3)',opacity:0},
+          {transform:'translate('+(x*.28)+'px,'+(y*.28-7)+'px) rotate(60deg)',opacity:1,offset:.22},
+          {transform:'translate('+x+'px,'+(y+20)+'px) rotate(210deg) scale(.45)',opacity:0}
+        ],{duration:780+(i%3)*95,delay:130,easing:'ease-out',fill:'both'});
+      }
+    }
+    setTimeout(()=>ring.remove(),1500);
+  }
+  const mark=dogEl('div',bomb?'comicBoom':'comicVeto',bomb?'BUM!':'×');
+  mark.setAttribute('aria-hidden','true');
+  board.append(mark);
+  setTimeout(()=>mark.remove(),bomb?1300:850);
+  clearTimeout(alertEnd);
+  alert.className=bomb?'warningCard':'stopCard';
+  const head=bomb?(self?'Você comprou uma bomba!':name(e.actor)+' comprou uma bomba!'):
+    (self?'Você jogou Não!':name(e.actor)+' jogou Não!');
+  const sub=bomb?(e.out?(self?'Sem Desarmar, você foi eliminado.':'Sem Desarmar. Fora da disputa.'):
+    (self?'Desarmada! Você tem 1 minuto para devolvê-la.':'Usou Desarmar e vai devolver a bomba.')):
+    (e.blocked?'Ação bloqueada por enquanto.':'Ação reativada por enquanto.');
+  const label=dogEl('div','');
+  label.append(dogEl('b','',head),dogEl('span','',sub));
+  alert.replaceChildren(dogArt(bomb?9:15),label);
+  alert.hidden=false;
+  if(!reduced) alert.animate?.([{transform:'translateY(-14px) scale(.95)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:190,easing:'ease-out'});
+  alertEnd=setTimeout(()=>alert.hidden=true,bomb?2500:1150);
+}
+function cardMotion(m,points){
+  const e=m.log[0];
+  const stamp=m.id+'|'+m.event;
+  if(previousPlay===stamp || !e) {previousPlay=stamp;return;}
+  previousPlay=stamp;
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !dn('dogBoard').animate) return;
+  const board=dn('dogBoard').getBoundingClientRect();
+  const loc=el=>{
+    const b=el.getBoundingClientRect();return [b.left+b.width/2-board.left,b.top+b.height/2-board.top];
+  };
+  const deck=loc(dn('drawPile')),pile=loc(dn('centralCard'));
+  const actor=loc(points.get(e.actor));
+  const flight=(a,b,front,delay=0)=>{
+    const flyer=dogEl('span','flyCard'+(front==null?' cardBack':''));
+    if(front!=null) flyer.append(dogArt(front));
+    dn('dogBoard').append(flyer);
+    const pose=(p,angle,k)=>({transform:'translate('+p[0]+'px,'+p[1]+'px) translate(-50%,-50%) rotate('+angle+'deg) scale('+k+')'});
+    const middle=[(a[0]+b[0])/2,(a[1]+b[1])/2-25];
+    const run=flyer.animate([pose(a,-14,.72),pose(middle,8,1.1),pose(b,0,.82)],{duration:480,delay,easing:'ease-in-out',fill:'backwards'});
+    run.onfinish=run.oncancel=()=>flyer.remove();
+  };
+  if(e.kind==='return') flight(actor,deck,null);
+  else if(e.kind==='draw'){
+    flight(deck,actor,null);
+    if(e.card===9) flight(actor,pile,e.card,300);
+  } else if(e.kind==='offer' || e.kind==='veto') {
+    flight(actor,pile,e.card);
+    if(e.pair) flight(actor,pile,e.card,100);
+  } else if(e.kind==='settle' && !e.blocked && !e.empty) {
+    if(e.pair || e.card===11) flight(loc(points.get(e.target)),actor,null);
+    if(e.card===10) flight(loc(points.get(e.target)),deck,null);
+  }
+}
+function seatSequence(m){
+  const k=m.seats.findIndex(q=>q.username===m.turn);
+  const circle=[...m.seats.slice(k),...m.seats.slice(0,k)];
+  const active=circle.filter(q=>q.lives);
+  const first=active.shift();
+  const next=active.findIndex(q=>q.username===m.next);
+  return [first,...active.slice(Math.max(next,0)),...active.slice(0,Math.max(next,0)),...circle.filter(q=>!q.lives)].filter(Boolean);
+}
+function showOrder(m){
+  const rows=seatSequence(m);
+  dn('orderList').replaceChildren(...rows.map((p,i)=>{
+    const row=dogEl('div','orderRow');
+    const text=dogEl('span','');
+    const state=!p.lives?'Eliminado':m.winner===p.username?'Venceu':m.phase==='cancelled'?'Encerrada':i===0?'Agora':i===1?'A seguir':(i+1)+'º';
+    text.append(dogEl('strong','',p.name+' · @'+p.username),
+      dogEl('small','',state+' · '+p.count+(p.count===1?' carta':' cartas')));
+    row.append(animalIcon(p.avatar),text);
+    return row;
+  }));
+  if(!dn('seatOrder').open) dn('seatOrder').showModal();
+}
+function drawBoard(m,user,name,active){
+  const seats=m.seats,base=seats.findIndex(q=>q.username===user);
+  const order=seatSequence(m);
+  const next=order[1]?.username;
+  const points=new Map();
+  dn('dogSeats').replaceChildren(...seats.map((q,i)=>{
+    const now=active && q.username===m.turn;
+    const then=active && !now && q.username===next;
+    const [x,y]=spots[seats.length][(i-base+seats.length)%seats.length];
+    const b=dogEl('button','dogSeat'+(now?' turn':'')+(then?' next':'')+(q.lives?'':' out'));
+    b.style.left=x+'%';b.style.top=y+'%';
+    const tag=!q.lives?'Fora':m.winner===q.username?'Venceu':now?'Sua vez':then?'A seguir':(order.indexOf(q)+1)+'º';
+    const line=now && user!==q.username?'Jogando':tag;
+    const info=dogEl('small','',line);
+    const pic=animalIcon(q.avatar);
+    pic.append(dogEl('i','',q.count));
+    b.append(pic,dogEl('strong','',name(q.username)),info);
+    if(q.username===user) b.querySelector('strong').textContent='Você';
+    b.title=q.name+' (@'+q.username+') · '+q.count+' cartas';
+    b.type='button';
+    b.setAttribute('aria-label','Ver ordem da mesa · '+b.title+' · '+line);
+    b.onclick=()=>showOrder(m);
+    points.set(q.username,pic);return b;
+  }));
+  dn('drawPile').textContent=m.count;
+  const face=m.face==null?null:{card:m.face};
+  dn('centralCard').replaceChildren(face?dogArt(face.card):dogEl('span','emptyPile','+'));
+  dn('centralCard').title=face?cardInfo[face.card][0]:'Descarte';
+  dn('dogLast').textContent=dogNews(m,name);
+  try {
+    effect(m,user,points,name);
+    cardMotion(m,points);
+  } catch(error) {
+    previousPlay=m.id+'|'+m.event;
+    console.warn('Animação indisponível',error.name);
+  }
+}
+function supportsDogTable(game) {
+  return game?.id==='caes' && Array.isArray(game.copies) && game.copies[15]>0 &&
+    game.copies.slice(0,4).every(n=>n===0) && game.responseMs>0;
+}
+function validPersonalHand(m,user) {
+  if(!m || !['play','react','place'].includes(m.phase)) return true;
+  const me=m.seats?.find(q=>q.username===user);
+  return !!me && Array.isArray(m.hand) && m.hand.length===me.count &&
+    m.hand.every(c=>Number.isInteger(c) && c!==9 && !!cardInfo[c]);
+}
+function paintHand(room,user,reply,can) {
+  const m=room.match,me=m.seats.find(q=>q.username===user);
+  const hand=dn('dogHand');
+  const live=['play','react','place'].includes(m.phase);
+  const hidden=!live || !me.lives || (m.phase==='place' && m.turn===user);
+  hand.hidden=dn('handHelp').hidden=hidden;
+  dn('handTitle').textContent=me.lives?'Sua mão · '+m.hand.length:'Assistindo';
+  dn('dogPeek').hidden=!m.peek;
+  dn('dogPeek').textContent=m.peek?'Só você vê · '+m.peek.map((c,i)=>(i+1)+'ª '+cardInfo[c][0]).join(' · '):'';
+  if(hidden) {hand.replaceChildren();return;}
+  const priorScroll=hand.scrollTop;
+  const counts=new Map();
+  for(const c of m.hand) counts.set(c,(counts.get(c)||0)+1);
+  const buttons=m.hand.map(c=>{
+    const b=dogBtn('',null,'miniCard');
+    const pair=c>=12 && c<=14;
+    const hasPair=pair && counts.get(c)>=2;
+    const playable=c===15 ? reply : can && c!==6 && (!pair || hasPair);
+    b.classList.toggle('playable',playable);
+    b.classList.toggle('canVeto',c===15 && reply);
+    b.classList.toggle('paired',hasPair);
+    b.dataset.card=String(c);
+    b.append(dogArt(c),dogEl('strong','',cardInfo[c][0]));
+    if(hasPair) b.append(dogEl('i','','Par'));
+    enableCardHelp(b,c,()=>playCard(c,room,user,b));
+    return b;
+  });
+  hand.replaceChildren(...buttons);
+  if(!buttons.length) hand.textContent='Sem cartas na mão.';
+  hand.scrollTop=priorScroll;
+}
+function paintDogs(room,user,clock) {
+  const m=room.match;
+  const me=m.seats.find(q=>q.username===user);
+  const active=['play','place','react'].includes(m.phase),myTurn=m.turn===user;
+  const placing=m.phase==='place' && myTurn, can=m.phase==='play' && myTurn;
+  const name=u=>u===user?'Você':m.seats.find(q=>q.username===u)?.name || u;
+  const reacting=m.phase==='react',reply=eligible(m,user);
+  const event=m.log[0];
+  const change=previousPlay!==m.id+'|'+m.event;
+  if(change || !active) clearTip();
+  if(dn('animalPick').open) dn('animalPick').close();
+  if(dn('dogDetails').open && detailKey!==samePlay(m)) dn('dogDetails').close();
+  const important=!active || placing || (change && (reply || event?.card===9));
+  if(dn('dogGuide').open && important) dn('dogGuide').close();
+  dn('round').textContent='Turno '+m.round;
+  dn('goal').textContent=reacting?'Reação':m.phase==='place'?'Devolver bomba':m.phase==='paused'?'Espera':
+    m.seats.filter(q=>q.lives).length+' na disputa';
+  dn('headline').className='';
+  let title,hint;
+  if(m.phase==='paused'){
+    title='Aguardando '+room.players.filter(q=>!q.online && !q.eliminated).map(q=>q.name).join(', ');
+    hint='Relógio pausado em '+clock(m.frozenMs)+'. '+(m.dueAt==null?'Espera sem limite.':'Ao zerar, a partida termina sem resultado.');
+  } else if(m.phase==='finished'){
+    title=m.winner===user?'Você venceu!':name(m.winner)+' venceu!';
+    hint='Último jogador na mesa.';if(m.winner===user) dn('headline').className='victory';
+  } else if(!active){title='Partida encerrada';hint='O tempo de espera acabou. As estatísticas não mudaram.';}
+  else if(!me.lives){title='Você foi eliminado';hint='Assista à partida ou saia sem interromper a mesa.';}
+  else if(placing){title='Você desarmou a bomba!';hint='Escolha onde devolvê-la. A posição fica em segredo.';}
+  else if(m.phase==='place'){title=name(m.turn)+' desarmou a bomba!';hint='Aguardando a devolução ao monte.';}
+  else if(reacting){
+    const r=m.reaction;
+    title=r.votes ? (r.votes%2?'Ação bloqueada':'Ação reativada') : name(r.actor)+' jogou '+(r.pair?'um par':cardInfo[r.card][0]);
+    hint=(r.votes?name(r.last)+' usou Não. ':'')+'Tempo de turno pausado em '+clock(r.bank)+'.';
+  }
+  else if(can){title='Sua vez';hint='Jogue quantas cartas quiser. Compre para encerrar.';}
+  else {title='Vez de '+name(m.turn);hint='Você pode reagir quando alguém jogar uma ação.';}
+  dn('headline').textContent=title;dn('hint').textContent=hint;
+  if(dn('seatOrder').open) {
+    if(!important) showOrder(m);
+    else dn('seatOrder').close();
+  }
+  dn('dogChoice').hidden=!active || placing;
+  dn('dogPosition').hidden=!placing;
+  const buy=()=>{
+    if(can && samePlay(dogRoom()?.match)===samePlay(m)) dogSend('draw',{matchId:m.id,round:m.round});
+  };
+  dn('drawPile').disabled=!can;
+  dn('drawPile').onclick=buy;
+  dn('buyCard').hidden=!can;
+  dn('buyCard').disabled=!can;
+  dn('buyCard').onclick=buy;
+  dn('reactionBox').hidden=!reacting;
+  if(reacting){
+    const r=m.reaction,b=dn('sayNo');
+    dn('playedPic').replaceChildren(dogArt(r.card));
+    dn('playedTitle').textContent=(r.pair?'Par de ':'')+cardInfo[r.card][0];
+    dn('playedDetail').textContent=r.target?'Alvo · '+name(r.target):r.votes?'Respostas · '+r.votes:name(r.actor);
+    b.hidden=!reply;b.disabled=!reply;b.textContent=r.votes?'Rebater':'Não!';
+    b.setAttribute('aria-label',r.votes?'Rebater com Não':'Jogar Não');
+    b.onclick=()=>sendNo(m,user);
+  }
+  // A mão e a compra não dependem das animações ou do desenho dos avatares.
+  paintHand(room,user,reply,can);
+  drawBoard(m,user,name,active);
+  if(placing){
+    const key=m.id+'-'+m.round;
+    dn('range').textContent='(1 a '+(m.count+1)+')';
+    if(placeKey!==key){
+      placeKey=key;dn('mix').checked=false;setSpot(1);
+      dn('dogPosition').scrollIntoView?.({block:'nearest'});
+    } else updateSpot();
+  }
+  dn('deckCount').textContent=m.count+' no monte';
+  if(change && reply && !dn('confirmBox').open) dn('reactionBox').scrollIntoView?.({block:'nearest'});
+}
+
+
+// A mesma interface mostra o estado recebido do Worker e o da demonstração local.
+const node = id=>document.getElementById(id);
+const captions = {pedra:'Pedra',papel:'Papel',tesoura:'Tesoura'};
+const descriptions = {pedra:'Pedra quebra tesoura.',papel:'Papel cobre pedra.',tesoura:'Tesoura corta papel.'};
+
+function gameCard(game,open) {
+  const b=document.createElement('button');
+  b.className='game';
+  b.innerHTML='<span class="shelf" aria-hidden="true"><i class="sprite pedra"></i><i class="sprite papel"></i><i class="sprite tesoura"></i></span>'+
+    '<strong></strong><small><svg aria-hidden="true"><use href="#users"/></svg></small>'+
+    '<span class="numbers"><span>Partidas <b class="played"></b></span><span>Vitórias <b class="wins"></b></span></span>'+
+    '<span class="create">Criar sala</span>';
+  b.querySelector('strong').textContent=game.name;
+  if(game.id==='caes'){
+    b.classList.add('puppyGame');
+    b.querySelector('.shelf').replaceChildren(...[5,9,4].map(dogArt));
+    b.querySelector('small').append('3 a 6 jogadores · Cartas');
+  } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
+  b.querySelector('.played').textContent=game.played??0;
+  b.querySelector('.wins').textContent=game.wins??0;
+  b.addEventListener('click',()=>open(b.querySelector('.create')));
+  return b;
+}
+
+function participant(p,user,host,act,expanded) {
+  const row=document.createElement('li');
+  row.className='player';
+  const mine=p && p.username===user && 'avatar' in p;
+  const avatar=document.createElement(mine?'button':'span');
+  avatar.className='avatar';
+  if(mine) {
+    avatar.type='button';
+    avatar.setAttribute('aria-label','Escolher seu personagem');
+    avatar.classList.add('chooseAvatar');
+    avatar.onclick=pickAnimal;
+  } else avatar.setAttribute('aria-hidden','true');
+  row.append(avatar);
+  if (!p) {
+    avatar.textContent='+';
+    row.append('Aguardando jogador…');
+    row.classList.add('empty');
+    return row;
+  }
+  if('avatar' in p) avatar.append(animalIcon(p.avatar));
+  else avatar.textContent=p.name[0].toUpperCase();
+  const who=document.createElement('span');
+  who.className='who';
+  const name=document.createElement('strong'), handle=document.createElement('small');
+  name.textContent=p.name;
+  name.title=p.name;
+  handle.textContent=mine?'Toque na foto · Você':'@'+p.username+(p.username===user?' · Você':'');
+  who.append(name,handle);
+  const status=document.createElement('span');
+  status.className='state';
+  if (!p.online) status.textContent=p.joined?'Reconectando':'Conectando';
+  else if (p.username===host) {status.textContent='Anfitrião';status.classList.add('host');}
+  else if (p.ready) {status.textContent='✓ Pronto';status.classList.add('yes');}
+  else status.textContent='Na sala';
+  row.append(who,status);
+  if (user!==host || p.username===user) return row;
+
+  row.classList.add('actionable');
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='playerToggle';
+  toggle.dataset.player=p.username;
+  toggle.setAttribute('aria-label','Ações de '+p.name+' (@'+p.username+'), '+status.textContent);
+  toggle.innerHTML='<svg aria-hidden="true"><use href="#expandIcon"/></svg>';
+  toggle.prepend(avatar,who,status);
+  const options=document.createElement('div');
+  options.className='playerActions';
+  options.id='actions-'+p.username;
+  toggle.setAttribute('aria-controls',options.id);
+  const transfer=document.createElement('button');
+  transfer.type='button';
+  transfer.className='secondary small';
+  transfer.textContent='Passar anfitrião';
+  transfer.disabled=!p.online;
+  transfer.onclick=()=>act('transfer',p);
+  const remove=document.createElement('button');
+  remove.type='button';
+  remove.className='danger small removePlayer';
+  remove.innerHTML='<svg aria-hidden="true"><use href="#removeIcon"/></svg>Remover';
+  remove.onclick=()=>act('kick',p);
+  options.append(transfer,remove);
+  row.append(toggle,options);
+  setOpen(toggle,expanded===p.username);
+  toggle.onclick=()=>{
+    const open=options.hidden;
+    for (const other of node('players').querySelectorAll('.playerToggle')) setOpen(other,open && other===toggle);
+    if(open) options.scrollIntoView?.({block:'nearest'});
+  };
+  return row;
+}
+function setOpen(toggle,open) {
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.nextElementSibling.hidden=!open;
+}
+
+function renderPlayers(room,user,act) {
+  const {players,host,game}=room;
+  node('waiting').classList.toggle('pack',game.id==='caes');
+  const list=node('players');
+  const expanded=list.querySelector('.playerToggle[aria-expanded="true"]')?.dataset.player;
+  node('playerHint').hidden=host!==user || players.length<2;
+  node('counter').textContent=players.length+' / '+game.capacity;
+  node('closeRoom').hidden=host!==user;
+  list.replaceChildren(...Array.from({length:game.capacity},(_,i)=>participant(players[i],user,host,act,expanded)));
+}
+
+// Lembrar o alvo evita aplicar uma confirmação antiga a uma nova partida ou pessoa.
+let promptAction;
+function ask(title,detail,label,run,valid=()=>true) {
+  if(!valid()) return;
+  promptAction={run,valid};
+  node('confirmTitle').textContent=title;
+  node('confirmText').textContent=detail;
+  node('accept').textContent=label;
+  node('confirmBox').showModal();
+}
+function validatePrompt() {
+  if (node('confirmBox').open && !promptAction?.valid()) node('confirmBox').close();
+}
+function bindHostActions(getRoom,getUser,send) {
+  const host=()=>!!getRoom() && getRoom().host===getUser();
+  const inLobby=()=>host() && !getRoom().match;
+  node('dismiss').onclick=()=>node('confirmBox').close();
+  node('accept').onclick=()=>{
+    const action=promptAction;
+    node('confirmBox').close();
+    if(action?.valid()) action.run();
+  };
+  node('closeRoom').onclick=()=>ask('Encerrar sala?','Todos voltarão ao hub. O convite deixará de funcionar.','Encerrar',()=>send('close'),inLobby);
+  node('cancel').onclick=()=>{
+    const matchId=getRoom()?.match?.id;
+    const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
+      ['choose','reveal','paused','play','place','react'].includes(getRoom().match.phase);
+    ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
+      ()=>send('cancel',{matchId}),valid);
+  };
+  return (type,p)=>{
+    const username=p.username;
+    const valid=()=>inLobby() && username!==getUser() &&
+      getRoom().players.some(q=>q.username===username && (type==='kick' || q.online));
+    const label=p.name+' (@'+username+')';
+    if(type==='kick') ask('Remover jogador?',label+' vai sair da sala. A vaga fica livre agora. A pessoa poderá entrar de novo com o código.',
+      'Remover',()=>send('kick',{username}),valid);
+    if(type==='transfer') ask('Passar anfitrião?',label+' poderá iniciar e encerrar partidas, remover jogadores e encerrar a sala.',
+      'Transferir',()=>send('transfer',{username}),valid);
+  };
+}
+
+function hand(id,p,winner) {
+  const el=node(id);
+  const nick=el.querySelector('.nick');
+  nick.textContent=id==='self'?'Você':p.name;
+  nick.title=p.name+' (@'+p.username+')';
+  const icon=el.querySelector('.hand');
+  icon.replaceChildren();
+  if (p.choice) {
+    const sprite=document.createElement('span');
+    sprite.className='sprite '+p.choice;
+    icon.append(sprite);
+  } else icon.textContent=p.locked?'✓':'?';
+  el.querySelector('.pickName').textContent=p.choice ? captions[p.choice] : p.locked?'Confirmado':'A escolher';
+  el.classList.toggle('winner',!!winner && p.username===winner);
+  el.classList.toggle('picked',!!p.choice || p.locked);
+}
+
+function clockString(ms) {
+  const seconds=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+let ticker;
+function stopClock() { clearInterval(ticker); }
+function renderClock(m,game,now) {
+  stopClock();
+  const paused=m.phase==='paused';
+  const length=paused?300000:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
+  const arrived=performance.now();
+  const paint=()=>{
+    const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
+    if (m.phase==='react') {
+      node('replyLeft').style.width=Math.min(100,100*left/length)+'%';
+      node('replyTime').textContent=(left/1000).toFixed(1).replace('.',',')+' s';
+    }
+    node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
+    node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
+    node('remaining').classList.toggle('short',paused || (['choose','play','place','react'].includes(m.phase) && left<5000));
+    if (!left) stopClock();
+  };
+  paint();
+  if (m.dueAt!=null) ticker=setInterval(paint,120);
+}
+
+function renderMatch(room,username) {
+  const m=room.match;
+  const host=room.host===username;
+  const me=m.seats.find(q=>q.username===username);
+  const them=m.seats.find(q=>q.username!==username);
+  const choosing=m.phase==='choose', paused=m.phase==='paused', finished=m.phase==='finished';
+  const over=finished || m.phase==='cancelled';
+  node('arena').dataset.phase=m.phase;
+  node('activeCode').textContent='Sala '+room.code;
+  node('cancel').hidden=!host || over;
+  const dogs=room.game.id==='caes';
+  node('duel').hidden=dogs;
+  node('arena').classList.toggle('dogs',dogs);
+  node('dogTable').hidden=!dogs;
+  if(dogs) {
+    node('moves').hidden=true;
+    node('pauseTools').hidden=!(paused && host);
+    node('wait').textContent=m.dueAt==null?'Retomar contagem':'Esperar sem limite';
+    node('afterGame').hidden=!over;
+    node('again').hidden=!host;
+    node('waitingHost').hidden=host;
+    node('saved').hidden=!finished;
+    node('saved').textContent=m.record==='saved'?'Resultado salvo na sua conta.':m.record==='pending'?'O servidor vai tentar salvar de novo.':'Salvando resultado…';
+    paintDogs(room,username,clockString);
+    renderClock(m,room.game,room.now);
+    return;
+  }
+  closeDogUI();
+  node('round').textContent='Rodada '+m.round;
+  node('goal').textContent='Até '+room.game.goal+' pontos';
+  node('myScore').textContent=me.score;
+  node('theirScore').textContent=them.score;
+  hand('self',me,m.roundWinner);
+  hand('rival',them,m.roundWinner);
+  renderClock(m,room.game,room.now);
+  node('moves').hidden=!(choosing || m.phase==='reveal');
+  node('moves').setAttribute('aria-busy',String(choosing && me.locked));
+  for (const b of node('moves').querySelectorAll('button')) {
+    b.disabled=!choosing || me.locked;
+    b.setAttribute('aria-pressed',String(b.dataset.move===me.choice));
+    b.classList.toggle('selected',b.dataset.move===me.choice);
+  }
+  node('pauseTools').hidden=!(paused && host);
+  node('afterGame').hidden=!over;
+  node('again').hidden=!host;
+  node('waitingHost').hidden=host;
+  node('saved').hidden=!finished;
+  node('headline').className='';
+  let title, hint;
+  if (choosing) {
+    title=me.locked?'Jogada confirmada':'Escolha sua jogada';
+    hint=me.locked?'Aguardando a outra jogada…':them.locked?'O outro jogador já escolheu. Sua vez!':'Sua escolha fica em segredo até a revelação.';
+
+  } else if (paused) {
+    const names=room.players.filter(q=>!q.online && !q.eliminated).map(q=>q.name).join(', ');
+    title='Aguardando '+names;
+    hint='Rodada pausada em '+clockString(m.frozenMs)+'. '+(m.dueAt==null
+      ?'Espera sem limite. Restam '+clockString(m.waitLeft)+' se a contagem voltar.'
+      :'Se o tempo acabar, a partida termina sem resultado.');
+    node('wait').textContent=m.dueAt==null?'Retomar contagem':'Esperar sem limite';
+  } else if (m.phase==='cancelled') {
+    title='Partida encerrada';
+    hint=({inactive:'Ninguém jogou a tempo.',expired:'O prazo de 5 minutos acabou.',host:'O anfitrião encerrou a partida.'}[m.reason]||'')+' As estatísticas não mudaram.';
+  } else {
+    const won=m.roundWinner===username;
+    title=finished?(won?'Você venceu!':them.name+' venceu!'):!m.roundWinner?'Empate!':won?'Ponto para você!':'Ponto para '+them.name;
+    hint=!m.roundWinner?'Jogadas iguais. Ninguém pontua.':m.byTime?'O tempo de uma das jogadas acabou.':descriptions[(won?me:them).choice];
+    if (!finished) hint+=' Próxima rodada em instantes.';
+    if (won) node('headline').className='victory';
+    node('saved').textContent=m.record==='saved'?'Resultado salvo na sua conta.':m.record==='pending'?'O servidor vai tentar salvar de novo.':'Salvando resultado…';
+  }
+  node('headline').textContent=title;
+  node('hint').textContent=hint;
+}
+
+
+
+import { API_ORIGIN } from './config.js?v=051';
+
+
+const $ = id => document.getElementById(id);
+const pageVersion='051';
+const apiOrigin = location.hostname.endsWith('.github.io') ? API_ORIGIN : location.origin;
+const key = 'hub-de-jogos.v1:' + location.pathname;
+const remember = (name, value) => {
+  try {
+    if (value) sessionStorage.setItem(key + name, JSON.stringify(value));
+    else sessionStorage.removeItem(key + name);
+  } catch { /* Navegação sem armazenamento continua funcionando nesta página. */ }
+};
+const recall = name => {
+  try { return JSON.parse(sessionStorage.getItem(key + name)); } catch { return null; }
+};
+let token = recall('token'), user, games, registering = false, busy = false;
+let active = null, ws = null, current = null, retryTimer, connectionTimer, readyTimer, toastTimer;
+let generation = 0, retrySince = 0, attempt = 0, sessionTimer, syncTimer;
+let pendingInvite = readInvitation(), pendingPick = null;
+let actionLocked=false,connected=false,saveSeen='';
+bindDogs(()=>current,()=>user?.username,send);
+const playerAction=bindHostActions(()=>current,()=>user?.username,send);
+const views = { auth:'Entrar', hub:'Início', join:'Entrar em uma sala', lobby:'Sala' };
+
+function readInvitation() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const code = params.get('sala'), id = params.get('id');
+  if (!/^\d{4}$/.test(code || '')) return null;
+  return { code, id: /^[a-f0-9-]{36}$/.test(id || '') ? id : null };
+}
+
+function cleanHash() {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+
+function message(text = '') {
+  $('message').textContent = text;
+  $('message').hidden = !text;
+  if (text) $('message').scrollIntoView?.({block:'nearest'});
+}
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => $('toast').hidden = true, 2400);
+}
+
+function show(view) {
+  closeDogUI(true);
+  message();
+  if ($('confirmBox').open) $('confirmBox').close();
+  for (const id of Object.keys(views)) $(id).hidden = view !== id;
+  $('panel').classList.toggle('inside', view !== 'auth');
+  $('logout').hidden = view === 'auth' || view === 'lobby';
+  $('leave').hidden = view !== 'lobby';
+  document.title = 'Hub de Jogos · ' + views[view];
+  window.scrollTo(0,0);
+}
+
+function setPasswordVisible(visible) {
+  $('password').type = visible ? 'text' : 'password';
+  $('reveal').querySelector('use').setAttribute('href',visible?'#hide':'#eye');
+  $('reveal').setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');
+}
+function mode(register) {
+  registering = register;
+  message();
+  $('loginTab').setAttribute('aria-pressed',String(!register));
+  $('registerTab').setAttribute('aria-pressed',String(register));
+  document.title = 'Hub de Jogos · ' + (register ? 'Criar conta' : 'Entrar');
+  $('nameField').hidden = !register;
+  $('name').disabled = !register;
+  $('name').placeholder='Apelido (opcional)';
+  $('password').autocomplete = register ? 'new-password' : 'current-password';
+  $('password').value = '';
+  $('password').setCustomValidity('');
+  $('password').placeholder = register ? 'Crie um PIN (3 dígitos)' : 'PIN de 3 dígitos';
+  $('authenticate').textContent = register ? 'Criar e entrar' : 'Entrar';
+  setPasswordVisible(false);
+}
+function signOut(text = '') {
+  resetConnection();
+  clearTimeout(sessionTimer);
+  token = user = null;
+  remember('token',null);
+  $('credentials').reset();
+  $('inviteNotice').hidden = !pendingInvite;
+  if (pendingInvite) $('inviteNotice').textContent = 'Convite para a sala ' + pendingInvite.code;
+  show('auth');
+  mode(false);
+  message(text);
+}
+
+async function api(path, body) {
+  let response;
+  try {
+    response = await fetch(apiOrigin + '/api/' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { ...(body && {'Content-Type':'application/json'}), ...(token && {Authorization:'Bearer ' + token}) },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store', redirect:'error', signal: AbortSignal.timeout(15000)
+    });
+  } catch {
+    throw new Error('Não consegui conectar ao servidor. Confira a conexão e tente novamente.');
+  }
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('A API está indisponível. Tente novamente em instantes.');
+  }
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data.error || 'Tente novamente.'), {status:response.status});
+  return data;
+}
+
+async function action(fn, button, progress) {
+  if (busy) return;
+  busy = true;
+  message();
+  const buttons = Array.from(document.querySelectorAll('button:not(:disabled)')).filter(b=>!b.closest('#lobby'));
+  for (const b of buttons) b.disabled = true;
+  const original = button?.textContent;
+  if (button) button.textContent = progress;
+  try { await fn(); }
+  catch (err) {
+    if (err.status===401 && token) signOut(err.message);
+    else message(err.message);
+  } finally {
+    if (button) button.textContent = original;
+    for (const b of buttons) b.disabled = false;
+    busy = false;
+    if (!token) $('authenticate').textContent = registering?'Criar e entrar':'Entrar';
+  }
+}
+
+function setupAccount(data) {
+  token = data.token || token;
+  remember('token',token);
+  user = data.user;
+  games = data.games;
+  clearTimeout(sessionTimer);
+  sessionTimer = setTimeout(() => signOut('Sua sessão expirou. Entre novamente.'), Math.max(0,data.expires-Date.now()));
+  $('credentials').reset();
+  $('password').setCustomValidity('');
+  setPasswordVisible(false);
+  $('welcome').textContent = 'Olá, ' + user.name + '!';
+  $('games').replaceChildren(...games.map(gameButton));
+}
+
+function gameButton(game) {
+  return gameCard(game,button=>{
+    const create=capacity=>action(async()=>{
+      begin(await api('rooms',{gameId:game.id,capacity}),game);
+    },button,'Criando…');
+    if(game.id==='caes' && !supportsDogTable(game)) {
+      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.5.0 ou compatível.');
+    }
+    if(game.id==='caes') dogSetup(game,create);
+    else create(game.capacity);
+  });
+}
+async function refreshStats() {
+  const owner=token;
+  if(!owner) return;
+  try {
+    const data=await api('me');
+    if (owner!==token) return;
+    games=data.games;
+    $('games').replaceChildren(...games.map(gameButton));
+  } catch (e) {
+    if (token!==owner) return;
+    if (e.status===401) signOut(e.message);
+    else if (!$('hub').hidden) message('Não foi possível atualizar as estatísticas. Recarregue para tentar novamente.');
+  }
+}
+function returnKey(){return 'return:'+user.username;}
+function invitationToResume(){
+  const previous=recall(returnKey());
+  if(!previous || previous.until<Date.now()) return null;
+  return previous;
+}
+
+function openJoin() {
+  show('join');
+  pendingInvite ||= invitationToResume();
+  $('joinCode').value = pendingInvite?.code || '';
+  $('joinHint').textContent = pendingInvite ? 'Confirme o código do convite para entrar.' : 'Digite os 4 números do convite.';
+  if (!pendingInvite) $('joinCode').focus();
+}
+function hub(text='') {
+  const reload=!!active;
+  resetConnection();
+  pendingInvite = null;
+  cleanHash();
+  show('hub');
+  if(reload) refreshStats();
+  message(text);
+}
+async function enterRoom(code, id, resumeOnly=false) {
+  const reservation = await api('rooms/' + code, { roomId:id, resumeOnly });
+  begin(reservation);
+}
+function begin(reservation, game) {
+  resetConnection();
+  pendingInvite = null;
+  cleanHash();
+  active = { code:reservation.code, id:reservation.id };
+  remember('room',active);
+  remember(returnKey(),null);
+  $('shareInvite').hidden=typeof navigator.share!=='function';
+  $('closeRoom').hidden=true;
+  $('playerHint').hidden=true;
+  $('waiting').hidden=false;
+  $('arena').hidden=true;
+  $('panel').classList.remove('playing');
+  show('lobby');
+  $('tableIssue').hidden=true;
+  $('roomCode').textContent = active.code;
+  $('copyCode').setAttribute('aria-label', 'Copiar código da sala '+active.code.split('').join(' '));
+  $('gameTitle').textContent = game?.name || 'Sala';
+  $('counter').textContent = '';
+  $('players').replaceChildren();
+  $('ready').textContent = 'Conectando…';
+  $('ready').classList.remove('confirmed');
+  $('ready').disabled = true;
+  $('roomStatus').classList.remove('ok');
+  $('roomStatus').textContent = 'Conectando à sala…';
+  connect(reservation.ticket);
+}
+
+function resetConnection() {
+  stopClock();
+  connected=actionLocked=false;
+  pendingPick=null;
+  $('panel').classList.remove('playing');
+  generation++;
+  clearTimeout(syncTimer);
+  clearTimeout(retryTimer);
+  clearTimeout(connectionTimer);
+  clearTimeout(readyTimer);
+  retrySince = attempt = 0;
+  const old = ws;
+  ws = active = current = null;
+  if (old && old.readyState<2) old.close(1000);
+  remember('room',null);
+}
+
+function online(flag) {
+  connected=flag;
+  if (!flag) {
+    closeDogUI();
+    if ($('confirmBox').open) $('confirmBox').close();
+    for(const b of $('lobby').querySelectorAll('button')) {
+      if (!['leave','copyLink','copyCode','shareInvite'].includes(b.id)) b.disabled=true;
+    }
+  }
+
+  $('connection').classList.toggle('on',flag);
+  $('connection').textContent = flag ? 'Ao vivo' : (attempt?'Reconectando':'Conectando');
+  $('ready').disabled = !flag;
+}
+function endConnection(code) {
+  if (code===4003) signOut('Sua sessão expirou. Entre novamente.');
+  else if (code===4004) hub('O anfitrião removeu você da sala.');
+  else if (code===4005) hub('O anfitrião encerrou a sala.');
+  else if (code===4001) hub('Esta sala foi aberta em outra aba.');
+  else if (code===4008) hub('Muitas ações de uma vez. Aguarde para entrar de novo.');
+  else hub();
+}
+function retry() {
+  if (!active) return;
+  // Uma queda ou o limite de resposta encerra a espera pelo envio.
+  if (finishPick()) return;
+  if (!retrySince) retrySince = Date.now();
+  if (Date.now()-retrySince>=300000) return hub('Conexão perdida. Tente entrar novamente pelo código.');
+  attempt++;
+  online(false);
+  $('roomStatus').classList.remove('ok');
+  $('roomStatus').textContent = 'A conexão caiu. Tentando voltar à sala…';
+  if (current?.match) {
+    stopClock();
+    $('headline').textContent='Conexão perdida';
+    $('hint').textContent='Tentando voltar à sala…';
+  }
+  clearTimeout(syncTimer);
+  const stamp = generation;
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(async () => {
+    const dest = active;
+    if (!dest || stamp!==generation) return;
+    try {
+      const result = await api('rooms/'+dest.code,{roomId:dest.id,resumeOnly:true});
+      if (stamp===generation) connect(result.ticket);
+    } catch (error) {
+      if (stamp!==generation) return;
+      if (error.status===401) signOut(error.message);
+      else if (error.status && error.status!==429 && error.status < 500) hub(error.message);
+      else retry();
+    }
+  },Math.min(600 * 2**(attempt-1),10000));
+}
+
+function connect(ticket) {
+  const url = new URL('/api/socket/'+active.code,apiOrigin);
+  url.protocol = url.protocol==='https:'?'wss:':'ws:';
+  online(false);
+  let socket;
+  try {
+    socket = new WebSocket(url, ['hub-de-jogos.v1','t.' + ticket]);
+  } catch { return retry(); }
+  ws = socket;
+  connectionTimer = setTimeout(() => {
+    if (ws!==socket) return;
+    ws=null;
+    socket.close();
+    retry();
+  },9000);
+  socket.onmessage = event => {
+    if (socket!==ws) return;
+    const data = JSON.parse(event.data);
+    if (data.type==='end') return endConnection(data.code);
+    if (data.type==='error') {
+      clearTimeout(readyTimer);
+      actionLocked=false;
+      if (finishPick()) return;
+      if (current) renderLobby();
+      return toast(data.message);
+    }
+    if (data.type!=='state' || data.room.id!==active?.id) return;
+    clearTimeout(connectionTimer);
+    clearTimeout(syncTimer);
+    retrySince = attempt = 0;
+    const ended=isPlaying() && !data.room.match;
+    current = data.room;
+    // A mensagem pode ser da outra pessoa ou uma sincronização mais antiga.
+    // Só a própria escolha confirmada (ou o fim da rodada) libera o envio.
+    const match=current.match;
+    const waiting=pendingPick && match?.id===pendingPick.id &&
+      match.round===pendingPick.round && match.phase==='choose' &&
+      !match.seats.find(seat=>seat.username===user.username)?.locked;
+    if (!waiting) {
+      clearTimeout(readyTimer);
+      actionLocked=false;
+      if (finishPick()) return;
+    }
+    online(true);
+    renderLobby();
+    if (ended) toast('Partida encerrada sem resultado.');
+    if (waiting) showSending();
+  };
+  socket.onclose = event => {
+    if (ws!==socket) return;
+    clearTimeout(connectionTimer);
+    clearTimeout(readyTimer);
+    clearTimeout(syncTimer);
+    ws=null;
+    if ([4000,4001,4003,4004,4005,4008].includes(event.code)) endConnection(event.code);
+    else retry();
+  };
+}
+
+function isPlaying(){
+  return ['choose','reveal','paused','play','place','react'].includes(current?.match?.phase);
+}
+// Uma sala antiga precisa de outro protocolo. Se faltar a mão privada, peça
+// a visão da própria conta de novo, uma vez por ação, sem reenviar a jogada.
+let lastMissingHand='';
+function showTableIssue(problem){
+  const old=problem==='version';
+  closeDogUI();
+  stopClock();
+  $('waiting').hidden=$('arena').hidden=true;
+  $('dogHand').replaceChildren();
+  $('tableIssue').hidden=false;
+  $('issueHeading').textContent=old?'Servidor de cartas incompatível':'Não foi possível exibir a sua mão';
+  $('issueDetail').textContent=old?
+    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.5.0 ou compatível e entre de novo.':
+    'Sala '+current.code+' · Sua vaga continua reservada. Sincronize para receber suas cartas de novo. O relógio da partida continua correndo.';
+  $('syncHand').hidden=old;
+  $('syncHand').disabled=!connected;
+  $('reloadHub').disabled=false;
+  const key=current.id+'-'+current.match?.id+'-'+current.match?.event+'-'+current.match?.phase;
+  if(!old && key!==lastMissingHand){
+    lastMissingHand=key;
+    refreshRoom(true);
+  }
+}
+$('syncHand').onclick=()=>refreshRoom(true);
+$('reloadHub').onclick=()=>{
+  const next=new URL(location.href);
+  next.searchParams.set('v',pageVersion);
+  next.searchParams.set('reload',String(Date.now()));
+  location.replace(next.href);
+};
+function renderLobby(){
+  const {game,players,host,match}=current;
+  const admin=user.username===host;
+  const me=players.find(p=>p.username===user.username);
+  const owner=players.find(p=>p.username===host);
+  $('gameTitle').textContent=game.name;
+  if (game.id==='caes') {
+    if (!supportsDogTable(game)) return showTableIssue('version');
+    if (!validPersonalHand(match,user.username)) return showTableIssue('missing');
+  }
+  $('tableIssue').hidden=true;
+  const changedScreen = $('waiting').hidden!==!!match;
+  $('waiting').hidden=!!match;
+  if (changedScreen) {
+    $('players').replaceChildren();
+    window.scrollTo(0,0);
+  }
+  $('arena').hidden=!match;
+  $('panel').classList.toggle('playing',!!match);
+  validatePrompt();
+  for (const id of ['again','wait','cancel','closeRoom','first','last','random','dogHelp']) $(id).disabled=!connected;
+  if(match) {
+    if(game.id==='caes'){
+      try {renderMatch(current,user.username);}
+      catch (error) {
+        console.error('Falha ao montar a mesa',error.name);
+        return showTableIssue('render');
+      }
+    } else renderMatch(current,user.username);
+    lastMissingHand='';
+    if(match.record==='saved' && saveSeen!==match.id) {
+      saveSeen=match.id;
+      refreshStats();
+    }
+    return;
+  }
+  stopClock();
+  if(changedScreen) closeDogUI();
+  renderPlayers(current,user.username,playerAction);
+  $('roomStatus').classList.toggle('ok',current.canStart);
+  $('roomStatus').textContent=players.length<game.capacity ? 'Convide mais '+(game.capacity-players.length)+(game.capacity-players.length===1?' pessoa.':' pessoas.') :
+    !players.every(p=>p.online)?'Aguardando a conexão dos jogadores…':
+    admin ? (current.canStart?'Tudo pronto para começar!':'Aguardando as confirmações…') :
+    me.ready?'Aguardando o anfitrião iniciar…':'Confirme quando estiver pronto.';
+  $('ready').classList.toggle('confirmed',!admin && me.ready);
+  $('ready').disabled=admin ? !current.canStart : !owner?.online;
+  $('ready').textContent=admin?'Iniciar partida':me.ready?'Cancelar confirmação':'Estou pronto';
+}
+
+async function copy(value, success) {
+  try {
+    await navigator.clipboard.writeText(value);
+    toast(success);
+  } catch {
+    window.prompt('Copie o convite abaixo',value);
+  }
+}
+
+// A tecla Próximo do teclado avança nos campos, sem enviar antes da senha.
+for (const id of ['username','name']) {
+  $(id).addEventListener('keydown',event=>{
+    if (event.key!=='Enter' || event.isComposing) return;
+    event.preventDefault();
+    $(id==='username' && registering?'name':'password').focus();
+  });
+}
+$('joinCode').addEventListener('paste',event=>{
+  const pasted=event.clipboardData?.getData('text')?.trim();
+  if (!pasted) return;
+  let code, id;
+  if (/^[0-9 -]+$/.test(pasted)) code=pasted.replace(/\D/g,'');
+  else {
+    try {
+      const url=new URL(pasted);
+      if (url.origin!==location.origin || url.pathname!==location.pathname) return;
+      const params=new URLSearchParams(url.hash.slice(1));
+      code=params.get('sala');
+      if (/^[a-f0-9-]{36}$/.test(params.get('id')||'')) id=params.get('id');
+    } catch {return;}
+  }
+  if (!/^\d{4}$/.test(code||'')) return;
+  event.preventDefault();
+  $('joinCode').value=code;
+  if (id) pendingInvite={code,id};
+  message();
+});
+// Evita que o maxlength transforme um PIN colado de quatro dígitos em outro de três.
+const pinInput=$('password');
+function rejectInvalidInsertion(event, text) {
+  if (typeof text!=='string') return;
+  const candidate=pinInput.value.slice(0,pinInput.selectionStart)+text+pinInput.value.slice(pinInput.selectionEnd);
+  if (!/^[0-9]{0,3}$/.test(candidate)) {
+    event.preventDefault();
+    pinInput.setCustomValidity(pinMessage);
+    message(pinMessage);
+    pinInput.select();
+  }
+}
+pinInput.addEventListener('paste', event=>rejectInvalidInsertion(event,event.clipboardData?.getData('text')));
+pinInput.addEventListener('beforeinput',event=>{
+  if (event.cancelable && event.inputType?.startsWith('insert')) rejectInvalidInsertion(event,event.data);
+});
+pinInput.addEventListener('input',()=>{
+  pinInput.setCustomValidity(validPin(pinInput.value) ? '' : pinMessage);
+  message();
+});
+pinInput.addEventListener('invalid',()=>pinInput.setCustomValidity(pinMessage));
+$('registerTab').onclick = () => mode(true);
+$('loginTab').onclick = () => mode(false);
+$('reveal').onclick = () => setPasswordVisible($('password').type==='password');
+$('credentials').onsubmit = event => {
+  event.preventDefault();
+  action(async () => {
+    const username = $('username').value.trim().toLowerCase();
+    const pin = pinInput.value;
+    if (!/^[a-z0-9_][a-z0-9_.-]{2,19}$/.test(username)) throw new Error('Use de 3 a 20 caracteres no usuário, sem espaços nem acentos.');
+    if (!validPin(pin)) throw new Error(pinMessage);
+    const body = {username, name:$('name').value.trim(), pin, proof:await credential(username,pin)};
+    const data = await api(registering?'register':'login',body);
+    setupAccount(data);
+    if (pendingInvite) openJoin();
+    else hub();
+  },$('authenticate'),registering?'Criando conta…':'Entrando…');
+};
+$('showJoin').onclick = openJoin;
+$('backHub').onclick = () => hub();
+$('joinCode').oninput = () => {
+  $('joinCode').value = $('joinCode').value.replace(/\D/g,'').slice(0,4);
+  message();
+};
+$('joinForm').onsubmit = event => {
+  event.preventDefault();
+  action(async () => {
+    const code = $('joinCode').value;
+    if (!/^\d{4}$/.test(code)) throw new Error('O código da sala tem 4 números.');
+    await enterRoom(code, pendingInvite?.code===code ? pendingInvite.id : null);
+  },event.submitter,'Entrando…');
+};
+$('copyCode').onclick = () => copy(active.code,'Código copiado!');
+function inviteLink() {
+  const link = new URL(location.href);
+  link.searchParams.delete('reload');
+  link.searchParams.set('v',pageVersion);
+  link.hash = new URLSearchParams({sala:active.code,id:active.id}).toString();
+  return link.href;
+}
+$('copyLink').onclick = () => copy(inviteLink(),'Link copiado!');
+$('shareInvite').onclick = async () => {
+  if (!active) return;
+  const url=inviteLink();
+  try {
+    await navigator.share({title:'Hub de Jogos',text:'Vamos jogar? Entre na sala '+active.code+' do Hub de Jogos.',url});
+  } catch (e) {
+    if (e.name!=='AbortError') await copy(url,'Link copiado! Cole na conversa.');
+  }
+};
+function showSending() {
+  $('cancel').disabled=true;
+  $('headline').textContent='Enviando jogada…';
+  $('moves').setAttribute('aria-busy','true');
+  for (const button of $('moves').querySelectorAll('button')) button.disabled=true;
+}
+function finishPick() {
+  const leave=pendingPick?.leave;
+  pendingPick=null;
+  if (!leave || !active) return false;
+  leaveRoom();
+  return true;
+}
+function send(type,params={}) {
+  if (!current || !connected || ws?.readyState!==WebSocket.OPEN || busy || actionLocked) return;
+  actionLocked=true;
+  const m=current.match;
+  if (type==='pick') {
+    if (m?.phase!=='choose' || m.seats.find(seat=>seat.username===user.username)?.locked) {
+      actionLocked=false;
+      return;
+    }
+    pendingPick={id:m.id,round:m.round,leave:false};
+    showSending();
+  }
+  $('cancel').disabled=true;
+  ws.send(JSON.stringify({type,matchId:m?.id,round:m?.round,...params}));
+  clearTimeout(readyTimer);
+  readyTimer=setTimeout(()=>{
+    if (!ws) return;
+    const stuck=ws;
+    ws=null;
+    stuck.close();
+    retry();
+  },6500);
+}
+$('ready').onclick=()=>{
+  if(!current) return;
+  const me=current.players.find(p=>p.username===user.username);
+  if (current.host===user.username) send('start');
+  else send('ready',{value:!me.ready});
+};
+for (const button of $('moves').querySelectorAll('button')) {
+  button.onclick=()=>send('pick',{choice:button.dataset.move});
+}
+$('wait').onclick=()=>send(current.match.dueAt==null?'countdown':'wait');
+$('again').onclick=()=>send('lobby');
+
+function leaveRoom() {
+  // O pedido HTTP para sair pode ultrapassar a jogada enviada por WebSocket.
+  // Aguarde a confirmação ou a falha de conexão antes de liberar a sala.
+  if (pendingPick) {
+    pendingPick.leave=true;
+    toast('Aguardando a jogada antes de sair…');
+    return;
+  }
+  action(async()=>{
+    const leaving=active;
+    const ongoing=isPlaying() && !current.players.find(q=>q.username===user.username)?.eliminated;
+    if(ongoing) remember(returnKey(),{...leaving,until:Date.now()+300000});
+    hub();
+    if (ongoing) toast('Volte com o código '+leaving.code+'.');
+    if(leaving) await api('leave',{roomId:leaving.id});
+  });
+}
+function logout() {
+  action(async()=>{
+    try {await api('logout',{});signOut();}
+    catch (err) {signOut(err.status===401?'':'Você saiu neste aparelho. Não foi possível confirmar a saída no servidor.');}
+  });
+}
+function leaving(fn) {
+  if (!isPlaying() || current.players.find(q=>q.username===user.username)?.eliminated) return fn();
+  const code=active.code;
+  const matchId=current.match.id;
+  ask('Sair durante a partida?', 'A rodada ficará pausada. Para voltar, entre na sala '+code+' com a mesma conta antes do fim da espera.','Sair',fn,()=>isPlaying() && current.match.id===matchId);
+}
+$('leave').onclick=()=>leaving(leaveRoom);
+$('logout').onclick=()=>leaving(logout);
+// Uma troca de rede pode deixar o socket anterior sem resposta no navegador.
+window.addEventListener('offline',()=>{
+  if (!active || !ws) return;
+  const lost=ws;
+  ws=null;
+  clearTimeout(connectionTimer);
+  clearTimeout(readyTimer);
+  lost.close();
+  retry();
+});
+// No celular a página pode ficar suspensa mesmo com o WebSocket aparentemente aberto.
+// Ao voltar, pede uma atualização privada. Sem consultas periódicas em segundo plano.
+let lastSync=0;
+function refreshRoom(force=false) {
+  if (!active || document.hidden) return;
+  if (!ws && retrySince) {attempt=0;retry();return;}
+  if (!connected || !current || ws?.readyState!==WebSocket.OPEN || (force!==true && Date.now()-lastSync<700)) return;
+  lastSync=Date.now();
+  const original=ws;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>{
+    if (ws!==original) return;
+    clearTimeout(readyTimer);
+    ws=null;
+    original.close();
+    retry();
+  },4500);
+  try {original.send(JSON.stringify({type:'sync'}));} catch { /* O prazo acima cuida da reconexão. */ }
+}
+window.addEventListener('online',refreshRoom);
+window.addEventListener('pageshow',e=>{if(e.persisted) refreshRoom();});
+document.addEventListener('visibilitychange',refreshRoom);
+
+async function start() {
+  mode(false);
+  const last = recall('room');
+  if (!token) return signOut();
+  await action(async () => {
+    try {
+      setupAccount(await api('me'));
+      if (pendingInvite) openJoin();
+      else if (last?.code && last?.id) {
+        try { await enterRoom(last.code,last.id,true); }
+        catch (err) { if (err.status===401) throw err; hub(err.message); }
+      } else hub();
+    } catch (err) { signOut(err.message); }
+  });
+}
+// Também cobre o convite colado na barra de endereço de uma aba já aberta.
+window.addEventListener('hashchange', () => {
+  const invite = readInvitation();
+  if (!invite) return;
+  if (active || busy) {
+    cleanHash();
+    toast(active?'Saia da sala atual antes de abrir outro convite.':'Aguarde e abra o convite de novo.');
+    return;
+  }
+  pendingInvite = invite;
+  if (user) openJoin();
+  else {
+    $('inviteNotice').hidden = false;
+    $('inviteNotice').textContent = 'Convite para a sala ' + invite.code;
+  }
+});
+start();
+</script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -87,6 +2361,12 @@
       </section>
       <section id="lobby" hidden>
         <div class="roomTitle"><h2 id="gameTitle"></h2><span id="connection" role="status"></span></div>
+        <section id="tableIssue" role="alert" hidden>
+          <h3 id="issueHeading"></h3>
+          <p id="issueDetail"></p>
+          <button class="secondary full" id="syncHand" type="button">Sincronizar a mesa</button>
+          <button class="quiet full" id="reloadHub" type="button">Recarregar o Hub</button>
+        </section>
         <div id="waiting">
           <div class="invitation">
             <div><span class="caption">Código da sala</span>
@@ -136,7 +2416,7 @@
               </div>
               <p id="dogPeek" hidden></p>
               <div class="dogRow"><b id="handTitle">Sua mão</b><span id="deckCount"></span></div>
-              <div id="dogHand"></div>
+              <div id="dogHand" role="group" aria-labelledby="handTitle"></div>
               <div id="handHelp"><span class="touchTip">Toque para jogar · Segure para ler</span><span class="mouseTip">Clique para jogar · Passe o mouse para ler</span></div>
             </div>
             <div id="dogPosition" hidden>
@@ -178,6 +2458,7 @@
         <!-- fim da arena -->
       </section>
       <p id="message" role="alert" hidden></p>
+      <div class="build" id="buildId" aria-label="Versão da página">Hub v0.5.1</div>
       <noscript>Ative o JavaScript para entrar no Hub de Jogos.</noscript>
     </article>
   </main>
@@ -207,7 +2488,7 @@
     <div id="guideBody">
       <p><b>Seja o último na disputa.</b> Você começa com cinco cartas, incluindo Desarmar e Não. Toque em um avatar para ver a ordem dos jogadores.</p>
       <p><b>Sua vez dura 1 minuto.</b> Use quantas cartas quiser, uma após a outra. Para terminar, compre uma carta no centro ou use Pular turno. Se o tempo acabar, você compra automaticamente.</p>
-      <p><b>Toque para jogar.</b> Se precisar escolher alguém, toque no nome do alvo. Para ler sem jogar, segure a carta no celular ou passe o mouse sobre ela no computador. Arraste a mão para os lados para ver mais cartas.</p>
+      <p><b>Toque para jogar.</b> Se precisar escolher alguém, toque no nome do alvo. Para ler sem jogar, segure a carta no celular ou passe o mouse sobre ela no computador. Cada carta aparece separada. Um par disponível tem a marca Par.</p>
       <p><b>Bloqueie com Não.</b> A mesa tem 4 segundos para reagir a uma ação. Cada Não troca o resultado e abre mais 4 segundos. Quem acabou de jogar a última carta aguarda outra pessoa responder. O tempo do turno fica pausado até a decisão.</p>
       <p><b>Ao comprar uma bomba</b>, você usa Desarmar automaticamente. Sem essa carta, você é eliminado na hora. A compra, a proteção e a devolução da bomba não podem ser bloqueadas.</p>
       <p><b>Devolva a bomba em segredo.</b> Você ganha um minuto novo. Use as setas simples para avançar ou voltar uma posição, as duplas para ir às pontas, ou toque no número e digite. Posição 1 é a próxima compra. Se preferir, embaralhe as outras cartas antes. Ao zerar o relógio, o servidor sorteia a posição.</p>
