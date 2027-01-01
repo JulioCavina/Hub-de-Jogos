@@ -612,7 +612,7 @@ background:radial-gradient(ellipse,#246e73 0%, #164b5a 52%,#153244 82%);box-shad
 #centralCard:has(.dogArt),.flyCard {border:2px solid #fff1d0;background-color:#ffecba;box-shadow:0 3px 1px #091f33a1}
 #centralCard .dogArt,.flyCard .dogArt {width:100%;border-radius:5px}
 .flyCard {position:absolute;left:0;top:0;z-index:5;pointer-events:none}
-#dogHand {display:flex;gap:8px;overflow-x:auto;padding:6px 2px 9px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+#dogHand {display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:7px;overflow-y:auto;overflow-x:hidden;max-height:284px;padding:6px 4px 8px;scrollbar-width:thin}
 #dogChoice .dogRow {margin:10px 0 0;font-size:.86rem}
 #deckCount {color:var(--soft);font-size:.8rem}
 #dogPeek {color:var(--mint);font-size:.86rem;padding-top:7px}
@@ -759,3 +759,89 @@ button.dogSeat:active:not(:disabled) {transform:translate(-50%,-50%) scale(.96)}
   #playedText {font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce) {.comicVeto,.comicBoom {transform:none}}
+
+/* A mão inicial inteira cabe em duas linhas, mesmo com cópias repetidas. */
+#dogHand .miniCard {width:calc((100% - 14px) / 3);max-width:96px;min-height:84px;display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+#dogHand .miniCard .dogArt {width:100%;min-height:0}
+#dogHand .miniCard strong {width:100%;min-height:30px;flex:1}
+#dogHand .miniCard.paired i {background:#633a1e;color:#ffe2a6;line-height:1}
+#dogHand .miniCard:focus-visible {outline-offset:0}
+.build {grid-column:1/-1;text-align:center;letter-spacing:.035em;font-size:.72rem;font-weight:800;line-height:1.2;color:var(--soft);margin:10px 0 0}
+#tableIssue {border:1px solid #eeab78;border-radius:16px;background:#42273b;padding:15px;margin-block:16px}
+#tableIssue h3 {color:#ffdc9c}
+#tableIssue p {margin:7px 0 16px}
+#tableIssue button {margin-top:6px}
+@media(max-width:380px) {
+  #dogHand .miniCard strong {font-size:clamp(.64rem,3vw,.71rem)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  #dogHand .miniCard {max-width:76px}
+  #dogHand {max-width:265px;max-height:257px;margin-inline:auto}
+}
+
+/* Cachorrinhos 0.6. As sete cartas iniciais ocupam duas fileiras. */
+.dogArt.snackArt {background-image:url(assets/caes-lanches.webp);background-size:200% 200%}
+#dogSize {grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#dogSize button {min-height:46px}
+#dogHand {gap:6px;padding:5px 2px 7px;max-height:278px}
+#dogHand .miniCard {width:calc((100% - 18px) / 4);max-width:92px;min-height:76px}
+#dogHand .miniCard strong {font-size:clamp(.63rem,2.9vw,.715rem);min-height:27px;line-height:1.05;padding:4px 0 3px;hyphens:auto}
+#dogHand .miniCard.paired i {font-size:.65rem}
+#comboTrack {border:1px solid #56577f;border-radius:13px;display:flex;align-items:center;justify-content:space-evenly;gap:6px;padding:5px 7px;min-height:44px;width:100%;color:#faf4ff;background:#2b2b50;margin-top:8px;font-size:.77rem;font-weight:850;line-height:1.12}
+#comboTrack:active {background:#38375a}
+.comboScore,.comboPrize {white-space:nowrap;font-size:inherit}
+.comboPrize {color:#94f8d9}
+.comboIcons {display:flex;gap:4px;flex:1;max-width:155px}
+.comboIcons .dogArt {flex:1 1 0;min-width:0;max-width:30px;border-radius:50%;box-shadow:0 0 0 1px #ffeaac}
+.comboIcons .missing {opacity:.48;filter:grayscale(1);box-shadow:0 0 0 1px #9e9dbd}
+#dogAlert.bonusCard {border-color:#80ffda;background:linear-gradient(125deg,#154248,#172039)}
+#dogAlert.bonusCard b {color:#9cfbee}
+#givingNotice {display:flex;justify-content:center;align-items:center;border:1px solid #ffbe65;background:#543053;color:#ffdfa7;min-height:45px;border-radius:12px;text-align:center;font-weight:900;padding:8px;overflow-wrap:anywhere}
+.dogSeat.giving .animal {box-shadow:0 0 0 3px #ff89cf,0 0 0 6px #ff95c025}
+.dogSeat.giving small {color:#ffb4df}
+#dogPeek {display:flex;flex-wrap:wrap;gap:5px;padding:8px 4px;background:#202647;border:1px solid #488575;border-radius:13px;margin-top:8px}
+#dogPeek b {flex-basis:100%;text-align:center}
+.peekCell {flex:1;min-width:0;display:grid;justify-items:center;text-align:center;gap:3px;font-weight:800;color:#fff;font-size:.72rem;line-height:1.15}
+.peekCell .dogArt {width:42px;border:1px solid #f2e2cc}
+#dogDetails #dogPic .dogArt {max-width:176px}
+@media(max-width:370px),(orientation:landscape) and (max-height:540px) {
+  #comboTrack {font-size:.67rem;gap:4px;padding-inline:4px}
+  .comboIcons {gap:3px}
+  #dogHand {gap:4px}
+  #dogHand .miniCard {width:calc((100% - 12px) / 4);min-height:72px}
+  #dogHand .miniCard strong {font-size:.61rem;min-height:25px}
+}
+@media(max-width:330px){
+  #dogHand .miniCard strong {font-size:.6rem}
+  #dogSize {gap:4px}
+}
+
+/* A mesa baixa deixa espaço para a segunda fileira em aparelhos menores. */
+@media(orientation:portrait) and (max-height:735px) {
+  .dogs #roundMessage {margin-block:3px 5px}
+  .dogs #headline {font-size:1.08rem}
+  #arena.dogs[data-phase=play] #hint {display:none}
+  .dogs #dogBoard {height:clamp(165px,27svh,198px)}
+  .dogs .dogSeat .animal {width:28px;margin-bottom:1px}
+  .dogs .dogSeat strong {font-size:.66rem}
+  .dogs .dogSeat small {font-size:.60rem}
+  .dogs .dogSeat .animal i {font-size:.60rem;height:16px;min-width:16px}
+  .dogs #drawPile,.dogs #centralCard {width:45px;height:51px}
+  #dogHand .miniCard {max-width:clamp(56px,10svh,76px)}
+  #dogHand .miniCard strong {min-height:24px;font-size:.63rem}
+  #buyCard {min-height:44px;margin-bottom:0}
+  #comboTrack {margin-top:5px}
+  #dogChoice .dogRow {margin-top:4px}
+  #dogHand {padding-block:3px 4px}
+}
+@media(orientation:portrait) and (max-height:600px) {
+  .dogs .dogSeat .animal {width:26px}
+  #dogHand .miniCard strong {font-size:.6rem}
+  .dogs #dogBoard {margin-block:2px 4px}
+}
+@media(orientation:portrait) and (max-height:610px) {
+  #dogHand .miniCard {max-width:63px;min-height:67px;padding:1px;align-items:center}
+  #dogHand .miniCard .dogArt {width:44px}
+  #dogHand .miniCard strong {min-height:19px;letter-spacing:-.1px;padding:2px 0;font-size:.60rem}
+  .dogs #roundMessage {margin-block:2px}
+}

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-  <meta name="hub-build" content="0.5.1">
+  <meta name="hub-build" content="0.6.0">
   <meta name="theme-color" content="#101331">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Crie uma sala, compartilhe o código e jogue com seus amigos no Hub de Jogos.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7N43VGuH3uTDo8ZxWlRTPOtIs6t5KFMZt4CFV7j1N+I='; style-src 'self' 'sha256-s3Z1oxktlvyiNdb7PQya7Ph011N1EDaOcK+G38Xy+Ro='; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DaEjc4YLBo8Fka1jTafJ5Rq/7pSeznVX4rFHQmOoUI4='; style-src 'self' 'sha256-Ea4FHu08FVbKOrfPl8XsX9ERsHaaq+Q+lN8p5w40UdQ='; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
   <title>Hub de Jogos · Entrar</title>
   <link rel="icon" type="image/svg+xml" href="./assets/controle.svg">
   <link rel="preload" href="./assets/arcade.webp" as="image">
@@ -793,6 +793,73 @@ button.dogSeat:active:not(:disabled) {transform:translate(-50%,-50%) scale(.96)}
   #dogHand .miniCard {max-width:76px}
   #dogHand {max-width:265px;max-height:257px;margin-inline:auto}
 }
+
+/* Cachorrinhos 0.6. As sete cartas iniciais ocupam duas fileiras. */
+.dogArt.snackArt {background-image:url(assets/caes-lanches.webp);background-size:200% 200%}
+#dogSize {grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#dogSize button {min-height:46px}
+#dogHand {gap:6px;padding:5px 2px 7px;max-height:278px}
+#dogHand .miniCard {width:calc((100% - 18px) / 4);max-width:92px;min-height:76px}
+#dogHand .miniCard strong {font-size:clamp(.63rem,2.9vw,.715rem);min-height:27px;line-height:1.05;padding:4px 0 3px;hyphens:auto}
+#dogHand .miniCard.paired i {font-size:.65rem}
+#comboTrack {border:1px solid #56577f;border-radius:13px;display:flex;align-items:center;justify-content:space-evenly;gap:6px;padding:5px 7px;min-height:44px;width:100%;color:#faf4ff;background:#2b2b50;margin-top:8px;font-size:.77rem;font-weight:850;line-height:1.12}
+#comboTrack:active {background:#38375a}
+.comboScore,.comboPrize {white-space:nowrap;font-size:inherit}
+.comboPrize {color:#94f8d9}
+.comboIcons {display:flex;gap:4px;flex:1;max-width:155px}
+.comboIcons .dogArt {flex:1 1 0;min-width:0;max-width:30px;border-radius:50%;box-shadow:0 0 0 1px #ffeaac}
+.comboIcons .missing {opacity:.48;filter:grayscale(1);box-shadow:0 0 0 1px #9e9dbd}
+#dogAlert.bonusCard {border-color:#80ffda;background:linear-gradient(125deg,#154248,#172039)}
+#dogAlert.bonusCard b {color:#9cfbee}
+#givingNotice {display:flex;justify-content:center;align-items:center;border:1px solid #ffbe65;background:#543053;color:#ffdfa7;min-height:45px;border-radius:12px;text-align:center;font-weight:900;padding:8px;overflow-wrap:anywhere}
+.dogSeat.giving .animal {box-shadow:0 0 0 3px #ff89cf,0 0 0 6px #ff95c025}
+.dogSeat.giving small {color:#ffb4df}
+#dogPeek {display:flex;flex-wrap:wrap;gap:5px;padding:8px 4px;background:#202647;border:1px solid #488575;border-radius:13px;margin-top:8px}
+#dogPeek b {flex-basis:100%;text-align:center}
+.peekCell {flex:1;min-width:0;display:grid;justify-items:center;text-align:center;gap:3px;font-weight:800;color:#fff;font-size:.72rem;line-height:1.15}
+.peekCell .dogArt {width:42px;border:1px solid #f2e2cc}
+#dogDetails #dogPic .dogArt {max-width:176px}
+@media(max-width:370px),(orientation:landscape) and (max-height:540px) {
+  #comboTrack {font-size:.67rem;gap:4px;padding-inline:4px}
+  .comboIcons {gap:3px}
+  #dogHand {gap:4px}
+  #dogHand .miniCard {width:calc((100% - 12px) / 4);min-height:72px}
+  #dogHand .miniCard strong {font-size:.61rem;min-height:25px}
+}
+@media(max-width:330px){
+  #dogHand .miniCard strong {font-size:.6rem}
+  #dogSize {gap:4px}
+}
+
+/* A mesa baixa deixa espaço para a segunda fileira em aparelhos menores. */
+@media(orientation:portrait) and (max-height:735px) {
+  .dogs #roundMessage {margin-block:3px 5px}
+  .dogs #headline {font-size:1.08rem}
+  #arena.dogs[data-phase=play] #hint {display:none}
+  .dogs #dogBoard {height:clamp(165px,27svh,198px)}
+  .dogs .dogSeat .animal {width:28px;margin-bottom:1px}
+  .dogs .dogSeat strong {font-size:.66rem}
+  .dogs .dogSeat small {font-size:.60rem}
+  .dogs .dogSeat .animal i {font-size:.60rem;height:16px;min-width:16px}
+  .dogs #drawPile,.dogs #centralCard {width:45px;height:51px}
+  #dogHand .miniCard {max-width:clamp(56px,10svh,76px)}
+  #dogHand .miniCard strong {min-height:24px;font-size:.63rem}
+  #buyCard {min-height:44px;margin-bottom:0}
+  #comboTrack {margin-top:5px}
+  #dogChoice .dogRow {margin-top:4px}
+  #dogHand {padding-block:3px 4px}
+}
+@media(orientation:portrait) and (max-height:600px) {
+  .dogs .dogSeat .animal {width:26px}
+  #dogHand .miniCard strong {font-size:.6rem}
+  .dogs #dogBoard {margin-block:2px 4px}
+}
+@media(orientation:portrait) and (max-height:610px) {
+  #dogHand .miniCard {max-width:63px;min-height:67px;padding:1px;align-items:center}
+  #dogHand .miniCard .dogArt {width:44px}
+  #dogHand .miniCard strong {min-height:19px;letter-spacing:-.1px;padding:2px 0;font-size:.60rem}
+  .dogs #roundMessage {margin-block:2px}
+}
 </style>
   <script type="module">// Sempre use texto para que 007, por exemplo, mantenha os três dígitos.
 const validPin = pin => typeof pin === 'string' && /^[0-9]{3}$/.test(pin);
@@ -813,18 +880,21 @@ async function credential(username, password) {
 
 // As casas iniciais reservadas mantêm os índices das ilustrações já existentes.
 const dn=id=>document.getElementById(id);
+const flavorCards=[12,13,14,16,17];
+const flavor=name=>[name,'Junte os cinco sabores para trocar um de cada por um Desarme extra. Com duas iguais, você pode roubar uma carta aleatória.'];
 const cardInfo=[
   null,null,null,null,
-  ['Pular turno','Termine sua vez sem comprar.'],
-  ['Ver o topo','Veja em segredo as duas próximas cartas do monte, na ordem da compra.'],
-  ['Desarmar','Proteção automática. Ao comprar uma bomba, descarte esta carta e devolva a bomba em segredo.'],
-  ['Embaralhar','Misture todas as cartas do monte, inclusive as bombas.'],
-  ['Escolher próximo','Escolha quem joga depois de você. A ordem continua a partir dessa pessoa.'],
-  ['Cachorro-bomba','Use Desarmar automaticamente ou seja eliminado. A compra não aceita Não.'],
-  ['Atacar','Mande uma carta aleatória da mão de um rival para o fundo do monte.'],
-  ['Roubar','Escolha outro jogador e pegue uma carta aleatória da mão dele.'],
-  ...['X-doguinho','Rosquinha','Taco-pug'].map(n=>[n,'Junte duas iguais para roubar uma carta aleatória. Toque numa das duas e escolha o alvo.']),
-  ['Não','Bloqueie uma ação ou reverta outro Não em até 4 segundos. Só vale durante uma janela de reação.']
+  ['Pular turno','Pule uma compra. Se ainda houver compras de Ataque, a vez continua com você.'],
+  ['Ver 3','Olhe em segredo as próximas três cartas, na ordem da compra. Se restarem menos, veja as que sobraram.'],
+  ['Desarme','Proteção automática. Ao comprar uma bomba, descarte um Desarme e devolva a bomba em segredo.'],
+  ['Embaralhar','Misture a pilha inteira, inclusive as bombas. Sua vez continua.'],
+  null,
+  ['Cachorro-bomba','Gaste um Desarme automaticamente ou seja eliminado. A compra não aceita Não.'],
+  ['Ataque','Passe a vez. A próxima pessoa recebe duas compras mais todas as que ainda faltavam do ataque anterior.'],
+  null,flavor('X-doguinho'),flavor('Rosquinha'),flavor('Taco-pug'),
+  ['Não','Bloqueie uma ação ou reverta outro Não em até 4 segundos durante a reação.'],
+  flavor('Pizza'),flavor('Sorvetinho'),
+  ['Presente','Escolha quem deve dar uma carta a você. A pessoa escolhida decide qual carta entregar.']
 ];
 const nicknames=['Bombeiro','Astronauta','Chef','Pirata','Guarda','Rockstar','Lorde','Diva','Sapinho','Mago','Marujo','Cientista','Caubói','Príncipe','Esquiador','Abelhinha','Skatista','Florista','Ninja','Piloto'];
 const dogEl=(tag,cls,value)=>{
@@ -839,10 +909,12 @@ const dogBtn=(label,click,cls='secondary small')=>{
 function dogArt(i){
   const veto=i===15;
   if(veto) i=1;
-  const el=dogEl('span','dogArt'+(i>=9?' extraArt':'')+(veto?' vetoArt':''));
+  const snack=[18,16,17,19].indexOf(i);
+  const el=dogEl('span','dogArt'+(snack>=0?' snackArt':i>=9?' extraArt':'')+(veto?' vetoArt':''));
   const k=i%9;
   el.setAttribute('aria-hidden','true');
-  el.style.backgroundPosition=(k%3*50)+'% '+(Math.floor(k/3)*(i>=9?100:50))+'%';
+  el.style.backgroundPosition=snack>=0 ? (snack%2*100)+'% '+(Math.floor(snack/2)*100)+'%' :
+    (k%3*50)+'% '+(Math.floor(k/3)*(i>=9?100:50))+'%';
   return el;
 }
 function animalIcon(i){
@@ -853,7 +925,7 @@ function animalIcon(i){
   } else el.style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*25)+'%';
   return el;
 }
-let dogRoom,dogUser,dogSend,detailKey,placeKey,previousPlay='';
+let dogRoom,dogUser,dogSend,detailKey,placeKey,previousPlay='',comboKey='';
 function pickAnimal(){
   const room=dogRoom();
   if(room?.match || !room?.avatars?.length) return;
@@ -870,29 +942,31 @@ function pickAnimal(){
   dn('animalPick').showModal();
 }
 function guide(game,n) {
-  const total=game.copies.reduce((a,b)=>a+b,0)*n;
+  const copies=game.bySize?.[n]??game.copies;
+  const total=copies.reduce((a,b)=>a+b,0);
   dn('guideCount').textContent=total+' cartas para '+n+' pessoas';
   dn('cardCatalog').replaceChildren(...cardInfo.flatMap((info,i)=>{
-    if(!info || !game.copies[i]) return [];
+    if(!info || !copies[i]) return [];
     const [title,text]=info;
     const row=dogEl('div','sample');
-    const d=dogEl('div','');d.append(dogEl('b','',title+'  ·  '+game.copies[i]*n+'×'),dogEl('span','',text));
+    const d=dogEl('div','');d.append(dogEl('b','',title+'  ·  '+copies[i]+'×'),dogEl('span','',text));
     row.append(dogArt(i),d);return row;
   }));
   dn('dogGuide').showModal();
   dn('dogGuide').scrollTop=0;
 }
 function dogSetup(game,create) {
-  let n=3;
+  let n=2;
   const change=k=>{
     n=k;
     for(const b of dn('dogSize').children) b.setAttribute('aria-pressed',String(b.value===String(n)));
-    const total=game.copies.reduce((a,b)=>a+b,0)*n;
-    dn('dogSizeInfo').textContent=total+' cartas · '+(total-5*n)+' no monte · 5 por pessoa';
+    const copies=game.bySize[n];
+    const total=copies.reduce((a,b)=>a+b,0);
+    dn('dogSizeInfo').textContent=total+' cartas · '+(total-game.handSize*n)+' na pilha · 7 por pessoa';
     dn('dogCreate').textContent='Criar sala para '+n;
   };
-  dn('setupArt').replaceChildren(...[10,9,11].map(dogArt));
-  dn('dogSize').replaceChildren(...[3,4,5,6].map(k=>{
+  dn('setupArt').replaceChildren(...[16,9,18].map(dogArt));
+  dn('dogSize').replaceChildren(...[2,3,4,5,6].map(k=>{
     const b=dogBtn(k,()=>change(k));b.value=String(k);return b;
   }));
   dn('dogCreate').onclick=()=>{dn('dogSetup').close();create(n);};
@@ -902,7 +976,7 @@ function dogSetup(game,create) {
 function closeDogUI(all=false) {
   for(const id of ['animalPick','dogDetails','dogGuide','seatOrder',...(all?['dogSetup']:[])]) if(dn(id)?.open) dn(id).close();
   placeKey=detailKey=null;
-  previousPlay='';
+  previousPlay='';comboKey='';
   clearTip();clearTimeout(alertEnd);dn('dogAlert').hidden=true;
 }
 let tipDelay,tipEnd,tipFor,alertEnd;
@@ -973,30 +1047,42 @@ function sendNo(m,user){
 }
 function playCard(c,room,user,button) {
   const m=room.match;
-  if(samePlay(dogRoom()?.match)!==samePlay(m)) return;
+  const valid=()=>samePlay(dogRoom()?.match)===samePlay(m);
+  if(!valid()) return;
+  const actions=dn('dogActions'),dialog=dn('dogDetails');
+  const show=(name,description)=>{
+    detailKey=samePlay(m);
+    dn('cardName').textContent=name;
+    dn('dogDesc').textContent=description;
+    dn('dogPic').replaceChildren(dogArt(c));
+    actions.replaceChildren();
+  };
+  if(m.phase==='gift' && m.gift.from===user){
+    const receiver=m.seats.find(q=>q.username===m.gift.to).name;
+    show('Entregar '+cardInfo[c][0]+'?',receiver+' vai receber esta carta. O efeito dela não será ativado.');
+    actions.append(dogBtn('Entregar carta',()=>{
+      dialog.close();
+      if(valid()) dogSend('give',{card:c,window:m.gift.window,matchId:m.id,round:m.round});
+    },'primary full confirmGift'),dogBtn('Escolher outra',()=>dialog.close(),'secondary full'));
+    dialog.showModal();return;
+  }
   if(c===15 && eligible(m,user)) return sendNo(m,user);
   if(m.phase!=='play' || m.turn!==user || c===6 || c===15) return readCard(c,button,true);
-  const pair=c>=12 && c<=14;
+  const pair=flavorCards.includes(c);
   if(pair && m.hand.filter(k=>k===c).length<2) return readCard(c,button,true);
   const use=target=>{
-    if(dn('dogDetails').open) dn('dogDetails').close();
-    if(samePlay(dogRoom()?.match)===samePlay(m))
-      dogSend('trick',{card:c,pair,target,matchId:m.id,round:m.round});
+    if(dialog.open) dialog.close();
+    if(valid()) dogSend('trick',{card:c,pair,target,matchId:m.id,round:m.round});
   };
-  if(!pair && ![8,10,11].includes(c)) return use(null);
-  detailKey=samePlay(m);
-  dn('cardName').textContent=pair?'Roubar com um par':cardInfo[c][0];
-  dn('dogDesc').textContent=pair?'Escolha alguém para roubar uma carta aleatória com o par.':cardInfo[c][1];
-  dn('dogPic').replaceChildren(dogArt(c));
-  const actions=dn('dogActions');
-  actions.replaceChildren();
-  const others=m.seats.filter(q=>q.username!==user && q.lives && (c===8 || q.count));
+  if(!pair && c!==18) return use(null);
+  show(pair?'Roubar com um par':'Pedir um presente',pair?'Escolha alguém para roubar uma carta aleatória com o par.':cardInfo[c][1]);
+  const others=m.seats.filter(q=>q.username!==user && q.lives && q.count);
   if(!others.length) actions.append(dogEl('p','','Os outros jogadores estão sem cartas.'));
   for(const q of others) {
     const target=dogBtn(q.name+' · @'+q.username,()=>use(q.username),'secondary full target');
     target.prepend(animalIcon(q.avatar));actions.append(target);
   }
-  dn('dogDetails').showModal();
+  dialog.showModal();
 }
 function setSpot(v) {
   dn('spot').value=String(v);
@@ -1038,6 +1124,7 @@ function bindDogs(room,user,send) {
   document.addEventListener('pointerdown',e=>{if(tipFor && !tipFor.contains(e.target))clearTip();},true);
 }
 const spots={
+  2:[[50,84],[50,16]],
   3:[[50,84],[20,22],[80,22]],
   4:[[50,84],[14,50],[50,16],[86,50]],
   5:[[50,84],[14,59],[26,17],[74,17],[86,59]],
@@ -1050,20 +1137,21 @@ function dogNews(m,name){
   if(e.kind==='return') return actor+' devolveu a bomba em segredo.';
   if(e.kind==='draw') {
     if(e.card!==9) return actor+(e.auto?' comprou pelo tempo.':' comprou uma carta.');
-    return actor+' comprou uma bomba. '+(e.out?'Eliminação imediata.':'Usou Desarmar.');
+    return actor+' comprou uma bomba. '+(e.out?'Eliminação imediata.':'Usou um Desarme.');
   }
+  if(e.kind==='given') return actor+' entregou uma carta a '+name(e.target).replace(/^Você$/,'você')+(e.auto?' pelo tempo.':'.');
   const what=cardInfo[e.card][0];
   if(e.kind==='veto') return actor+' jogou Não. '+(e.blocked?'Ação bloqueada.':'Ação reativada.');
   if(e.kind==='offer') return actor+' jogou '+(e.pair?'um par de ':'')+what+'.';
   if(e.blocked) return 'Ação bloqueada. As cartas usadas foram descartadas.';
   if(e.empty) return 'O alvo ficou sem cartas antes da ação.';
-  const other=e.target?name(e.target):'';
-  if(e.pair || e.card===11) return actor+' roubou uma carta de '+other+(e.pair?' com um par.':'.');
-  if(e.card===10) return 'Uma carta de '+other+' foi para o fundo do monte.';
-  if(e.card===8) return other+' vai jogar em seguida.';
-  if(e.card===4) return actor+' pulou o turno.';
-  if(e.card===7) return actor+' embaralhou o monte.';
-  return actor+' viu o topo do monte.';
+  const other=e.target?name(e.target).replace(/^Você$/,'você'):'';
+  if(e.pair) return actor+' roubou uma carta de '+other+' com um par.';
+  if(e.card===10) return actor+' passou '+e.draws+' compras para '+other+'.';
+  if(e.card===18) return actor+' pediu uma carta a '+other+'.';
+  if(e.card===4) return actor+' pulou uma compra.';
+  if(e.card===7) return actor+' embaralhou a pilha.';
+  return actor+' olhou o topo da pilha.';
 }
 function effect(m,user,points,name) {
   const e=m.log[0],stamp=m.id+'|'+m.event;
@@ -1102,8 +1190,8 @@ function effect(m,user,points,name) {
   alert.className=bomb?'warningCard':'stopCard';
   const head=bomb?(self?'Você comprou uma bomba!':name(e.actor)+' comprou uma bomba!'):
     (self?'Você jogou Não!':name(e.actor)+' jogou Não!');
-  const sub=bomb?(e.out?(self?'Sem Desarmar, você foi eliminado.':'Sem Desarmar. Fora da disputa.'):
-    (self?'Desarmada! Você tem 1 minuto para devolvê-la.':'Usou Desarmar e vai devolver a bomba.')):
+  const sub=bomb?(e.out?(self?'Sem Desarme, você foi eliminado.':'Sem Desarme. Fora da disputa.'):
+    (self?'Desarmada! Você tem 1 minuto para devolvê-la.':'Usou um Desarme e vai devolver a bomba.')):
     (e.blocked?'Ação bloqueada por enquanto.':'Ação reativada por enquanto.');
   const label=dogEl('div','');
   label.append(dogEl('b','',head),dogEl('span','',sub));
@@ -1140,18 +1228,17 @@ function cardMotion(m,points){
   } else if(e.kind==='offer' || e.kind==='veto') {
     flight(actor,pile,e.card);
     if(e.pair) flight(actor,pile,e.card,100);
+  } else if(e.kind==='given') {
+    flight(actor,loc(points.get(e.target)),null);
   } else if(e.kind==='settle' && !e.blocked && !e.empty) {
-    if(e.pair || e.card===11) flight(loc(points.get(e.target)),actor,null);
-    if(e.card===10) flight(loc(points.get(e.target)),deck,null);
+    if(e.pair) flight(loc(points.get(e.target)),actor,null);
+    if(e.card===10) {flight(pile,loc(points.get(e.target)),10);flight(pile,loc(points.get(e.target)),10,110);}
   }
 }
 function seatSequence(m){
   const k=m.seats.findIndex(q=>q.username===m.turn);
   const circle=[...m.seats.slice(k),...m.seats.slice(0,k)];
-  const active=circle.filter(q=>q.lives);
-  const first=active.shift();
-  const next=active.findIndex(q=>q.username===m.next);
-  return [first,...active.slice(Math.max(next,0)),...active.slice(0,Math.max(next,0)),...circle.filter(q=>!q.lives)].filter(Boolean);
+  return [...circle.filter(q=>q.lives),...circle.filter(q=>!q.lives)];
 }
 function showOrder(m){
   const rows=seatSequence(m);
@@ -1175,10 +1262,10 @@ function drawBoard(m,user,name,active){
     const now=active && q.username===m.turn;
     const then=active && !now && q.username===next;
     const [x,y]=spots[seats.length][(i-base+seats.length)%seats.length];
-    const b=dogEl('button','dogSeat'+(now?' turn':'')+(then?' next':'')+(q.lives?'':' out'));
+    const b=dogEl('button','dogSeat'+(m.gift?.from===q.username?' giving':'')+(now?' turn':'')+(then?' next':'')+(q.lives?'':' out'));
     b.style.left=x+'%';b.style.top=y+'%';
     const tag=!q.lives?'Fora':m.winner===q.username?'Venceu':now?'Sua vez':then?'A seguir':(order.indexOf(q)+1)+'º';
-    const line=now && user!==q.username?'Jogando':tag;
+    const line=m.gift?.from===q.username?'Entregando':now && user!==q.username?'Jogando':tag;
     const info=dogEl('small','',line);
     const pic=animalIcon(q.avatar);
     pic.append(dogEl('i','',q.count));
@@ -1204,39 +1291,89 @@ function drawBoard(m,user,name,active){
   }
 }
 function supportsDogTable(game) {
-  return game?.id==='caes' && Array.isArray(game.copies) && game.copies[15]>0 &&
-    game.copies.slice(0,4).every(n=>n===0) && game.responseMs>0;
+  const valid=c=>Array.isArray(c) && c.length===cardInfo.length && c[18]===4 && c[15]===5;
+  return game?.id==='caes' && game.tableVersion===6 && game.handSize===7 && game.responseMs>0 &&
+    (game.bySize?[2,3,4,5,6].every(n=>valid(game.bySize[n])):valid(game.copies));
 }
 function validPersonalHand(m,user) {
-  if(!m || !['play','react','place'].includes(m.phase)) return true;
+  if(!m || !['play','react','place','gift'].includes(m.phase)) return true;
   const me=m.seats?.find(q=>q.username===user);
   return !!me && Array.isArray(m.hand) && m.hand.length===me.count &&
     m.hand.every(c=>Number.isInteger(c) && c!==9 && !!cardInfo[c]);
 }
+function showCombo(m,counts,hidden){
+  const track=dn('comboTrack');
+  track.hidden=hidden;
+  if(hidden) return;
+  const total=flavorCards.filter(c=>counts.has(c)).length;
+  const missing=flavorCards.filter(c=>!counts.has(c)).map(c=>cardInfo[c][0]);
+  const summary='Sabores · '+total+'/5';
+  const need=(missing.length===1?'Falta ':'Faltam ')+missing.join(', ')+'.';
+  const badge=dogEl('span','comboScore',summary);
+  const row=dogEl('span','comboIcons');
+  for(const c of flavorCards){
+    const icon=dogArt(c);
+    icon.classList.toggle('missing',!counts.has(c));
+    row.append(icon);
+  }
+  track.replaceChildren(badge,row,dogEl('span','comboPrize','+1 Desarme'));
+  track.setAttribute('aria-label',summary+'. '+need+' Ver regra do bônus.');
+  track.onclick=()=>{
+    detailKey=samePlay(m);
+    dn('cardName').textContent='Cinco sabores';
+    dn('dogPic').replaceChildren(dogArt(19));
+    dn('dogDesc').textContent='Junte um de cada sabor. Os cinco vão para o descarte e você ganha um Desarme de fora da pilha. Dá para repetir o bônus.'+
+      (m.combos?' Você já completou '+m.combos+(m.combos===1?' conjunto.':' conjuntos.'):'');
+    dn('dogActions').replaceChildren(dogEl('b','',need));
+    dn('dogDetails').showModal();
+  };
+  const stamp=m.id+'|'+m.combos;
+  if(m.combos && comboKey!==stamp && comboKey.startsWith(m.id+'|')){
+    const alert=dn('dogAlert'),label=dogEl('div','');
+    label.append(dogEl('b','','Cinco sabores! +1 Desarme'),dogEl('span','','Um de cada foi para o descarte. Junte de novo para repetir.'));
+    alert.replaceChildren(dogArt(19),label);
+    alert.className='bonusCard';alert.hidden=false;
+    clearTimeout(alertEnd);alertEnd=setTimeout(()=>alert.hidden=true,3300);
+  }
+  comboKey=stamp;
+}
+function showPeek(cards){
+  const peek=dn('dogPeek');
+  peek.replaceChildren();peek.hidden=!cards?.length;
+  if(peek.hidden) return;
+  peek.append(dogEl('b','','Próximas compras · Só você vê'));
+  for(const [i,c] of cards.entries()){
+    const cell=dogEl('div','peekCell');
+    cell.append(dogArt(c),dogEl('span','',(i+1)+'ª '+cardInfo[c][0]));peek.append(cell);
+  }
+}
 function paintHand(room,user,reply,can) {
   const m=room.match,me=m.seats.find(q=>q.username===user);
   const hand=dn('dogHand');
-  const live=['play','react','place'].includes(m.phase);
+  const live=['play','react','place','gift'].includes(m.phase);
+  const giving=m.gift?.from===user;
   const hidden=!live || !me.lives || (m.phase==='place' && m.turn===user);
-  hand.hidden=dn('handHelp').hidden=hidden;
+  hand.hidden=hidden;
+  dn('handHelp').hidden=hidden || giving;
   dn('handTitle').textContent=me.lives?'Sua mão · '+m.hand.length:'Assistindo';
-  dn('dogPeek').hidden=!m.peek;
-  dn('dogPeek').textContent=m.peek?'Só você vê · '+m.peek.map((c,i)=>(i+1)+'ª '+cardInfo[c][0]).join(' · '):'';
-  if(hidden) {hand.replaceChildren();return;}
-  const priorScroll=hand.scrollTop;
   const counts=new Map();
   for(const c of m.hand) counts.set(c,(counts.get(c)||0)+1);
+  showPeek(m.peek);
+  showCombo(m,counts,hidden);
+  if(hidden) {hand.replaceChildren();return;}
+  const priorScroll=hand.scrollTop;
   const buttons=m.hand.map(c=>{
     const b=dogBtn('',null,'miniCard');
-    const pair=c>=12 && c<=14;
-    const hasPair=pair && counts.get(c)>=2;
-    const playable=c===15 ? reply : can && c!==6 && (!pair || hasPair);
+    const pair=flavorCards.includes(c);
+    const hasPair=pair && counts.get(c)>=2 && !giving;
+    const playable=giving || (c===15 ? reply : can && c!==6 && (!pair || hasPair));
     b.classList.toggle('playable',playable);
     b.classList.toggle('canVeto',c===15 && reply);
     b.classList.toggle('paired',hasPair);
     b.dataset.card=String(c);
     b.append(dogArt(c),dogEl('strong','',cardInfo[c][0]));
     if(hasPair) b.append(dogEl('i','','Par'));
+    if(giving) b.setAttribute('aria-label','Oferecer '+cardInfo[c][0]);
     enableCardHelp(b,c,()=>playCard(c,room,user,b));
     return b;
   });
@@ -1247,7 +1384,7 @@ function paintHand(room,user,reply,can) {
 function paintDogs(room,user,clock) {
   const m=room.match;
   const me=m.seats.find(q=>q.username===user);
-  const active=['play','place','react'].includes(m.phase),myTurn=m.turn===user;
+  const active=['play','place','react','gift'].includes(m.phase),myTurn=m.turn===user;
   const placing=m.phase==='place' && myTurn, can=m.phase==='play' && myTurn;
   const name=u=>u===user?'Você':m.seats.find(q=>q.username===u)?.name || u;
   const reacting=m.phase==='react',reply=eligible(m,user);
@@ -1256,11 +1393,12 @@ function paintDogs(room,user,clock) {
   if(change || !active) clearTip();
   if(dn('animalPick').open) dn('animalPick').close();
   if(dn('dogDetails').open && detailKey!==samePlay(m)) dn('dogDetails').close();
-  const important=!active || placing || (change && (reply || event?.card===9));
+  const giving=m.gift?.from===user;
+  const important=!active || placing || (change && (giving || reply || event?.card===9));
   if(dn('dogGuide').open && important) dn('dogGuide').close();
   dn('round').textContent='Turno '+m.round;
-  dn('goal').textContent=reacting?'Reação':m.phase==='place'?'Devolver bomba':m.phase==='paused'?'Espera':
-    m.seats.filter(q=>q.lives).length+' na disputa';
+  dn('goal').textContent=m.phase==='gift'?'Presente':reacting?'Reação':m.phase==='place'?'Devolver bomba':m.phase==='paused'?'Espera':
+    m.attackLeft?'Ataque · '+m.attackLeft+(m.attackLeft===1?' compra':' compras'):m.seats.filter(q=>q.lives).length+' na disputa';
   dn('headline').className='';
   let title,hint;
   if(m.phase==='paused'){
@@ -1273,10 +1411,18 @@ function paintDogs(room,user,clock) {
   else if(!me.lives){title='Você foi eliminado';hint='Assista à partida ou saia sem interromper a mesa.';}
   else if(placing){title='Você desarmou a bomba!';hint='Escolha onde devolvê-la. A posição fica em segredo.';}
   else if(m.phase==='place'){title=name(m.turn)+' desarmou a bomba!';hint='Aguardando a devolução ao monte.';}
+  else if(m.phase==='gift'){
+    title=giving?'Escolha uma carta para entregar':name(m.gift.from)+' escolhe o presente';
+    hint=giving?'Toque em uma carta e confirme. Ao zerar o tempo, uma será sorteada.':'O turno continua após a entrega da carta.';
+  }
   else if(reacting){
     const r=m.reaction;
     title=r.votes ? (r.votes%2?'Ação bloqueada':'Ação reativada') : name(r.actor)+' jogou '+(r.pair?'um par':cardInfo[r.card][0]);
     hint=(r.votes?name(r.last)+' usou Não. ':'')+'Tempo de turno pausado em '+clock(r.bank)+'.';
+  }
+  else if(m.attackLeft){
+    title=(can?'Sua vez':'Vez de '+name(m.turn))+' · '+m.attackLeft+(m.attackLeft===1?' compra':' compras');
+    hint=can?'Compre uma por vez. Pular tira uma. Ataque repassa '+(m.attackLeft+2)+'.':'A vez continua até quitar ou repassar as compras.';
   }
   else if(can){title='Sua vez';hint='Jogue quantas cartas quiser. Compre para encerrar.';}
   else {title='Vez de '+name(m.turn);hint='Você pode reagir quando alguém jogar uma ação.';}
@@ -1294,13 +1440,16 @@ function paintDogs(room,user,clock) {
   dn('drawPile').onclick=buy;
   dn('buyCard').hidden=!can;
   dn('buyCard').disabled=!can;
+  dn('buyCard').textContent=m.attackLeft===1?'Comprar a última':m.attackLeft?'Comprar 1 de '+m.attackLeft:'Comprar carta';
   dn('buyCard').onclick=buy;
+  dn('givingNotice').hidden=!giving;
+  if(giving) dn('givingNotice').textContent='Entregue uma carta a '+name(m.gift.to);
   dn('reactionBox').hidden=!reacting;
   if(reacting){
     const r=m.reaction,b=dn('sayNo');
     dn('playedPic').replaceChildren(dogArt(r.card));
     dn('playedTitle').textContent=(r.pair?'Par de ':'')+cardInfo[r.card][0];
-    dn('playedDetail').textContent=r.target?'Alvo · '+name(r.target):r.votes?'Respostas · '+r.votes:name(r.actor);
+    dn('playedDetail').textContent=r.draws?r.draws+' compras para '+name(r.target):r.target?'Alvo · '+name(r.target):r.votes?'Respostas · '+r.votes:name(r.actor);
     b.hidden=!reply;b.disabled=!reply;b.textContent=r.votes?'Rebater':'Não!';
     b.setAttribute('aria-label',r.votes?'Rebater com Não':'Jogar Não');
     b.onclick=()=>sendNo(m,user);
@@ -1309,7 +1458,7 @@ function paintDogs(room,user,clock) {
   paintHand(room,user,reply,can);
   drawBoard(m,user,name,active);
   if(placing){
-    const key=m.id+'-'+m.round;
+    const key=samePlay(m);
     dn('range').textContent='(1 a '+(m.count+1)+')';
     if(placeKey!==key){
       placeKey=key;dn('mix').checked=false;setSpot(1);
@@ -1317,11 +1466,13 @@ function paintDogs(room,user,clock) {
     } else updateSpot();
   }
   dn('deckCount').textContent=m.count+' no monte';
+  if(change && m.peek) dn('dogPeek').scrollIntoView?.({block:'nearest'});
+  if(change && giving) dn('givingNotice').scrollIntoView?.({block:'nearest'});
   if(change && reply && !dn('confirmBox').open) dn('reactionBox').scrollIntoView?.({block:'nearest'});
 }
 
 
-// A mesma interface mostra o estado recebido do Worker e o da demonstração local.
+// A interface mostra o estado individual recebido do Worker.
 const node = id=>document.getElementById(id);
 const captions = {pedra:'Pedra',papel:'Papel',tesoura:'Tesoura'};
 const descriptions = {pedra:'Pedra quebra tesoura.',papel:'Papel cobre pedra.',tesoura:'Tesoura corta papel.'};
@@ -1337,7 +1488,7 @@ function gameCard(game,open) {
   if(game.id==='caes'){
     b.classList.add('puppyGame');
     b.querySelector('.shelf').replaceChildren(...[5,9,4].map(dogArt));
-    b.querySelector('small').append('3 a 6 jogadores · Cartas');
+    b.querySelector('small').append('2 a 6 jogadores · Cartas');
   } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
   b.querySelector('.played').textContent=game.played??0;
   b.querySelector('.wins').textContent=game.wins??0;
@@ -1457,7 +1608,7 @@ function bindHostActions(getRoom,getUser,send) {
   node('cancel').onclick=()=>{
     const matchId=getRoom()?.match?.id;
     const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
-      ['choose','reveal','paused','play','place','react'].includes(getRoom().match.phase);
+      ['choose','reveal','paused','play','place','react','gift'].includes(getRoom().match.phase);
     ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
       ()=>send('cancel',{matchId}),valid);
   };
@@ -1499,7 +1650,7 @@ function stopClock() { clearInterval(ticker); }
 function renderClock(m,game,now) {
   stopClock();
   const paused=m.phase==='paused';
-  const length=paused?300000:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
+  const length=paused?300000:m.phase==='gift'?game.giftMs:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
   const arrived=performance.now();
   const paint=()=>{
     const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
@@ -1509,7 +1660,7 @@ function renderClock(m,game,now) {
     }
     node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
     node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
-    node('remaining').classList.toggle('short',paused || (['choose','play','place','react'].includes(m.phase) && left<5000));
+    node('remaining').classList.toggle('short',paused || (['choose','play','place','react','gift'].includes(m.phase) && left<5000));
     if (!left) stopClock();
   };
   paint();
@@ -1593,11 +1744,11 @@ function renderMatch(room,username) {
 
 
 
-import { API_ORIGIN } from './config.js?v=051';
+import { API_ORIGIN } from './config.js?v=060';
 
 
 const $ = id => document.getElementById(id);
-const pageVersion='051';
+const pageVersion='060';
 const apiOrigin = location.hostname.endsWith('.github.io') ? API_ORIGIN : location.origin;
 const key = 'hub-de-jogos.v1:' + location.pathname;
 const remember = (name, value) => {
@@ -1688,6 +1839,7 @@ function signOut(text = '') {
 }
 
 async function api(path, body) {
+  if(body && (path==='rooms' || path.startsWith('rooms/'))) body={...body,tableVersion:6};
   let response;
   try {
     response = await fetch(apiOrigin + '/api/' + path, {
@@ -1747,7 +1899,7 @@ function gameButton(game) {
       begin(await api('rooms',{gameId:game.id,capacity}),game);
     },button,'Criando…');
     if(game.id==='caes' && !supportsDogTable(game)) {
-      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.5.0 ou compatível.');
+      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível.');
     }
     if(game.id==='caes') dogSetup(game,create);
     else create(game.capacity);
@@ -1954,7 +2106,7 @@ function connect(ticket) {
 }
 
 function isPlaying(){
-  return ['choose','reveal','paused','play','place','react'].includes(current?.match?.phase);
+  return ['choose','reveal','paused','play','place','react','gift'].includes(current?.match?.phase);
 }
 // Uma sala antiga precisa de outro protocolo. Se faltar a mão privada, peça
 // a visão da própria conta de novo, uma vez por ação, sem reenviar a jogada.
@@ -1968,7 +2120,7 @@ function showTableIssue(problem){
   $('tableIssue').hidden=false;
   $('issueHeading').textContent=old?'Servidor de cartas incompatível':'Não foi possível exibir a sua mão';
   $('issueDetail').textContent=old?
-    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.5.0 ou compatível e entre de novo.':
+    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível e entre de novo.':
     'Sala '+current.code+' · Sua vaga continua reservada. Sincronize para receber suas cartas de novo. O relógio da partida continua correndo.';
   $('syncHand').hidden=old;
   $('syncHand').disabled=!connected;
@@ -2006,7 +2158,7 @@ function renderLobby(){
   $('arena').hidden=!match;
   $('panel').classList.toggle('playing',!!match);
   validatePrompt();
-  for (const id of ['again','wait','cancel','closeRoom','first','last','random','dogHelp']) $(id).disabled=!connected;
+  for (const id of ['again','wait','cancel','closeRoom','first','last','random','dogHelp','comboTrack']) $(id).disabled=!connected;
   if(match) {
     if(game.id==='caes'){
       try {renderMatch(current,user.username);}
@@ -2168,7 +2320,7 @@ function send(type,params={}) {
     showSending();
   }
   $('cancel').disabled=true;
-  ws.send(JSON.stringify({type,matchId:m?.id,round:m?.round,...params}));
+  ws.send(JSON.stringify({type,matchId:m?.id,round:m?.round,event:m?.event,...params}));
   clearTimeout(readyTimer);
   readyTimer=setTimeout(()=>{
     if (!ws) return;
@@ -2414,7 +2566,9 @@ start();
                 <button type="button" class="small" id="sayNo" hidden>Não!</button>
                 <div class="replyTrack"><i id="replyLeft"></i></div>
               </div>
-              <p id="dogPeek" hidden></p>
+              <div id="givingNotice" role="status" hidden></div>
+              <div id="dogPeek" hidden></div>
+              <button type="button" id="comboTrack" hidden></button>
               <div class="dogRow"><b id="handTitle">Sua mão</b><span id="deckCount"></span></div>
               <div id="dogHand" role="group" aria-labelledby="handTitle"></div>
               <div id="handHelp"><span class="touchTip">Toque para jogar · Segure para ler</span><span class="mouseTip">Clique para jogar · Passe o mouse para ler</span></div>
@@ -2458,7 +2612,7 @@ start();
         <!-- fim da arena -->
       </section>
       <p id="message" role="alert" hidden></p>
-      <div class="build" id="buildId" aria-label="Versão da página">Hub v0.5.1</div>
+      <div class="build" id="buildId" aria-label="Versão da página">Hub v0.6.0</div>
       <noscript>Ative o JavaScript para entrar no Hub de Jogos.</noscript>
     </article>
   </main>
@@ -2467,7 +2621,7 @@ start();
   <dialog id="seatOrder" class="dogDialog" aria-labelledby="orderTitle">
     <div class="dogRow"><h2 id="orderTitle">Ordem da mesa</h2><button class="x" aria-label="Fechar">×</button></div>
     <div id="orderList"></div>
-    <p>Os turnos seguem no sentido horário. A carta Escolher próximo pode mudar quem joga a seguir.</p>
+    <p>Os turnos seguem no sentido horário. Quem recebeu um Ataque mantém a vez enquanto houver compras pendentes.</p>
   </dialog>
   <dialog id="animalPick" class="dogDialog" aria-labelledby="animalTitle">
     <div class="dogRow"><h2 id="animalTitle">Seu personagem</h2><button class="x" aria-label="Fechar">×</button></div>
@@ -2481,16 +2635,19 @@ start();
     <div id="dogSize" role="group" aria-label="Número de jogadores"></div>
     <p id="dogSizeInfo" role="status"></p>
     <button class="primary full" id="dogCreate">Criar sala</button>
-    <button class="quiet full" id="previewRules">Ver regras e as 12 cartas</button>
+    <button class="quiet full" id="previewRules">Ver regras e baralho</button>
   </dialog>
   <dialog id="dogGuide" class="dogDialog" aria-labelledby="guideTitle">
     <div class="dogRow"><h2 id="guideTitle">Como jogar</h2><button class="x" aria-label="Fechar">×</button></div>
     <div id="guideBody">
-      <p><b>Seja o último na disputa.</b> Você começa com cinco cartas, incluindo Desarmar e Não. Toque em um avatar para ver a ordem dos jogadores.</p>
-      <p><b>Sua vez dura 1 minuto.</b> Use quantas cartas quiser, uma após a outra. Para terminar, compre uma carta no centro ou use Pular turno. Se o tempo acabar, você compra automaticamente.</p>
+      <p><b>Seja o último na disputa.</b> Você começa com sete cartas, incluindo um Desarme. Toque em um avatar para ver a ordem dos jogadores.</p>
+      <p><b>Sua vez dura 1 minuto.</b> Use quantas cartas quiser, uma após a outra. Normalmente, compre uma carta para terminar ou use Pular turno. Ao zerar o relógio, você compra uma carta automaticamente.</p>
+      <p><b>Junte os cinco sabores.</b> X-doguinho, Rosquinha, Taco-pug, Pizza e Sorvetinho formam um conjunto. O servidor descarta um de cada e cria um Desarme extra na sua mão. Dá para repetir. Dois iguais também podem ser usados para roubar uma carta aleatória.</p>
+      <p><b>Ataques se somam.</b> Você passa a vez e envia duas compras à próxima pessoa, além das compras de Ataque que ainda devia. Pular turno tira só uma. A cada compra pendente você tem um minuto e pode usar cartas. Dois Ataques e um Pular deixam três compras.</p>
+      <p><b>Presente.</b> Escolha de quem pedir. Essa pessoa tem um minuto para tocar numa carta e confirmar a entrega. Se o tempo acabar, uma carta é sorteada. O relógio de quem pediu fica pausado.</p>
       <p><b>Toque para jogar.</b> Se precisar escolher alguém, toque no nome do alvo. Para ler sem jogar, segure a carta no celular ou passe o mouse sobre ela no computador. Cada carta aparece separada. Um par disponível tem a marca Par.</p>
       <p><b>Bloqueie com Não.</b> A mesa tem 4 segundos para reagir a uma ação. Cada Não troca o resultado e abre mais 4 segundos. Quem acabou de jogar a última carta aguarda outra pessoa responder. O tempo do turno fica pausado até a decisão.</p>
-      <p><b>Ao comprar uma bomba</b>, você usa Desarmar automaticamente. Sem essa carta, você é eliminado na hora. A compra, a proteção e a devolução da bomba não podem ser bloqueadas.</p>
+      <p><b>Ao comprar uma bomba</b>, você usa um Desarme automaticamente. Essa compra conta uma vez, mesmo durante um Ataque. Sem essa carta, você é eliminado na hora. A compra, a proteção e a devolução da bomba não podem ser bloqueadas.</p>
       <p><b>Devolva a bomba em segredo.</b> Você ganha um minuto novo. Use as setas simples para avançar ou voltar uma posição, as duplas para ir às pontas, ou toque no número e digite. Posição 1 é a próxima compra. Se preferir, embaralhe as outras cartas antes. Ao zerar o relógio, o servidor sorteia a posição.</p>
       <p><b>Se for eliminado</b>, você pode assistir ou sair sem interromper a mesa. A última pessoa na disputa vence.</p>
       <h3 id="guideCount"></h3><div id="cardCatalog"></div>

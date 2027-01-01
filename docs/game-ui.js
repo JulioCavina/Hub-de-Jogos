@@ -1,5 +1,5 @@
-import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=050';
-// A mesma interface mostra o estado recebido do Worker e o da demonstração local.
+import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=060';
+// A interface mostra o estado individual recebido do Worker.
 const node = id=>document.getElementById(id);
 const captions = {pedra:'Pedra',papel:'Papel',tesoura:'Tesoura'};
 const descriptions = {pedra:'Pedra quebra tesoura.',papel:'Papel cobre pedra.',tesoura:'Tesoura corta papel.'};
@@ -15,7 +15,7 @@ export function gameCard(game,open) {
   if(game.id==='caes'){
     b.classList.add('puppyGame');
     b.querySelector('.shelf').replaceChildren(...[5,9,4].map(dogArt));
-    b.querySelector('small').append('3 a 6 jogadores · Cartas');
+    b.querySelector('small').append('2 a 6 jogadores · Cartas');
   } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
   b.querySelector('.played').textContent=game.played??0;
   b.querySelector('.wins').textContent=game.wins??0;
@@ -135,7 +135,7 @@ export function bindHostActions(getRoom,getUser,send) {
   node('cancel').onclick=()=>{
     const matchId=getRoom()?.match?.id;
     const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
-      ['choose','reveal','paused','play','place','react'].includes(getRoom().match.phase);
+      ['choose','reveal','paused','play','place','react','gift'].includes(getRoom().match.phase);
     ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
       ()=>send('cancel',{matchId}),valid);
   };
@@ -177,7 +177,7 @@ export function stopClock() { clearInterval(ticker); }
 function renderClock(m,game,now) {
   stopClock();
   const paused=m.phase==='paused';
-  const length=paused?300000:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
+  const length=paused?300000:m.phase==='gift'?game.giftMs:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
   const arrived=performance.now();
   const paint=()=>{
     const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
@@ -187,7 +187,7 @@ function renderClock(m,game,now) {
     }
     node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
     node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
-    node('remaining').classList.toggle('short',paused || (['choose','play','place','react'].includes(m.phase) && left<5000));
+    node('remaining').classList.toggle('short',paused || (['choose','play','place','react','gift'].includes(m.phase) && left<5000));
     if (!left) stopClock();
   };
   paint();

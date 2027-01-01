@@ -1,9 +1,10 @@
-import { bindDogs, dogSetup, closeDogUI } from './dogs-ui.js?v=050';
-import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=050';
-import { API_ORIGIN } from './config.js';
-import { credential, validPin, pinMessage } from './credencial.js?v=031';
+import { bindDogs, dogSetup, closeDogUI, supportsDogTable, validPersonalHand } from './dogs-ui.js?v=060';
+import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=060';
+import { API_ORIGIN } from './config.js?v=060';
+import { credential, validPin, pinMessage } from './credencial.js?v=060';
 
 const $ = id => document.getElementById(id);
+const pageVersion='060';
 const apiOrigin = location.hostname.endsWith('.github.io') ? API_ORIGIN : location.origin;
 const key = 'hub-de-jogos.v1:' + location.pathname;
 const remember = (name, value) => {
@@ -94,6 +95,7 @@ function signOut(text = '') {
 }
 
 async function api(path, body) {
+  if(body && (path==='rooms' || path.startsWith('rooms/'))) body={...body,tableVersion:6};
   let response;
   try {
     response = await fetch(apiOrigin + '/api/' + path, {
@@ -152,6 +154,9 @@ function gameButton(game) {
     const create=capacity=>action(async()=>{
       begin(await api('rooms',{gameId:game.id,capacity}),game);
     },button,'Criando…');
+    if(game.id==='caes' && !supportsDogTable(game)) {
+      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível.');
+    }
     if(game.id==='caes') dogSetup(game,create);
     else create(game.capacity);
   });
@@ -211,6 +216,7 @@ function begin(reservation, game) {
   $('arena').hidden=true;
   $('panel').classList.remove('playing');
   show('lobby');
+  $('tableIssue').hidden=true;
   $('roomCode').textContent = active.code;
   $('copyCode').setAttribute('aria-label', 'Copiar código da sala '+active.code.split('').join(' '));
   $('gameTitle').textContent = game?.name || 'Sala';
@@ -356,14 +362,49 @@ function connect(ticket) {
 }
 
 function isPlaying(){
-  return ['choose','reveal','paused','play','place','react'].includes(current?.match?.phase);
+  return ['choose','reveal','paused','play','place','react','gift'].includes(current?.match?.phase);
 }
+// Uma sala antiga precisa de outro protocolo. Se faltar a mão privada, peça
+// a visão da própria conta de novo, uma vez por ação, sem reenviar a jogada.
+let lastMissingHand='';
+function showTableIssue(problem){
+  const old=problem==='version';
+  closeDogUI();
+  stopClock();
+  $('waiting').hidden=$('arena').hidden=true;
+  $('dogHand').replaceChildren();
+  $('tableIssue').hidden=false;
+  $('issueHeading').textContent=old?'Servidor de cartas incompatível':'Não foi possível exibir a sua mão';
+  $('issueDetail').textContent=old?
+    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível e entre de novo.':
+    'Sala '+current.code+' · Sua vaga continua reservada. Sincronize para receber suas cartas de novo. O relógio da partida continua correndo.';
+  $('syncHand').hidden=old;
+  $('syncHand').disabled=!connected;
+  $('reloadHub').disabled=false;
+  const key=current.id+'-'+current.match?.id+'-'+current.match?.event+'-'+current.match?.phase;
+  if(!old && key!==lastMissingHand){
+    lastMissingHand=key;
+    refreshRoom(true);
+  }
+}
+$('syncHand').onclick=()=>refreshRoom(true);
+$('reloadHub').onclick=()=>{
+  const next=new URL(location.href);
+  next.searchParams.set('v',pageVersion);
+  next.searchParams.set('reload',String(Date.now()));
+  location.replace(next.href);
+};
 function renderLobby(){
   const {game,players,host,match}=current;
   const admin=user.username===host;
   const me=players.find(p=>p.username===user.username);
   const owner=players.find(p=>p.username===host);
   $('gameTitle').textContent=game.name;
+  if (game.id==='caes') {
+    if (!supportsDogTable(game)) return showTableIssue('version');
+    if (!validPersonalHand(match,user.username)) return showTableIssue('missing');
+  }
+  $('tableIssue').hidden=true;
   const changedScreen = $('waiting').hidden!==!!match;
   $('waiting').hidden=!!match;
   if (changedScreen) {
@@ -373,9 +414,16 @@ function renderLobby(){
   $('arena').hidden=!match;
   $('panel').classList.toggle('playing',!!match);
   validatePrompt();
-  for (const id of ['again','wait','cancel','closeRoom','first','last','random','dogHelp']) $(id).disabled=!connected;
+  for (const id of ['again','wait','cancel','closeRoom','first','last','random','dogHelp','comboTrack']) $(id).disabled=!connected;
   if(match) {
-    renderMatch(current,user.username);
+    if(game.id==='caes'){
+      try {renderMatch(current,user.username);}
+      catch (error) {
+        console.error('Falha ao montar a mesa',error.name);
+        return showTableIssue('render');
+      }
+    } else renderMatch(current,user.username);
+    lastMissingHand='';
     if(match.record==='saved' && saveSeen!==match.id) {
       saveSeen=match.id;
       refreshStats();
@@ -487,6 +535,8 @@ $('joinForm').onsubmit = event => {
 $('copyCode').onclick = () => copy(active.code,'Código copiado!');
 function inviteLink() {
   const link = new URL(location.href);
+  link.searchParams.delete('reload');
+  link.searchParams.set('v',pageVersion);
   link.hash = new URLSearchParams({sala:active.code,id:active.id}).toString();
   return link.href;
 }
@@ -526,7 +576,7 @@ function send(type,params={}) {
     showSending();
   }
   $('cancel').disabled=true;
-  ws.send(JSON.stringify({type,matchId:m?.id,round:m?.round,...params}));
+  ws.send(JSON.stringify({type,matchId:m?.id,round:m?.round,event:m?.event,...params}));
   clearTimeout(readyTimer);
   readyTimer=setTimeout(()=>{
     if (!ws) return;
@@ -592,10 +642,10 @@ window.addEventListener('offline',()=>{
 // No celular a página pode ficar suspensa mesmo com o WebSocket aparentemente aberto.
 // Ao voltar, pede uma atualização privada. Sem consultas periódicas em segundo plano.
 let lastSync=0;
-function refreshRoom() {
+function refreshRoom(force=false) {
   if (!active || document.hidden) return;
   if (!ws && retrySince) {attempt=0;retry();return;}
-  if (!connected || !current || ws?.readyState!==WebSocket.OPEN || Date.now()-lastSync<700) return;
+  if (!connected || !current || ws?.readyState!==WebSocket.OPEN || (force!==true && Date.now()-lastSync<700)) return;
   lastSync=Date.now();
   const original=ws;
   clearTimeout(syncTimer);
