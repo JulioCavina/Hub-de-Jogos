@@ -1,10 +1,11 @@
-import { bindDogs, dogSetup, closeDogUI, supportsDogTable, validPersonalHand } from './dogs-ui.js?v=060';
-import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=060';
-import { API_ORIGIN } from './config.js?v=060';
-import { credential, validPin, pinMessage } from './credencial.js?v=060';
+import { Villa } from './vila-ui.js?v=070';
+import { bindDogs, dogSetup, closeDogUI, supportsDogTable, validPersonalHand } from './dogs-ui.js?v=070';
+import { gameCard, renderPlayers, renderMatch, stopClock, bindHostActions, ask, validatePrompt } from './game-ui.js?v=070';
+import { API_ORIGIN } from './config.js?v=070';
+import { credential, validPin, pinMessage } from './credencial.js?v=070';
 
 const $ = id => document.getElementById(id);
-const pageVersion='060';
+const pageVersion='070';
 const apiOrigin = location.hostname.endsWith('.github.io') ? API_ORIGIN : location.origin;
 const key = 'hub-de-jogos.v1:' + location.pathname;
 const remember = (name, value) => {
@@ -21,6 +22,7 @@ let active = null, ws = null, current = null, retryTimer, connectionTimer, ready
 let generation = 0, retrySince = 0, attempt = 0, sessionTimer, syncTimer;
 let pendingInvite = readInvitation(), pendingPick = null;
 let actionLocked=false,connected=false,saveSeen='';
+Villa.bind(()=>current,()=>user?.username,send);
 bindDogs(()=>current,()=>user?.username,send);
 const playerAction=bindHostActions(()=>current,()=>user?.username,send);
 const views = { auth:'Entrar', hub:'Início', join:'Entrar em uma sala', lobby:'Sala' };
@@ -49,6 +51,7 @@ function toast(text) {
 }
 
 function show(view) {
+  Villa.reset();
   closeDogUI(true);
   message();
   if ($('confirmBox').open) $('confirmBox').close();
@@ -95,7 +98,7 @@ function signOut(text = '') {
 }
 
 async function api(path, body) {
-  if(body && (path==='rooms' || path.startsWith('rooms/'))) body={...body,tableVersion:6};
+  if(body && (path==='rooms' || path.startsWith('rooms/'))) body={...body,tableVersion:7};
   let response;
   try {
     response = await fetch(apiOrigin + '/api/' + path, {
@@ -151,13 +154,14 @@ function setupAccount(data) {
 
 function gameButton(game) {
   return gameCard(game,button=>{
-    const create=capacity=>action(async()=>{
-      begin(await api('rooms',{gameId:game.id,capacity}),game);
+    const create=(capacity,timed=false)=>action(async()=>{
+      begin(await api('rooms',{gameId:game.id,capacity,timed}),game);
     },button,'Criando…');
     if(game.id==='caes' && !supportsDogTable(game)) {
-      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível.');
+      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.7.0 ou compatível.');
     }
-    if(game.id==='caes') dogSetup(game,create);
+    if(game.id==='lobo') Villa.setup(game,create);
+    else if(game.id==='caes') dogSetup(game,create);
     else create(game.capacity);
   });
 }
@@ -250,7 +254,7 @@ function resetConnection() {
 function online(flag) {
   connected=flag;
   if (!flag) {
-    closeDogUI();
+    closeDogUI();Villa.close();
     if ($('confirmBox').open) $('confirmBox').close();
     for(const b of $('lobby').querySelectorAll('button')) {
       if (!['leave','copyLink','copyCode','shareInvite'].includes(b.id)) b.disabled=true;
@@ -362,7 +366,7 @@ function connect(ticket) {
 }
 
 function isPlaying(){
-  return ['choose','reveal','paused','play','place','react','gift'].includes(current?.match?.phase);
+  return [...Villa.phases,'choose','reveal','paused','play','place','react','gift'].includes(current?.match?.phase);
 }
 // Uma sala antiga precisa de outro protocolo. Se faltar a mão privada, peça
 // a visão da própria conta de novo, uma vez por ação, sem reenviar a jogada.
@@ -376,7 +380,7 @@ function showTableIssue(problem){
   $('tableIssue').hidden=false;
   $('issueHeading').textContent=old?'Servidor de cartas incompatível':'Não foi possível exibir a sua mão';
   $('issueDetail').textContent=old?
-    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível e entre de novo.':
+    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.7.0 ou compatível e entre de novo.':
     'Sala '+current.code+' · Sua vaga continua reservada. Sincronize para receber suas cartas de novo. O relógio da partida continua correndo.';
   $('syncHand').hidden=old;
   $('syncHand').disabled=!connected;
@@ -431,7 +435,8 @@ function renderLobby(){
     return;
   }
   stopClock();
-  if(changedScreen) closeDogUI();
+  if(changedScreen) {closeDogUI();Villa.reset();}
+  Villa.lobby(current,user.username);
   renderPlayers(current,user.username,playerAction);
   $('roomStatus').classList.toggle('ok',current.canStart);
   $('roomStatus').textContent=players.length<game.capacity ? 'Convide mais '+(game.capacity-players.length)+(game.capacity-players.length===1?' pessoa.':' pessoas.') :

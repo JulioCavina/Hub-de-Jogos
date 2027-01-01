@@ -845,3 +845,168 @@ button.dogSeat:active:not(:disabled) {transform:translate(-50%,-50%) scale(.96)}
   #dogHand .miniCard strong {min-height:19px;letter-spacing:-.1px;padding:2px 0;font-size:.60rem}
   .dogs #roundMessage {margin-block:2px}
 }
+
+/* A vila */
+#mixRest {appearance:auto;width:23px;height:23px;accent-color:var(--mint);flex:none}
+#dogDetails:has(.tuck) #dogPic .dogArt {width:86px}
+#dogDetails:has(.tuck) #dogDesc {margin:8px 0}
+#dogActions .mixLabel {justify-content:center;text-align:left}
+.hamletArt {width:144px;display:block;margin:auto;aspect-ratio:240/145;filter:drop-shadow(0 4px 4px #080b2e66)}
+.hamletArt svg {width:100%;height:100%;display:block;stroke:none}
+.game.villageGame {border-color:#a48ac0;background:radial-gradient(ellipse at 50% 13%,#734e96,#393163 60%,#222143)}
+#hub:has(.villageGame) .choices {gap:11px}
+#hub:has(.villageGame) {display:flex;flex-direction:column}
+#hub:has(.villageGame) h2 {align-self:stretch}
+#hub:has(.villageGame) #showJoin {order:1}
+#hub:has(.villageGame) .choices {order:2}
+#hub:has(.villageGame) .intro {margin-bottom:12px}
+main:has(#hub:not([hidden]) .villageGame),main:has(.village:not([hidden])) {padding-top:calc(var(--top) + 10px)}
+@media(max-width:779px),(max-height:540px) {
+  #hub:has(.villageGame) .game {display:grid;text-align:left;grid-template-columns:26% 1fr;gap:3px 10px;padding:13px 12px}
+  #hub:has(.villageGame) .shelf {grid-row:1/4;align-self:center;width:100%;gap:0;position:relative;min-height:65px}
+  #hub:has(.villageGame) .shelf .sprite,#hub:has(.villageGame) .shelf .dogArt {position:absolute;width:53%;bottom:2px}
+  #hub:has(.villageGame) .shelf >:first-child:not(.hamletArt) {left:0;transform:rotate(-17deg)}
+  #hub:has(.villageGame) .shelf >:nth-child(2) {left:22%;bottom:31%;transform:rotate(-1deg);z-index:1}
+  #hub:has(.villageGame) .shelf >:nth-child(3) {right:0;transform:rotate(17deg)}
+  #hub:has(.villageGame) .game strong {font-size:clamp(1.06rem,4.5vw,1.27rem)}
+  #hub:has(.villageGame) .game small {font-size:clamp(.75rem,3.5vw,.87rem);line-height:1.15}
+  #hub:has(.villageGame) .numbers {margin:0;justify-content:start;font-size:.75rem;gap:6px}
+  #hub:has(.villageGame) .numbers>span {gap:4px}
+  #hub:has(.villageGame) .numbers>span+span {padding-left:6px}
+  #hub:has(.villageGame) .numbers b {font-size:.92rem}
+  #hub:has(.villageGame) .game .create {grid-column:1/-1;min-height:40px;margin:5px 0 2px;font-size:.97rem}
+  .villageGame .hamletArt {width:122%;flex:none}
+}
+@media(min-width:780px) and (min-height:541px){
+  .panel.inside:has(#hub:not([hidden]) .villageGame) {width:min(100%,914px)}
+  #hub:has(.villageGame) .choices {order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #hub:has(.villageGame) #showJoin {order:2}
+  #hub:has(.villageGame) .game strong {font-size:1.25rem;flex:1;display:flex;align-items:center}
+  #hub:has(.villageGame) .game small {font-size:.84rem;min-height:39px}
+  #hub:has(.villageGame) .shelf {height:90px}
+}
+#waiting.villageWaiting {display:block}
+#vilaLobby,.vLobbyInfo,.vHead,.vHost,.vIdentity,.vWarning,.vSignalTop,.vEndLine {display:flex;align-items:center;gap:10px}
+#vilaLobby {justify-content:space-between;margin:0 0 12px;padding:10px;border-radius:14px;background:#302b53}
+.vLobbyInfo,.vHost,.vIdentity {flex-direction:column;gap:3px}
+.vLobbyInfo {align-items:start;line-height:1.18}
+.vLobbyInfo small,.vHead small,.vFoot,.vFaceName small {display:block;color:#bfc4e1;font-size:.8rem;font-weight:650}
+.villageWaiting #ready {position:sticky;bottom:calc(9px + var(--bottom));z-index:3}
+.resident,.vTomb {flex:none;display:inline-grid;place-items:center;width:42px;aspect-ratio:1;border-radius:50%;background:url(assets/rostos.webp) 0 0/900% 600% no-repeat;box-shadow:0 0 0 2px #d9caff,0 3px 5px #09052299}
+.resident.unknown {background:#33395f;color:#b8c6eb}
+#players .player .avatar:has(.resident) {display:grid;padding:0;width:46px;height:46px;background:none}
+#players .chooseAvatar .resident,.vSeat.you .resident {box-shadow:0 0 0 2px var(--mint),0 0 13px #52ffe56e}
+#vilaDialog {width:min(94vw,446px);max-height:90dvh;padding:0 15px 18px}
+#vilaDialog .dogRow {background:#1c2042;position:sticky;top:0;padding:8px 0;z-index:3}
+#vilaTitle {font-size:1.38rem;overflow-wrap:anywhere}
+#vilaClose {font-size:1.8rem;color:var(--soft);padding:0}
+#vilaBody .vTip {font-size:.92rem;margin:10px 0 16px;line-height:1.35}
+.vModes,.vSizes,.vFaces,.vTargets,.vActions,.vPersonal {display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vSizes {grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:16px}
+.vFaces {grid-template-columns:repeat(3,minmax(0,1fr))}
+.vFace {flex-direction:column;padding:9px 2px;font-size:.86rem}
+.vFace .resident {width:min(86%,84px)}
+.vIdentity .resident {width:85px;margin:5px 0 10px}
+.vMode,.vSize,.vFace,.vTarget,.vMark,.vAction,.vRoleRow select {
+  min-width:0;border:1px solid #655f94;border-radius:12px;color:white;background:#302e56;padding-inline:5px}
+.vMode,.vAction {font-size:.93rem;padding:8px;line-height:1.2}
+#vilaDialog [aria-pressed=true],.vActions [aria-pressed=true] {background:#175153;color:var(--mint);border-color:var(--mint)}
+.vLineup {display:grid;gap:6px}
+.vRoleRow {display:flex;align-items:center;gap:10px}
+.vRoleRow span {width:26px;color:var(--soft);font-weight:700}
+.vRoleRow select {font:inherit;font-size:1rem;flex:1;height:45px;padding:4px 9px}
+.vFaceName {min-width:0;display:block;flex:1;line-height:1.18;text-align:left;font-size:.91rem;overflow-wrap:anywhere}
+.vTarget {padding:9px;gap:7px}
+.vTarget .resident,.vSignalTop .resident {width:35px}
+.vTarget small {font-size:.73rem}
+.vSignal,.vEndLine {padding:7px 0;border-bottom:1px solid #454875}
+.vSignals {margin-bottom:10px}
+.vSignalTop {gap:6px}
+.vMark {font-size:1.2rem;min-width:44px}
+.vMarked {display:block;font-weight:750;color:var(--mint);overflow-wrap:anywhere}
+#arena.village {display:block}
+#arena.village .track {margin:5px 0 8px;height:4px}
+#arena.village #roundMessage {margin:5px 0 10px;min-height:0}
+#arena.village #hint {font-size:.87rem;line-height:1.3;margin-top:4px}
+#vilaTable {display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.vRing {position:relative;width:100%;max-width:445px;height:clamp(293px,84vw,380px);margin:auto;border-radius:48%;isolation:isolate}
+.vRing.many {height:clamp(365px,101vw,415px);border-radius:34%}
+.vRing.crowded {height:clamp(410px,108vw,462px)}
+.vRing:before,.vRing:after {content:"";position:absolute;z-index:-1;border-radius:inherit;inset:8% 9%;border:3px solid #7d65ae;box-shadow:0 0 0 5px #423657,0 8px 18px #05061f90,inset 0 0 22px #292351;background:radial-gradient(ellipse,#594880 0%,#302958 65%,#211f43)}
+.vRing:after {inset:14% 15%;background:none;box-shadow:none;border:1px dashed #bdb2ed52}
+.vHeart {position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:54%;max-width:210px;text-align:center}
+.vHeart .hamletArt {width:100%;max-height:125px}
+.vReserves {display:flex;justify-content:center;gap:5px;margin:-9px auto 6px;position:relative}
+.vReserves span {display:grid;place-items:center;width:26px;height:36px;background:#47356b;color:#fdd792;border:1px solid #ffe8bc;border-radius:5px;box-shadow:inset 0 0 0 3px #2b244b,0 3px 5px #101127}
+.vReserves span:first-child {transform:rotate(-12deg) translateY(3px)}
+.vReserves span:last-child {transform:rotate(12deg) translateY(3px)}
+.vHeart small {font-size:.74rem;letter-spacing:.05em;color:#e2d9fb;font-weight:800}
+.vRing .vSeat,.vRing .vSeat:active:not(:disabled) {display:flex;flex-direction:column;gap:3px;min-width:0;width:18%;position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:12px}
+.vSeat .resident,.vTomb {width:clamp(34px,10.5vw,45px)}
+.many .vSeat .resident,.many .vTomb {width:clamp(32px,9vw,40px)}
+.vNick {display:block;line-height:1.2;max-width:100%;font-weight:850;font-size:.70rem;padding:1px 4px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#151632}
+.vSeat.you .vNick {color:var(--mint)}
+.vTomb {color:#dfdaea;background:linear-gradient(#938fae,#545071);border-radius:50% 50% 9% 9%;box-shadow:0 0 0 2px #afaac7;font-size:1.25rem}
+.vSeat.dead .vNick {color:#b7b7cd;text-decoration:line-through}
+.vMarks {position:absolute;top:-7px;left:0;right:0;display:flex;gap:1px;justify-content:flex-end}
+.vMarks i {font-style:normal;background:#171430;border-radius:50%;font-size:.78rem;line-height:17px;width:17px}
+.vMarks .love {color:#ff8caf}
+.vMarks .star,.vHost small {color:#ffda8b}
+.vPanel {display:grid;min-width:0;gap:10px;overflow-wrap:anywhere}
+.vPrivate {background:linear-gradient(140deg,#302d58,#212242);padding:13px;border:1px solid #5e5688;border-radius:17px}
+.vHead {gap:9px}
+.vHead .resident {width:38px}
+.vHead h3 {font:600 1.3rem Fredoka,Nunito;line-height:1.15}
+.vHide {font-size:.85rem;padding:0 4px;color:var(--mint);margin-left:auto;min-height:40px}
+.vLesson,.vNote,.vWarning {font-size:.92rem;line-height:1.38;margin-top:9px;color:#e0e2f8}
+.vNote,.vWarning {background:#171936;border-radius:10px;padding:10px;font-weight:800}
+.vWarning {color:#ffd2e7}
+.vGuide {margin-top:7px}
+.vGuide summary {cursor:pointer;min-height:36px;line-height:1.4;padding:8px 0;font-size:.88rem;color:#cbbdfc}
+.vActions:not(:empty),.vPersonal {margin-top:11px}
+.vAction {background:#494077;border-color:#9282c6;flex-direction:column;gap:4px}
+.vAction small {font-weight:600;font-size:.8rem}
+.vActions .vAction:last-child:nth-child(odd),.vPersonal>:only-child {grid-column:1/-1}
+.vPersonal button {min-width:0;padding-inline:5px;font-size:.96rem}
+.vFoot {margin-top:11px;text-align:center}
+.vHost {padding:8px 0;gap:7px;text-align:center}
+.vHost small {font-size:.82rem;font-weight:800}
+#vNext {background:#392e40;color:#ffdc92;border:1px solid #ce9c62;border-radius:13px;min-height:50px}
+.vTotals {display:flex;flex-wrap:wrap;gap:7px;font-size:.91rem}
+.vTotals b {width:100%}
+.vTotals span {border-radius:10px;padding:5px 8px;background:#34355a}
+.vEndLine .resident {width:35px}
+.vEndLine b {max-width:48%;color:#ffe19c;font-size:.87rem;text-align:right}
+@media(max-width:355px) {
+  .vTargets {grid-template-columns:minmax(0,1fr)}
+  .vSizes {gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .vMark {min-width:40px}
+  .vSignalTop .resident {width:31px}
+  .vHead {gap:7px}
+  .vPrivate {padding:10px}
+  .vHead h3 {font-size:1.1rem}
+}
+@media(max-width:779px) {
+  .panel.playing:has(.village:not([hidden])) {position:relative;width:min(100%,485px);padding-top:4px}
+  .playing:has(.village:not([hidden])) header {justify-content:flex-end;padding:0;margin:0}
+  .playing:has(.village:not([hidden])) .logo {display:none}
+  .playing:has(.village:not([hidden])) .roomTitle {position:absolute;top:5px;left:var(--pad);right:104px;height:48px}
+  .village .playInfo {margin-top:4px}
+  .playing:has(.village:not([hidden])) .roomTitle #connection {font-size:0;gap:0;min-width:9px}
+}
+@media(min-width:780px) {
+  .panel.inside.playing:has(.village:not([hidden])) {width:min(100%,925px)}
+  #vilaTable {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:26px}
+  .vRing:not(.many) {height:380px}
+  .vRing.crowded {height:465px}
+  .village #pauseTools,.village #afterGame {max-width:410px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .vWarning,.vNote {animation:pop .22s ease-out both}
+}
+.vJump {display:none}
+@media(max-width:779px) {
+  .vHeart:has(.vJump) {display:grid;justify-items:center;top:50%}
+  .vHeart:has(.vJump) .hamletArt {width:82%}
+  .vJump {display:flex;margin-top:3px;min-height:41px;min-width:118px;font-size:.82rem;padding:0 6px;border-radius:14px;color:var(--mint)}
+}

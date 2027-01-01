@@ -7,7 +7,7 @@ const cardInfo=[
   ['Pular turno','Pule uma compra. Se ainda houver compras de Ataque, a vez continua com você.'],
   ['Ver 3','Olhe em segredo as próximas três cartas, na ordem da compra. Se restarem menos, veja as que sobraram.'],
   ['Desarme','Proteção automática. Ao comprar uma bomba, descarte um Desarme e devolva a bomba em segredo.'],
-  ['Embaralhar','Misture a pilha inteira, inclusive as bombas. Sua vez continua.'],
+  ['Embaralhar','Misture tudo ou mande as 1, 2 ou 3 primeiras cartas para o fundo, em ordem. Você pode misturar o restante. Sua vez continua.'],
   null,
   ['Cachorro-bomba','Gaste um Desarme automaticamente ou seja eliminado. A compra não aceita Não.'],
   ['Ataque','Passe a vez. A próxima pessoa recebe duas compras mais todas as que ainda faltavam do ataque anterior.'],
@@ -82,7 +82,7 @@ export function dogSetup(game,create) {
     for(const b of dn('dogSize').children) b.setAttribute('aria-pressed',String(b.value===String(n)));
     const copies=game.bySize[n];
     const total=copies.reduce((a,b)=>a+b,0);
-    dn('dogSizeInfo').textContent=total+' cartas · '+(total-game.handSize*n)+' na pilha · 7 por pessoa';
+    dn('dogSizeInfo').textContent=total+' cartas · '+(total-game.handSize*n)+' na pilha · 8 por pessoa';
     dn('dogCreate').textContent='Criar sala para '+n;
   };
   dn('setupArt').replaceChildren(...[16,9,18].map(dogArt));
@@ -194,6 +194,21 @@ function playCard(c,room,user,button) {
     if(dialog.open) dialog.close();
     if(valid()) dogSend('trick',{card:c,pair,target,matchId:m.id,round:m.round});
   };
+  if(c===7){
+    show('Embaralhar','Misture tudo ou mova um bloco do topo para o fundo. As cartas movidas conservam a ordem de compra.');
+    const label=dogEl('label','mixLabel'), mix=dogEl('input','');
+    mix.type='checkbox';mix.id='mixRest';
+    label.append(mix,'Embaralhar também o restante');
+    const play=bottom=>{
+      dialog.close();
+      if(valid()) dogSend('trick',{card:c,bottom,mix:bottom===0 || !!mix.checked,matchId:m.id,round:m.round,event:m.event});
+    };
+    actions.append(dogBtn('Embaralhar tudo',()=>play(0),'primary full shuffleAll'),label);
+    for(let i=1;i<=Math.min(3,m.count);i++){
+      actions.append(dogBtn(i===1?'1ª carta para o fundo':'Primeiras '+i+' para o fundo',()=>play(i),'secondary full tuck'));
+    }
+    dialog.showModal();return;
+  }
   if(!pair && c!==18) return use(null);
   show(pair?'Roubar com um par':'Pedir um presente',pair?'Escolha alguém para roubar uma carta aleatória com o par.':cardInfo[c][1]);
   const others=m.seats.filter(q=>q.username!==user && q.lives && q.count);
@@ -270,7 +285,7 @@ function dogNews(m,name){
   if(e.card===10) return actor+' passou '+e.draws+' compras para '+other+'.';
   if(e.card===18) return actor+' pediu uma carta a '+other+'.';
   if(e.card===4) return actor+' pulou uma compra.';
-  if(e.card===7) return actor+' embaralhou a pilha.';
+  if(e.card===7) return e.bottom ? actor+' moveu '+e.bottom+(e.bottom===1?' carta':' cartas')+' para o fundo'+(e.mix?' e misturou o resto.':'.') : actor+' embaralhou a pilha.';
   return actor+' olhou o topo da pilha.';
 }
 function effect(m,user,points,name) {
@@ -412,7 +427,7 @@ function drawBoard(m,user,name,active){
 }
 export function supportsDogTable(game) {
   const valid=c=>Array.isArray(c) && c.length===cardInfo.length && c[18]===4 && c[15]===5;
-  return game?.id==='caes' && game.tableVersion===6 && game.handSize===7 && game.responseMs>0 &&
+  return game?.id==='caes' && game.tableVersion===7 && game.handSize===8 && game.responseMs>0 &&
     (game.bySize?[2,3,4,5,6].every(n=>valid(game.bySize[n])):valid(game.copies));
 }
 export function validPersonalHand(m,user) {

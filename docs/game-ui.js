@@ -1,4 +1,5 @@
-import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=060';
+import { Villa } from './vila-ui.js?v=070';
+import { dogArt, paintDogs, closeDogUI, animalIcon, pickAnimal } from './dogs-ui.js?v=070';
 // A interface mostra o estado individual recebido do Worker.
 const node = id=>document.getElementById(id);
 const captions = {pedra:'Pedra',papel:'Papel',tesoura:'Tesoura'};
@@ -16,6 +17,10 @@ export function gameCard(game,open) {
     b.classList.add('puppyGame');
     b.querySelector('.shelf').replaceChildren(...[5,9,4].map(dogArt));
     b.querySelector('small').append('2 a 6 jogadores · Cartas');
+  } else if(game.id==='lobo'){
+    b.classList.add('villageGame');
+    b.querySelector('.shelf').replaceChildren(Villa.art());
+    b.querySelector('small').append('8 a 18 jogadores · Dedução');
   } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
   b.querySelector('.played').textContent=game.played??0;
   b.querySelector('.wins').textContent=game.wins??0;
@@ -23,7 +28,7 @@ export function gameCard(game,open) {
   return b;
 }
 
-function participant(p,user,host,act,expanded) {
+function participant(p,user,host,act,expanded,village) {
   const row=document.createElement('li');
   row.className='player';
   const mine=p && p.username===user && 'avatar' in p;
@@ -33,7 +38,7 @@ function participant(p,user,host,act,expanded) {
     avatar.type='button';
     avatar.setAttribute('aria-label','Escolher seu personagem');
     avatar.classList.add('chooseAvatar');
-    avatar.onclick=pickAnimal;
+    avatar.onclick=village?Villa.pickFace:pickAnimal;
   } else avatar.setAttribute('aria-hidden','true');
   row.append(avatar);
   if (!p) {
@@ -42,7 +47,7 @@ function participant(p,user,host,act,expanded) {
     row.classList.add('empty');
     return row;
   }
-  if('avatar' in p) avatar.append(animalIcon(p.avatar));
+  if('avatar' in p) avatar.append(village?Villa.face(p.avatar):animalIcon(p.avatar));
   else avatar.textContent=p.name[0].toUpperCase();
   const who=document.createElement('span');
   who.className='who';
@@ -100,13 +105,18 @@ function setOpen(toggle,open) {
 
 export function renderPlayers(room,user,act) {
   const {players,host,game}=room;
-  node('waiting').classList.toggle('pack',game.id==='caes');
+  node('waiting').classList.toggle('pack',['caes','lobo'].includes(game.id));
+  node('waiting').classList.toggle('villageWaiting',game.id==='lobo');
   const list=node('players');
   const expanded=list.querySelector('.playerToggle[aria-expanded="true"]')?.dataset.player;
   node('playerHint').hidden=host!==user || players.length<2;
   node('counter').textContent=players.length+' / '+game.capacity;
   node('closeRoom').hidden=host!==user;
-  list.replaceChildren(...Array.from({length:game.capacity},(_,i)=>participant(players[i],user,host,act,expanded)));
+  const village=game.id==='lobo';
+  const roster=village?[...players].sort((a,b)=>Number(b.username===user)-Number(a.username===user)):players;
+  const n=village?Math.min(players.length+1,game.capacity):game.capacity;
+  list.replaceChildren(...Array.from({length:n},(_,i)=>participant(roster[i],user,host,act,expanded,village)));
+  if(village && game.capacity>players.length+1) list.lastElementChild.lastChild.textContent=(game.capacity-players.length)+' vagas abertas';
 }
 
 // Lembrar o alvo evita aplicar uma confirmação antiga a uma nova partida ou pessoa.
@@ -135,7 +145,7 @@ export function bindHostActions(getRoom,getUser,send) {
   node('cancel').onclick=()=>{
     const matchId=getRoom()?.match?.id;
     const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
-      ['choose','reveal','paused','play','place','react','gift'].includes(getRoom().match.phase);
+      [...Villa.phases,'choose','reveal','paused','play','place','react','gift'].includes(getRoom().match.phase);
     ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
       ()=>send('cancel',{matchId}),valid);
   };
@@ -177,7 +187,7 @@ export function stopClock() { clearInterval(ticker); }
 function renderClock(m,game,now) {
   stopClock();
   const paused=m.phase==='paused';
-  const length=paused?300000:m.phase==='gift'?game.giftMs:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
+  const length=paused?300000:game.id==='lobo'?(m.duration||1):m.phase==='gift'?game.giftMs:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
   const arrived=performance.now();
   const paint=()=>{
     const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
@@ -185,7 +195,7 @@ function renderClock(m,game,now) {
       node('replyLeft').style.width=Math.min(100,100*left/length)+'%';
       node('replyTime').textContent=(left/1000).toFixed(1).replace('.',',')+' s';
     }
-    node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
+    node('timer').textContent=m.dueAt==null ? (paused?'Pausado':game.id==='lobo' && Villa.phases.includes(m.phase)?'Sem relógio':'Fim') : clockString(left);
     node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
     node('remaining').classList.toggle('short',paused || (['choose','play','place','react','gift'].includes(m.phase) && left<5000));
     if (!left) stopClock();
@@ -205,10 +215,13 @@ export function renderMatch(room,username) {
   node('activeCode').textContent='Sala '+room.code;
   node('cancel').hidden=!host || over;
   const dogs=room.game.id==='caes';
-  node('duel').hidden=dogs;
+  const village=room.game.id==='lobo';
+  node('vilaTable').hidden=!village;
+  node('arena').classList.toggle('village',village);
+  node('duel').hidden=dogs || village;
   node('arena').classList.toggle('dogs',dogs);
   node('dogTable').hidden=!dogs;
-  if(dogs) {
+  if(dogs || village) {
     node('moves').hidden=true;
     node('pauseTools').hidden=!(paused && host);
     node('wait').textContent=m.dueAt==null?'Retomar contagem':'Esperar sem limite';
@@ -217,7 +230,8 @@ export function renderMatch(room,username) {
     node('waitingHost').hidden=host;
     node('saved').hidden=!finished;
     node('saved').textContent=m.record==='saved'?'Resultado salvo na sua conta.':m.record==='pending'?'O servidor vai tentar salvar de novo.':'Salvando resultado…';
-    paintDogs(room,username,clockString);
+    if(village) Villa.paint(room,username);
+    else paintDogs(room,username,clockString);
     renderClock(m,room.game,room.now);
     return;
   }

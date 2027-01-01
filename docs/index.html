@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-  <meta name="hub-build" content="0.6.0">
+  <meta name="hub-build" content="0.7.0">
   <meta name="theme-color" content="#101331">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Crie uma sala, compartilhe o código e jogue com seus amigos no Hub de Jogos.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DaEjc4YLBo8Fka1jTafJ5Rq/7pSeznVX4rFHQmOoUI4='; style-src 'self' 'sha256-Ea4FHu08FVbKOrfPl8XsX9ERsHaaq+Q+lN8p5w40UdQ='; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BdgLxdxHLftqFTsKZJ0KNWQSjLhTNcQIiOQE9kar1dI='; style-src 'self' 'sha256-4BvuBp/Z3B50TwswjbBmY8d4SJ85cy/hW/k0YIk50VU='; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self' https://*.workers.dev wss://*.workers.dev ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
   <title>Hub de Jogos · Entrar</title>
   <link rel="icon" type="image/svg+xml" href="./assets/controle.svg">
   <link rel="preload" href="./assets/arcade.webp" as="image">
@@ -860,6 +860,171 @@ button.dogSeat:active:not(:disabled) {transform:translate(-50%,-50%) scale(.96)}
   #dogHand .miniCard strong {min-height:19px;letter-spacing:-.1px;padding:2px 0;font-size:.60rem}
   .dogs #roundMessage {margin-block:2px}
 }
+
+/* A vila */
+#mixRest {appearance:auto;width:23px;height:23px;accent-color:var(--mint);flex:none}
+#dogDetails:has(.tuck) #dogPic .dogArt {width:86px}
+#dogDetails:has(.tuck) #dogDesc {margin:8px 0}
+#dogActions .mixLabel {justify-content:center;text-align:left}
+.hamletArt {width:144px;display:block;margin:auto;aspect-ratio:240/145;filter:drop-shadow(0 4px 4px #080b2e66)}
+.hamletArt svg {width:100%;height:100%;display:block;stroke:none}
+.game.villageGame {border-color:#a48ac0;background:radial-gradient(ellipse at 50% 13%,#734e96,#393163 60%,#222143)}
+#hub:has(.villageGame) .choices {gap:11px}
+#hub:has(.villageGame) {display:flex;flex-direction:column}
+#hub:has(.villageGame) h2 {align-self:stretch}
+#hub:has(.villageGame) #showJoin {order:1}
+#hub:has(.villageGame) .choices {order:2}
+#hub:has(.villageGame) .intro {margin-bottom:12px}
+main:has(#hub:not([hidden]) .villageGame),main:has(.village:not([hidden])) {padding-top:calc(var(--top) + 10px)}
+@media(max-width:779px),(max-height:540px) {
+  #hub:has(.villageGame) .game {display:grid;text-align:left;grid-template-columns:26% 1fr;gap:3px 10px;padding:13px 12px}
+  #hub:has(.villageGame) .shelf {grid-row:1/4;align-self:center;width:100%;gap:0;position:relative;min-height:65px}
+  #hub:has(.villageGame) .shelf .sprite,#hub:has(.villageGame) .shelf .dogArt {position:absolute;width:53%;bottom:2px}
+  #hub:has(.villageGame) .shelf >:first-child:not(.hamletArt) {left:0;transform:rotate(-17deg)}
+  #hub:has(.villageGame) .shelf >:nth-child(2) {left:22%;bottom:31%;transform:rotate(-1deg);z-index:1}
+  #hub:has(.villageGame) .shelf >:nth-child(3) {right:0;transform:rotate(17deg)}
+  #hub:has(.villageGame) .game strong {font-size:clamp(1.06rem,4.5vw,1.27rem)}
+  #hub:has(.villageGame) .game small {font-size:clamp(.75rem,3.5vw,.87rem);line-height:1.15}
+  #hub:has(.villageGame) .numbers {margin:0;justify-content:start;font-size:.75rem;gap:6px}
+  #hub:has(.villageGame) .numbers>span {gap:4px}
+  #hub:has(.villageGame) .numbers>span+span {padding-left:6px}
+  #hub:has(.villageGame) .numbers b {font-size:.92rem}
+  #hub:has(.villageGame) .game .create {grid-column:1/-1;min-height:40px;margin:5px 0 2px;font-size:.97rem}
+  .villageGame .hamletArt {width:122%;flex:none}
+}
+@media(min-width:780px) and (min-height:541px){
+  .panel.inside:has(#hub:not([hidden]) .villageGame) {width:min(100%,914px)}
+  #hub:has(.villageGame) .choices {order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #hub:has(.villageGame) #showJoin {order:2}
+  #hub:has(.villageGame) .game strong {font-size:1.25rem;flex:1;display:flex;align-items:center}
+  #hub:has(.villageGame) .game small {font-size:.84rem;min-height:39px}
+  #hub:has(.villageGame) .shelf {height:90px}
+}
+#waiting.villageWaiting {display:block}
+#vilaLobby,.vLobbyInfo,.vHead,.vHost,.vIdentity,.vWarning,.vSignalTop,.vEndLine {display:flex;align-items:center;gap:10px}
+#vilaLobby {justify-content:space-between;margin:0 0 12px;padding:10px;border-radius:14px;background:#302b53}
+.vLobbyInfo,.vHost,.vIdentity {flex-direction:column;gap:3px}
+.vLobbyInfo {align-items:start;line-height:1.18}
+.vLobbyInfo small,.vHead small,.vFoot,.vFaceName small {display:block;color:#bfc4e1;font-size:.8rem;font-weight:650}
+.villageWaiting #ready {position:sticky;bottom:calc(9px + var(--bottom));z-index:3}
+.resident,.vTomb {flex:none;display:inline-grid;place-items:center;width:42px;aspect-ratio:1;border-radius:50%;background:url(assets/rostos.webp) 0 0/900% 600% no-repeat;box-shadow:0 0 0 2px #d9caff,0 3px 5px #09052299}
+.resident.unknown {background:#33395f;color:#b8c6eb}
+#players .player .avatar:has(.resident) {display:grid;padding:0;width:46px;height:46px;background:none}
+#players .chooseAvatar .resident,.vSeat.you .resident {box-shadow:0 0 0 2px var(--mint),0 0 13px #52ffe56e}
+#vilaDialog {width:min(94vw,446px);max-height:90dvh;padding:0 15px 18px}
+#vilaDialog .dogRow {background:#1c2042;position:sticky;top:0;padding:8px 0;z-index:3}
+#vilaTitle {font-size:1.38rem;overflow-wrap:anywhere}
+#vilaClose {font-size:1.8rem;color:var(--soft);padding:0}
+#vilaBody .vTip {font-size:.92rem;margin:10px 0 16px;line-height:1.35}
+.vModes,.vSizes,.vFaces,.vTargets,.vActions,.vPersonal {display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vSizes {grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:16px}
+.vFaces {grid-template-columns:repeat(3,minmax(0,1fr))}
+.vFace {flex-direction:column;padding:9px 2px;font-size:.86rem}
+.vFace .resident {width:min(86%,84px)}
+.vIdentity .resident {width:85px;margin:5px 0 10px}
+.vMode,.vSize,.vFace,.vTarget,.vMark,.vAction,.vRoleRow select {
+  min-width:0;border:1px solid #655f94;border-radius:12px;color:white;background:#302e56;padding-inline:5px}
+.vMode,.vAction {font-size:.93rem;padding:8px;line-height:1.2}
+#vilaDialog [aria-pressed=true],.vActions [aria-pressed=true] {background:#175153;color:var(--mint);border-color:var(--mint)}
+.vLineup {display:grid;gap:6px}
+.vRoleRow {display:flex;align-items:center;gap:10px}
+.vRoleRow span {width:26px;color:var(--soft);font-weight:700}
+.vRoleRow select {font:inherit;font-size:1rem;flex:1;height:45px;padding:4px 9px}
+.vFaceName {min-width:0;display:block;flex:1;line-height:1.18;text-align:left;font-size:.91rem;overflow-wrap:anywhere}
+.vTarget {padding:9px;gap:7px}
+.vTarget .resident,.vSignalTop .resident {width:35px}
+.vTarget small {font-size:.73rem}
+.vSignal,.vEndLine {padding:7px 0;border-bottom:1px solid #454875}
+.vSignals {margin-bottom:10px}
+.vSignalTop {gap:6px}
+.vMark {font-size:1.2rem;min-width:44px}
+.vMarked {display:block;font-weight:750;color:var(--mint);overflow-wrap:anywhere}
+#arena.village {display:block}
+#arena.village .track {margin:5px 0 8px;height:4px}
+#arena.village #roundMessage {margin:5px 0 10px;min-height:0}
+#arena.village #hint {font-size:.87rem;line-height:1.3;margin-top:4px}
+#vilaTable {display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.vRing {position:relative;width:100%;max-width:445px;height:clamp(293px,84vw,380px);margin:auto;border-radius:48%;isolation:isolate}
+.vRing.many {height:clamp(365px,101vw,415px);border-radius:34%}
+.vRing.crowded {height:clamp(410px,108vw,462px)}
+.vRing:before,.vRing:after {content:"";position:absolute;z-index:-1;border-radius:inherit;inset:8% 9%;border:3px solid #7d65ae;box-shadow:0 0 0 5px #423657,0 8px 18px #05061f90,inset 0 0 22px #292351;background:radial-gradient(ellipse,#594880 0%,#302958 65%,#211f43)}
+.vRing:after {inset:14% 15%;background:none;box-shadow:none;border:1px dashed #bdb2ed52}
+.vHeart {position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:54%;max-width:210px;text-align:center}
+.vHeart .hamletArt {width:100%;max-height:125px}
+.vReserves {display:flex;justify-content:center;gap:5px;margin:-9px auto 6px;position:relative}
+.vReserves span {display:grid;place-items:center;width:26px;height:36px;background:#47356b;color:#fdd792;border:1px solid #ffe8bc;border-radius:5px;box-shadow:inset 0 0 0 3px #2b244b,0 3px 5px #101127}
+.vReserves span:first-child {transform:rotate(-12deg) translateY(3px)}
+.vReserves span:last-child {transform:rotate(12deg) translateY(3px)}
+.vHeart small {font-size:.74rem;letter-spacing:.05em;color:#e2d9fb;font-weight:800}
+.vRing .vSeat,.vRing .vSeat:active:not(:disabled) {display:flex;flex-direction:column;gap:3px;min-width:0;width:18%;position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:12px}
+.vSeat .resident,.vTomb {width:clamp(34px,10.5vw,45px)}
+.many .vSeat .resident,.many .vTomb {width:clamp(32px,9vw,40px)}
+.vNick {display:block;line-height:1.2;max-width:100%;font-weight:850;font-size:.70rem;padding:1px 4px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#151632}
+.vSeat.you .vNick {color:var(--mint)}
+.vTomb {color:#dfdaea;background:linear-gradient(#938fae,#545071);border-radius:50% 50% 9% 9%;box-shadow:0 0 0 2px #afaac7;font-size:1.25rem}
+.vSeat.dead .vNick {color:#b7b7cd;text-decoration:line-through}
+.vMarks {position:absolute;top:-7px;left:0;right:0;display:flex;gap:1px;justify-content:flex-end}
+.vMarks i {font-style:normal;background:#171430;border-radius:50%;font-size:.78rem;line-height:17px;width:17px}
+.vMarks .love {color:#ff8caf}
+.vMarks .star,.vHost small {color:#ffda8b}
+.vPanel {display:grid;min-width:0;gap:10px;overflow-wrap:anywhere}
+.vPrivate {background:linear-gradient(140deg,#302d58,#212242);padding:13px;border:1px solid #5e5688;border-radius:17px}
+.vHead {gap:9px}
+.vHead .resident {width:38px}
+.vHead h3 {font:600 1.3rem Fredoka,Nunito;line-height:1.15}
+.vHide {font-size:.85rem;padding:0 4px;color:var(--mint);margin-left:auto;min-height:40px}
+.vLesson,.vNote,.vWarning {font-size:.92rem;line-height:1.38;margin-top:9px;color:#e0e2f8}
+.vNote,.vWarning {background:#171936;border-radius:10px;padding:10px;font-weight:800}
+.vWarning {color:#ffd2e7}
+.vGuide {margin-top:7px}
+.vGuide summary {cursor:pointer;min-height:36px;line-height:1.4;padding:8px 0;font-size:.88rem;color:#cbbdfc}
+.vActions:not(:empty),.vPersonal {margin-top:11px}
+.vAction {background:#494077;border-color:#9282c6;flex-direction:column;gap:4px}
+.vAction small {font-weight:600;font-size:.8rem}
+.vActions .vAction:last-child:nth-child(odd),.vPersonal>:only-child {grid-column:1/-1}
+.vPersonal button {min-width:0;padding-inline:5px;font-size:.96rem}
+.vFoot {margin-top:11px;text-align:center}
+.vHost {padding:8px 0;gap:7px;text-align:center}
+.vHost small {font-size:.82rem;font-weight:800}
+#vNext {background:#392e40;color:#ffdc92;border:1px solid #ce9c62;border-radius:13px;min-height:50px}
+.vTotals {display:flex;flex-wrap:wrap;gap:7px;font-size:.91rem}
+.vTotals b {width:100%}
+.vTotals span {border-radius:10px;padding:5px 8px;background:#34355a}
+.vEndLine .resident {width:35px}
+.vEndLine b {max-width:48%;color:#ffe19c;font-size:.87rem;text-align:right}
+@media(max-width:355px) {
+  .vTargets {grid-template-columns:minmax(0,1fr)}
+  .vSizes {gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .vMark {min-width:40px}
+  .vSignalTop .resident {width:31px}
+  .vHead {gap:7px}
+  .vPrivate {padding:10px}
+  .vHead h3 {font-size:1.1rem}
+}
+@media(max-width:779px) {
+  .panel.playing:has(.village:not([hidden])) {position:relative;width:min(100%,485px);padding-top:4px}
+  .playing:has(.village:not([hidden])) header {justify-content:flex-end;padding:0;margin:0}
+  .playing:has(.village:not([hidden])) .logo {display:none}
+  .playing:has(.village:not([hidden])) .roomTitle {position:absolute;top:5px;left:var(--pad);right:104px;height:48px}
+  .village .playInfo {margin-top:4px}
+  .playing:has(.village:not([hidden])) .roomTitle #connection {font-size:0;gap:0;min-width:9px}
+}
+@media(min-width:780px) {
+  .panel.inside.playing:has(.village:not([hidden])) {width:min(100%,925px)}
+  #vilaTable {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:26px}
+  .vRing:not(.many) {height:380px}
+  .vRing.crowded {height:465px}
+  .village #pauseTools,.village #afterGame {max-width:410px;margin-inline:auto}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .vWarning,.vNote {animation:pop .22s ease-out both}
+}
+.vJump {display:none}
+@media(max-width:779px) {
+  .vHeart:has(.vJump) {display:grid;justify-items:center;top:50%}
+  .vHeart:has(.vJump) .hamletArt {width:82%}
+  .vJump {display:flex;margin-top:3px;min-height:41px;min-width:118px;font-size:.82rem;padding:0 6px;border-radius:14px;color:var(--mint)}
+}
 </style>
   <script type="module">// Sempre use texto para que 007, por exemplo, mantenha os três dígitos.
 const validPin = pin => typeof pin === 'string' && /^[0-9]{3}$/.test(pin);
@@ -887,7 +1052,7 @@ const cardInfo=[
   ['Pular turno','Pule uma compra. Se ainda houver compras de Ataque, a vez continua com você.'],
   ['Ver 3','Olhe em segredo as próximas três cartas, na ordem da compra. Se restarem menos, veja as que sobraram.'],
   ['Desarme','Proteção automática. Ao comprar uma bomba, descarte um Desarme e devolva a bomba em segredo.'],
-  ['Embaralhar','Misture a pilha inteira, inclusive as bombas. Sua vez continua.'],
+  ['Embaralhar','Misture tudo ou mande as 1, 2 ou 3 primeiras cartas para o fundo, em ordem. Você pode misturar o restante. Sua vez continua.'],
   null,
   ['Cachorro-bomba','Gaste um Desarme automaticamente ou seja eliminado. A compra não aceita Não.'],
   ['Ataque','Passe a vez. A próxima pessoa recebe duas compras mais todas as que ainda faltavam do ataque anterior.'],
@@ -962,7 +1127,7 @@ function dogSetup(game,create) {
     for(const b of dn('dogSize').children) b.setAttribute('aria-pressed',String(b.value===String(n)));
     const copies=game.bySize[n];
     const total=copies.reduce((a,b)=>a+b,0);
-    dn('dogSizeInfo').textContent=total+' cartas · '+(total-game.handSize*n)+' na pilha · 7 por pessoa';
+    dn('dogSizeInfo').textContent=total+' cartas · '+(total-game.handSize*n)+' na pilha · 8 por pessoa';
     dn('dogCreate').textContent='Criar sala para '+n;
   };
   dn('setupArt').replaceChildren(...[16,9,18].map(dogArt));
@@ -1074,6 +1239,21 @@ function playCard(c,room,user,button) {
     if(dialog.open) dialog.close();
     if(valid()) dogSend('trick',{card:c,pair,target,matchId:m.id,round:m.round});
   };
+  if(c===7){
+    show('Embaralhar','Misture tudo ou mova um bloco do topo para o fundo. As cartas movidas conservam a ordem de compra.');
+    const label=dogEl('label','mixLabel'), mix=dogEl('input','');
+    mix.type='checkbox';mix.id='mixRest';
+    label.append(mix,'Embaralhar também o restante');
+    const play=bottom=>{
+      dialog.close();
+      if(valid()) dogSend('trick',{card:c,bottom,mix:bottom===0 || !!mix.checked,matchId:m.id,round:m.round,event:m.event});
+    };
+    actions.append(dogBtn('Embaralhar tudo',()=>play(0),'primary full shuffleAll'),label);
+    for(let i=1;i<=Math.min(3,m.count);i++){
+      actions.append(dogBtn(i===1?'1ª carta para o fundo':'Primeiras '+i+' para o fundo',()=>play(i),'secondary full tuck'));
+    }
+    dialog.showModal();return;
+  }
   if(!pair && c!==18) return use(null);
   show(pair?'Roubar com um par':'Pedir um presente',pair?'Escolha alguém para roubar uma carta aleatória com o par.':cardInfo[c][1]);
   const others=m.seats.filter(q=>q.username!==user && q.lives && q.count);
@@ -1150,7 +1330,7 @@ function dogNews(m,name){
   if(e.card===10) return actor+' passou '+e.draws+' compras para '+other+'.';
   if(e.card===18) return actor+' pediu uma carta a '+other+'.';
   if(e.card===4) return actor+' pulou uma compra.';
-  if(e.card===7) return actor+' embaralhou a pilha.';
+  if(e.card===7) return e.bottom ? actor+' moveu '+e.bottom+(e.bottom===1?' carta':' cartas')+' para o fundo'+(e.mix?' e misturou o resto.':'.') : actor+' embaralhou a pilha.';
   return actor+' olhou o topo da pilha.';
 }
 function effect(m,user,points,name) {
@@ -1292,7 +1472,7 @@ function drawBoard(m,user,name,active){
 }
 function supportsDogTable(game) {
   const valid=c=>Array.isArray(c) && c.length===cardInfo.length && c[18]===4 && c[15]===5;
-  return game?.id==='caes' && game.tableVersion===6 && game.handSize===7 && game.responseMs>0 &&
+  return game?.id==='caes' && game.tableVersion===7 && game.handSize===8 && game.responseMs>0 &&
     (game.bySize?[2,3,4,5,6].every(n=>valid(game.bySize[n])):valid(game.copies));
 }
 function validPersonalHand(m,user) {
@@ -1471,6 +1651,373 @@ function paintDogs(room,user,clock) {
   if(change && reply && !dn('confirmBox').open) dn('reactionBox').scrollIntoView?.({block:'nearest'});
 }
 
+// O cliente só trabalha com a visão individual que o servidor entrega.
+const Villa=(()=>{
+  const phases=['night','results','talk','vote','verdict','inherit'];
+  const by=id=>document.getElementById(id);
+  const el=(tag,cls='',value)=>{
+    const x=document.createElement(tag);x.className=cls;
+    if(value!=null) x.textContent=String(value);
+    return x;
+  };
+  const button=(text,click,cls='secondary full')=>{
+    const b=el('button',cls,text);b.type='button';b.onclick=click;return b;
+  };
+  const get=(m,u)=>m.seats.find(x=>x.username===u);
+  const option=(b,yes)=>b.setAttribute('aria-pressed',String(yes));
+  let state,username,send,key='',mode='',hidden=false,delayAdvance=0;
+  function bind(room,user,dispatch){
+    state=room;username=user;send=dispatch;by('vilaClose').onclick=close;
+  }
+  function art(){
+    const wrap=el('span','hamletArt');
+    wrap.innerHTML='<svg viewBox="0 0 240 145" aria-hidden="true"><use href="#hamlet"/></svg>';
+    return wrap;
+  }
+  function face(n){
+    const f=el('span','resident');
+    f.setAttribute('aria-hidden','true');
+    if(n==null){
+      f.classList.add('unknown');
+      f.innerHTML='<svg><use href="#user"/></svg>';
+    }else{
+      f.style.backgroundPosition=((n%9)*12.5)+'% '+(Math.floor(n/9)*20)+'%';
+      f.dataset.face=String(n);
+    }
+    return f;
+  }
+  function dialog(title,kind=''){
+    const d=by('vilaDialog'),body=by('vilaBody');
+    mode=kind;body.replaceChildren();by('vilaTitle').textContent=title;
+    if(!d.open) d.showModal();
+    d.scrollTop=0;return body;
+  }
+  function close(){
+    if(by('vilaDialog').open) by('vilaDialog').close();
+    mode='';by('vilaBody').replaceChildren();
+  }
+  function reset(){
+    close();hidden=false;key='';delayAdvance=0;
+    by('vilaTable').replaceChildren();if(by('vilaLobby')) by('vilaLobby').hidden=true;
+  }
+  const explanation=timed=>timed?
+    'Ações em 120 s e resultados em até 80 s. A conversa começa livre. A votação dura 30 s. O anfitrião também pode adiantar.':
+    'Só o anfitrião avança cada etapa, mesmo com todos os OKs. As escolhas enviadas já valem.';
+  function clockPicker(body,timed,change){
+    const row=el('div','vModes'),hint=el('p','vTip');
+    function select(flag){
+      option(a,!flag);option(b,flag);hint.textContent=explanation(flag);change(flag);
+    }
+    const a=button('Teste sem relógio',()=>select(false),'vMode'),b=button('Com relógio',()=>select(true),'vMode');
+    row.append(a,b);body.append(row,hint);select(timed);
+  }
+  function setup(game,create){
+    const body=dialog('Lobisomem','setup');
+    let n=8,timed=false;
+    body.append(art(),el('p','vTip','Reúna de 8 a 18 pessoas no mesmo lugar. Cada uma joga no próprio celular. Quantas pessoas vão jogar?'));
+    const row=el('div','vSizes');
+    const submit=button('',()=>{close();create(n,timed);},'primary full');
+    submit.id='vCreate';
+    const set=k=>{
+      n=k;for(const b of row.children) option(b,b.textContent===String(n));
+      submit.textContent='Criar sala para '+n;
+    };
+    for(let i=game.min;i<=game.capacity;i++) row.append(button(i,()=>set(i),'vSize'));
+    body.append(row);set(n);clockPicker(body,false,v=>timed=v);body.append(submit);
+  }
+  function pickFace(){
+    const room=state();
+    if(!room || room.match || !room.avatars.length) return;
+    const body=dialog('Seu rosto na vila','face');
+    body.append(el('p','vTip','Estes três rostos estão reservados para você. Se preferir, um deles será sorteado ao começar.'));
+    const list=el('div','vFaces'),p=room.players.find(x=>x.username===username());
+    for(const [i,n] of room.avatars.entries()){
+      const b=button('Rosto '+(i+1),()=>{close();send('avatar',{value:n});},'vFace');
+      b.prepend(face(n));option(b,p.avatar===n);list.append(b);
+    }
+    body.append(list);
+  }
+  function configure(room,admin){
+    const {game:g}=room,roles=[...g.roles],body=dialog(admin?'Ajustar a vila':'Profissões da vila','config');
+    let timed=g.timed;
+    if(admin) clockPicker(body,timed,t=>timed=t);
+    else body.append(el('p','vTip',explanation(timed)));
+    body.append(el('p','vTip','O sorteio é secreto. Só Lobisomem e Fofoqueiro podem se repetir. As três reservas ficam no cemitério.'));
+    const list=el('div','vLineup');
+    const save=button('Salvar e pedir novo OK',()=>{
+      close();send('configure',{roles,timed});
+    },'primary full');
+    const feedback=el('p','vTip');
+    function draw(){
+      list.replaceChildren();
+      roles.forEach((role,i)=>{
+        const label=el('label','vRoleRow');
+        label.append(el('span','',String(i+1).padStart(2,'0')));
+        if(admin){
+          const select=el('select');select.setAttribute('aria-label','Profissão '+(i+1));
+          for(const [id,name] of Object.entries(g.labels)){
+            const o=el('option','',name);o.value=id;
+            if(role===id) o.selected=true;
+            if(!['lobo','fofoqueiro'].includes(id) && id!==role && roles.includes(id)) o.disabled=true;
+            select.append(o);
+          }
+          select.onchange=()=>{roles[i]=select.value;draw();};label.append(select);
+        }else label.append(el('b','',g.labels[role]));
+        list.append(label);
+      });
+      save.disabled=!roles.includes('lobo') || roles.every(r=>['bobo','carrasco','lobo'].includes(r));
+      feedback.textContent=save.disabled?'Inclua moradores da vila e pelo menos um lobo.':'Ao salvar, todos voltam a confirmar presença.';
+    }
+    draw();body.append(list);
+    if(admin) body.append(feedback,save);
+  }
+  function lobby(room,user){
+    const bar=by('vilaLobby'),{game}=room;
+    bar.hidden=game.id!=='lobo';if(bar.hidden) return;
+    if(mode==='config' && key!==room.host+'|'+game.roles.join()+game.timed) close();
+    key=room.host+'|'+game.roles.join()+game.timed;
+    const admin=room.host===user;
+    const info=el('div','vLobbyInfo');
+    info.append(el('b','',game.timed?'Com relógio':'Teste sem relógio'),el('small','',game.timed?'O anfitrião pode adiantar.':'Só o anfitrião avança.'));
+    bar.replaceChildren(info,button(admin?'Ajustar vila':'Profissões',()=>configure(room,admin),'secondary small'));
+  }
+  function who(q){
+    const body=dialog(q.name);
+    const b=el('div','vIdentity');
+    b.append(face(q.avatar),el('b','','@'+q.username));body.append(b);
+    const traits=[q.dead?'Morreu':'Vivo',state().match.captain===q.username?'★ Capitão':'',!hidden && q.heart?'♥ Vínculo':'',!hidden && q.wolf?'Alcateia':'',q.role].filter(Boolean);
+    body.append(el('p','vTip',traits.join(' · ')));
+  }
+  // A roda cresce para os lados e verticalmente em quatro fileiras de cantos
+  // arredondados. Até 18 assentos e o celular sempre no centro da base.
+  function coordinates(n){
+    if(n<13) return Array.from({length:n},(_,i)=>{
+      const a=2*Math.PI*i/n;return [50-41*Math.sin(a),50+40*Math.cos(a)];
+    });
+    const places=[[50,92],[30,91],[10,83],[9,66],[9,50],[9,34],[10,17],[30,9],[50,8],[70,9],[90,17],[91,34],[91,50],[91,66],[90,83],[70,91]];
+    if(n>16){
+      places.splice(11,3,[91,30],[91,43.5],[91,56.5],[91,70]);
+      places.splice(3,3,[9,70],[9,56.5],[9,43.5],[9,30]);
+    }
+    if(n===13 || n===14){
+      places.splice(11,3,[91,39],[91,61]);
+      places.splice(3,3,[9,61],[9,39]);
+    }
+    if(n%2){
+      const center=places.length/2;
+      places.splice(center-1,3,[36,9],[64,9]);
+    }
+    return places;
+  }
+  function ring(m,u){
+    const board=el('div','vRing'+(m.seats.length>12?' many':'')+(m.seats.length>16?' crowded':''));
+    const center=el('div','vHeart');
+    center.append(art());
+    const cards=el('div','vReserves');
+    for(let i=0;i<3;i++) cards.append(el('span','','✦'));
+    center.append(cards,el('small','','Cemitério'));
+    if(m.self){
+      const jump=button('Meu painel ↓',()=>by('vilaTable').querySelector('.vPrivate')?.scrollIntoView?.({block:'start'}),'vJump');
+      center.append(jump);
+    }
+    board.append(center);
+    const mine=m.seats.findIndex(q=>q.username===u),spots=coordinates(m.seats.length);
+    spots.forEach(([x,y],i)=>{
+      const q=m.seats[(mine+i)%m.seats.length];
+      const seat=button('',()=>who(q),'vSeat'+(q.username===u?' you':'')+(q.dead?' dead':''));
+      seat.style.left=x+'%';seat.style.top=y+'%';
+      seat.title=q.name+' · @'+q.username;
+      seat.setAttribute('aria-label',seat.title+(q.dead?' · Morreu':'')+(m.captain===q.username?' · Capitão':''));
+      const f=q.dead?el('span','vTomb','✝'):face(q.avatar);
+      seat.append(f,el('span','vNick',q.username===u?'Você':q.name));
+      const marks=el('span','vMarks');
+      if(m.captain===q.username) marks.append(el('i','star','★'));
+      if(!hidden && q.heart) marks.append(el('i','love','♥'));
+      if(!hidden && q.wolf) marks.append(el('i','wolf','🐺'));
+      seat.append(marks);board.append(seat);
+    });
+    return board;
+  }
+  function rowFace(q){
+    const label=el('span','vFaceName');
+    label.append(el('strong','',q.name),el('small','','@'+q.username));return [face(q.avatar),label];
+  }
+  function submit(m,o,targets){
+    close();send('act',{id:o.id,targets,step:m.step,matchId:m.id});
+  }
+  function selectTargets(m,o,onPick){
+    const body=dialog(o.label,'targets'),list=el('div','vTargets');
+    const chosen=[];
+    const description=el('p','vTip',o.count===2?'Toque em duas pessoas diferentes. A escolha vale no segundo toque.':'Toque em um rosto para enviar sua escolha.');
+    body.append(description,list);
+    for(const u of o.targets){
+      const q=get(m,u);
+      const b=button('',()=>{
+        const i=chosen.indexOf(u);
+        if(i===-1) chosen.push(u);else chosen.splice(i,1);
+        option(b,chosen.includes(u));
+        if(chosen.length===o.count){
+          if(onPick){close();onPick(chosen[0]);}else submit(m,o,chosen);
+        }else description.textContent=chosen.length?'Falta outra pessoa. Primeiro alvo • '+get(m,chosen[0]).name:'Toque em duas pessoas diferentes.';
+      },'vTarget');
+      b.append(...rowFace(q));b.dataset.target=u;list.append(b);
+    }
+  }
+  function signals(m,u,o){
+    const body=dialog('Sinais da alcateia','signals'),list=el('div','vSignals');
+    const wolves=m.seats.filter(x=>x.signs);
+    body.append(el('p','vTip','Toque no mesmo sinal para removê-lo. Só um ✓ por lobo. As marcações já valem sem OK.'),list);
+    const vote=get(m,u).signs.find(s=>s.mark==='✓');
+    for(const t of o.targets){
+      const q=get(m,t),item=el('div','vSignal');
+      const line=el('div','vSignalTop');line.append(...rowFace(q));
+      const mine=get(m,u).signs.find(s=>s.target===t)?.mark;
+      for(const mark of ['?','×','✓']){
+        const b=button(mark,()=>{
+          send('act',{id:'signal',step:m.step,matchId:m.id,targets:[t],mark:mine===mark?'':mark});
+        },'vMark');
+        option(b,mine===mark);b.disabled=mark==='✓' && vote && vote.target!==t;
+        b.setAttribute('aria-label',mark+' em '+q.name);line.append(b);
+      }
+      item.append(line);
+      const names=wolves.flatMap(w=>w.signs.filter(x=>x.target===t).map(x=>x.mark+' '+w.name));
+      if(names.length) item.append(el('small','vMarked',names.join(' · ')));
+      list.append(item);
+    }
+    body.append(button('Voltar à vila',close,'secondary full'));
+  }
+  function privatePanel(m,u){
+    const panel=el('div','vPrivate');
+    const q=get(m,u),me=m.self;
+    const toggle=button(hidden?'Mostrar meu papel':'Ocultar',()=>{
+      hidden=!hidden;paint(state(),u);
+    },'vHide');
+    const header=el('div','vHead');
+    if(!hidden){
+      const title=el('div','');title.append(el('small','',me.team+' · Só você vê'),el('h3','',me.role));
+      header.append(face(q.avatar),title);
+    }
+    header.append(toggle);panel.append(header);
+    if(hidden) return panel;
+    if(me.changed) panel.append(el('p','vNote',me.changed));
+    if(me.forecast) panel.append(el('p','vNote',me.forecast));
+    if(me.warning){
+      const t=get(m,me.warning),info=el('div','vWarning');
+      info.append(face(t.avatar),el('div','','O Cupido pediu para ficar de olho em '+t.name+' (@'+t.username+').'));
+      panel.append(info);
+    }
+    if(m.phase==='results' && !q.dead){
+      for(const note of me.notes) panel.append(el('p','vNote',note));
+      if(me.heal) panel.append(el('p','vNote','Os lobos atacaram '+get(m,me.heal).name+'. Quer salvar essa pessoa?'));
+      else if(!me.notes.length && !me.warning) panel.append(el('p','vNote','Início do dia'));
+    }
+    if(m.phase==='night' && !q.dead) {
+      for(const line of me.guide) panel.append(el('p','vLesson',line));
+    }else{
+      const d=el('details','vGuide');d.append(el('summary','','Relembrar minha profissão'));
+      for(const line of me.guide) d.append(el('p','vLesson',line));
+      panel.append(d);
+    }
+    if(q.dead && m.from!==u) panel.append(el('p','vLesson','Você morreu. Acompanhe a partida em silêncio.'));
+    if(me.retarget){
+      panel.append(button('Escolher nova mira',()=>selectTargets(m,{label:'Sua mira morreu',count:1,targets:me.retarget},
+        target=>send('aimNow',{target,step:m.step,matchId:m.id})),'secondary full'));
+    }
+    const selected=me.action;
+    if(selected){
+      const names=selected.targets.map(t=>get(m,t).name).join(' + ');
+      const label=me.options.find(o=>o.id===selected.id)?.label??(m.phase==='vote'?'Abstenção':'Passar');
+      panel.append(el('p','vSaved','✓ '+label+(names?' · '+names:'')+' • Enviado'));
+    }
+    if(m.phase==='night' && q.wolf){
+      const signs=m.seats.flatMap(w=>(w.signs??[]).map(v=>w.name+' '+v.mark+' '+get(m,v.target).name));
+      if(signs.length) panel.append(el('p','vNote',signs.join('   ·   ')));
+    }
+    const controls=el('div','vActions');panel.append(controls);
+    for(const o of me.options){
+      const b=button(o.label,()=>{
+        if(o.id==='signal') signals(m,u,o);
+        else if(o.count) selectTargets(m,o);
+        else submit(m,o,[]);
+      },'vAction');
+      if(o.tip) b.append(el('small','',o.tip));
+      b.dataset.action=o.id;option(b,selected?.id===o.id);controls.append(b);
+    }
+    if(!q.dead && ['night','vote','results','talk'].includes(m.phase) && !me.heal){
+      const row=el('div','vPersonal');
+      if(['night','vote'].includes(m.phase) && me.options.length){
+        const pass=button(m.phase==='night'?'Passar':'Abster-se',()=>submit(m,{id:'pass'},[]),'secondary');
+        pass.dataset.action='pass';row.append(pass);
+      }
+      const ok=button(me.ok?'✓ Confirmado':m.phase==='talk'?(state().game.timed?'Iniciar votação':'Pronto para votar'):'Meu OK',()=>send('ok',{step:m.step,matchId:m.id}),'primary');
+      ok.id='vPersonalOK';ok.disabled=me.ok;row.append(ok);panel.append(row);
+    }
+    if((selected || me.ok) && !state().game.timed) panel.append(el('small','vFoot','Só o anfitrião avança a etapa.'));
+    return panel;
+  }
+  function paint(room,user){
+    const m=room.match,phase=m.phase,over=phase==='finished',holder=by('vilaTable');
+    const newKey=m.id+'|'+m.step+'|'+phase,changed=key!==newKey;
+    if(changed){
+      key=newKey;close();
+      window.scrollTo(0,0);
+    }else if(mode==='signals' && by('vilaDialog').open){
+      const pos=by('vilaDialog').scrollTop;
+      const o=m.self?.options.find(x=>x.id==='signal');
+      if(o) signals(m,user,o);else close();
+      by('vilaDialog').scrollTop=pos;
+    }
+    const titles={night:'Ações da noite',results:'Resultados e cura',talk:'Amanhecer e discussão',
+      vote:(m.runoff?'Desempate • ':'')+(m.elect?'Eleger Capitão':'Votar para eliminar'),verdict:'Resultado da votação',
+      inherit:'Sucessão do Capitão',paused:'Partida pausada',cancelled:'Partida encerrada',finished:m.reason};
+    const details={
+      night:m.round===1?'Primeira noite de preparação. Ninguém morre.':'As ações são simultâneas. Sua última escolha enviada vale.',
+      results:'Confira seu resultado em particular.',
+      talk:(m.news??'')+(m.round===1?' Façam campanha para Capitão.':' Conversem sem mostrar a tela.'),
+      vote:m.elect?'Voto secreto. Você pode votar em si.':'Voto secreto. O voto do Capitão vale dois.',
+      verdict:m.news,inherit:m.phase==='inherit'?get(m,m.from).name+' pode passar a estrela. Sem escolha, há nova eleição.':'',
+      paused:'Aguardando '+room.players.filter(q=>!q.online&&!q.eliminated).map(q=>q.name).join(', ')+(m.dueAt==null?'. Espera sem limite.':'. Ao zerar, a partida termina sem pontuar.'),
+      cancelled:'O prazo de reconexão acabou. As estatísticas não mudaram.',
+      finished:m.winners?.map(u=>get(m,u).name).join(' · ') || 'A vila ficou sem vencedores.'
+    };
+    by('round').textContent=(['night','results'].includes(phase)?'Noite ':'Dia ')+m.round;
+    by('goal').textContent=m.seats.filter(x=>!x.dead).length+' vivos';
+    by('headline').textContent=titles[phase];by('headline').className=over && m.winners.includes(user)?'victory':'';
+    by('hint').textContent=details[phase];
+    const hand=el('div','vPanel');
+    holder.replaceChildren(ring(m,user),hand);
+    if(m.tally?.length){
+      const v=el('div','vTotals');
+      v.append(el('b','',phase==='vote'?'Primeira votação':'Total de votos'));
+      for(const item of m.tally) v.append(el('span','',get(m,item.username).name+' · '+item.n));
+      hand.append(v);
+    }
+    if(over){
+      if(m.forecast) hand.append(el('p','vNote',m.forecast));
+      const list=el('div','vEnd');
+      for(const q of m.seats){
+        const line=el('div','vEndLine');
+        line.append(...rowFace(q),el('b','',(m.winners.includes(q.username)?'★ ':'')+q.role));list.append(line);
+      }
+      hand.append(list);
+    }else if(m.self){
+      hand.append(privatePanel(m,user));
+      if(room.host===user){
+        const host=el('div','vHost');
+        const next=button('OK — avançar etapa',()=>{
+          if(performance.now()<delayAdvance) return;
+          delayAdvance=performance.now()+650;
+          send('next',{step:m.step,matchId:m.id});
+        },'full');
+        next.id='vNext';host.append(el('small','','Anfitrião · Encerra esta etapa para todos'),next);
+        hand.append(host);
+      }
+    }
+  }
+  return {phases,bind,art,setup,face,pickFace,lobby,paint,close,reset};
+})();
+
+
 
 // A interface mostra o estado individual recebido do Worker.
 const node = id=>document.getElementById(id);
@@ -1489,6 +2036,10 @@ function gameCard(game,open) {
     b.classList.add('puppyGame');
     b.querySelector('.shelf').replaceChildren(...[5,9,4].map(dogArt));
     b.querySelector('small').append('2 a 6 jogadores · Cartas');
+  } else if(game.id==='lobo'){
+    b.classList.add('villageGame');
+    b.querySelector('.shelf').replaceChildren(Villa.art());
+    b.querySelector('small').append('8 a 18 jogadores · Dedução');
   } else b.querySelector('small').append(game.capacity+' jogadores · Primeiro a '+game.goal+' pontos');
   b.querySelector('.played').textContent=game.played??0;
   b.querySelector('.wins').textContent=game.wins??0;
@@ -1496,7 +2047,7 @@ function gameCard(game,open) {
   return b;
 }
 
-function participant(p,user,host,act,expanded) {
+function participant(p,user,host,act,expanded,village) {
   const row=document.createElement('li');
   row.className='player';
   const mine=p && p.username===user && 'avatar' in p;
@@ -1506,7 +2057,7 @@ function participant(p,user,host,act,expanded) {
     avatar.type='button';
     avatar.setAttribute('aria-label','Escolher seu personagem');
     avatar.classList.add('chooseAvatar');
-    avatar.onclick=pickAnimal;
+    avatar.onclick=village?Villa.pickFace:pickAnimal;
   } else avatar.setAttribute('aria-hidden','true');
   row.append(avatar);
   if (!p) {
@@ -1515,7 +2066,7 @@ function participant(p,user,host,act,expanded) {
     row.classList.add('empty');
     return row;
   }
-  if('avatar' in p) avatar.append(animalIcon(p.avatar));
+  if('avatar' in p) avatar.append(village?Villa.face(p.avatar):animalIcon(p.avatar));
   else avatar.textContent=p.name[0].toUpperCase();
   const who=document.createElement('span');
   who.className='who';
@@ -1573,13 +2124,18 @@ function setOpen(toggle,open) {
 
 function renderPlayers(room,user,act) {
   const {players,host,game}=room;
-  node('waiting').classList.toggle('pack',game.id==='caes');
+  node('waiting').classList.toggle('pack',['caes','lobo'].includes(game.id));
+  node('waiting').classList.toggle('villageWaiting',game.id==='lobo');
   const list=node('players');
   const expanded=list.querySelector('.playerToggle[aria-expanded="true"]')?.dataset.player;
   node('playerHint').hidden=host!==user || players.length<2;
   node('counter').textContent=players.length+' / '+game.capacity;
   node('closeRoom').hidden=host!==user;
-  list.replaceChildren(...Array.from({length:game.capacity},(_,i)=>participant(players[i],user,host,act,expanded)));
+  const village=game.id==='lobo';
+  const roster=village?[...players].sort((a,b)=>Number(b.username===user)-Number(a.username===user)):players;
+  const n=village?Math.min(players.length+1,game.capacity):game.capacity;
+  list.replaceChildren(...Array.from({length:n},(_,i)=>participant(roster[i],user,host,act,expanded,village)));
+  if(village && game.capacity>players.length+1) list.lastElementChild.lastChild.textContent=(game.capacity-players.length)+' vagas abertas';
 }
 
 // Lembrar o alvo evita aplicar uma confirmação antiga a uma nova partida ou pessoa.
@@ -1608,7 +2164,7 @@ function bindHostActions(getRoom,getUser,send) {
   node('cancel').onclick=()=>{
     const matchId=getRoom()?.match?.id;
     const valid=()=>host() && !!matchId && getRoom().match?.id===matchId &&
-      ['choose','reveal','paused','play','place','react','gift'].includes(getRoom().match.phase);
+      [...Villa.phases,'choose','reveal','paused','play','place','react','gift'].includes(getRoom().match.phase);
     ask('Encerrar partida?','Todos voltam ao lobby da sala '+getRoom().code+'. Esta partida não conta nas estatísticas.','Encerrar',
       ()=>send('cancel',{matchId}),valid);
   };
@@ -1650,7 +2206,7 @@ function stopClock() { clearInterval(ticker); }
 function renderClock(m,game,now) {
   stopClock();
   const paused=m.phase==='paused';
-  const length=paused?300000:m.phase==='gift'?game.giftMs:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
+  const length=paused?300000:game.id==='lobo'?(m.duration||1):m.phase==='gift'?game.giftMs:m.phase==='react'?game.responseMs:m.phase==='reveal'?game.revealMs:game.turnMs;
   const arrived=performance.now();
   const paint=()=>{
     const left=m.dueAt==null ? (m.waitLeft||0) : Math.max(0,m.dueAt-now-(performance.now()-arrived));
@@ -1658,7 +2214,7 @@ function renderClock(m,game,now) {
       node('replyLeft').style.width=Math.min(100,100*left/length)+'%';
       node('replyTime').textContent=(left/1000).toFixed(1).replace('.',',')+' s';
     }
-    node('timer').textContent=m.dueAt==null ? (paused?'Pausado':'Fim') : clockString(left);
+    node('timer').textContent=m.dueAt==null ? (paused?'Pausado':game.id==='lobo' && Villa.phases.includes(m.phase)?'Sem relógio':'Fim') : clockString(left);
     node('remaining').style.width=(Math.min(1,left/length)*100)+'%';
     node('remaining').classList.toggle('short',paused || (['choose','play','place','react','gift'].includes(m.phase) && left<5000));
     if (!left) stopClock();
@@ -1678,10 +2234,13 @@ function renderMatch(room,username) {
   node('activeCode').textContent='Sala '+room.code;
   node('cancel').hidden=!host || over;
   const dogs=room.game.id==='caes';
-  node('duel').hidden=dogs;
+  const village=room.game.id==='lobo';
+  node('vilaTable').hidden=!village;
+  node('arena').classList.toggle('village',village);
+  node('duel').hidden=dogs || village;
   node('arena').classList.toggle('dogs',dogs);
   node('dogTable').hidden=!dogs;
-  if(dogs) {
+  if(dogs || village) {
     node('moves').hidden=true;
     node('pauseTools').hidden=!(paused && host);
     node('wait').textContent=m.dueAt==null?'Retomar contagem':'Esperar sem limite';
@@ -1690,7 +2249,8 @@ function renderMatch(room,username) {
     node('waitingHost').hidden=host;
     node('saved').hidden=!finished;
     node('saved').textContent=m.record==='saved'?'Resultado salvo na sua conta.':m.record==='pending'?'O servidor vai tentar salvar de novo.':'Salvando resultado…';
-    paintDogs(room,username,clockString);
+    if(village) Villa.paint(room,username);
+    else paintDogs(room,username,clockString);
     renderClock(m,room.game,room.now);
     return;
   }
@@ -1744,11 +2304,12 @@ function renderMatch(room,username) {
 
 
 
-import { API_ORIGIN } from './config.js?v=060';
+
+import { API_ORIGIN } from './config.js?v=070';
 
 
 const $ = id => document.getElementById(id);
-const pageVersion='060';
+const pageVersion='070';
 const apiOrigin = location.hostname.endsWith('.github.io') ? API_ORIGIN : location.origin;
 const key = 'hub-de-jogos.v1:' + location.pathname;
 const remember = (name, value) => {
@@ -1765,6 +2326,7 @@ let active = null, ws = null, current = null, retryTimer, connectionTimer, ready
 let generation = 0, retrySince = 0, attempt = 0, sessionTimer, syncTimer;
 let pendingInvite = readInvitation(), pendingPick = null;
 let actionLocked=false,connected=false,saveSeen='';
+Villa.bind(()=>current,()=>user?.username,send);
 bindDogs(()=>current,()=>user?.username,send);
 const playerAction=bindHostActions(()=>current,()=>user?.username,send);
 const views = { auth:'Entrar', hub:'Início', join:'Entrar em uma sala', lobby:'Sala' };
@@ -1793,6 +2355,7 @@ function toast(text) {
 }
 
 function show(view) {
+  Villa.reset();
   closeDogUI(true);
   message();
   if ($('confirmBox').open) $('confirmBox').close();
@@ -1839,7 +2402,7 @@ function signOut(text = '') {
 }
 
 async function api(path, body) {
-  if(body && (path==='rooms' || path.startsWith('rooms/'))) body={...body,tableVersion:6};
+  if(body && (path==='rooms' || path.startsWith('rooms/'))) body={...body,tableVersion:7};
   let response;
   try {
     response = await fetch(apiOrigin + '/api/' + path, {
@@ -1895,13 +2458,14 @@ function setupAccount(data) {
 
 function gameButton(game) {
   return gameCard(game,button=>{
-    const create=capacity=>action(async()=>{
-      begin(await api('rooms',{gameId:game.id,capacity}),game);
+    const create=(capacity,timed=false)=>action(async()=>{
+      begin(await api('rooms',{gameId:game.id,capacity,timed}),game);
     },button,'Criando…');
     if(game.id==='caes' && !supportsDogTable(game)) {
-      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível.');
+      return message('O servidor de Cachorrinhos ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.7.0 ou compatível.');
     }
-    if(game.id==='caes') dogSetup(game,create);
+    if(game.id==='lobo') Villa.setup(game,create);
+    else if(game.id==='caes') dogSetup(game,create);
     else create(game.capacity);
   });
 }
@@ -1994,7 +2558,7 @@ function resetConnection() {
 function online(flag) {
   connected=flag;
   if (!flag) {
-    closeDogUI();
+    closeDogUI();Villa.close();
     if ($('confirmBox').open) $('confirmBox').close();
     for(const b of $('lobby').querySelectorAll('button')) {
       if (!['leave','copyLink','copyCode','shareInvite'].includes(b.id)) b.disabled=true;
@@ -2106,7 +2670,7 @@ function connect(ticket) {
 }
 
 function isPlaying(){
-  return ['choose','reveal','paused','play','place','react','gift'].includes(current?.match?.phase);
+  return [...Villa.phases,'choose','reveal','paused','play','place','react','gift'].includes(current?.match?.phase);
 }
 // Uma sala antiga precisa de outro protocolo. Se faltar a mão privada, peça
 // a visão da própria conta de novo, uma vez por ação, sem reenviar a jogada.
@@ -2120,7 +2684,7 @@ function showTableIssue(problem){
   $('tableIssue').hidden=false;
   $('issueHeading').textContent=old?'Servidor de cartas incompatível':'Não foi possível exibir a sua mão';
   $('issueDetail').textContent=old?
-    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.6.0 ou compatível e entre de novo.':
+    'O servidor ainda usa as regras antigas. Atualize o Worker do Hub para a versão 0.7.0 ou compatível e entre de novo.':
     'Sala '+current.code+' · Sua vaga continua reservada. Sincronize para receber suas cartas de novo. O relógio da partida continua correndo.';
   $('syncHand').hidden=old;
   $('syncHand').disabled=!connected;
@@ -2175,7 +2739,8 @@ function renderLobby(){
     return;
   }
   stopClock();
-  if(changedScreen) closeDogUI();
+  if(changedScreen) {closeDogUI();Villa.reset();}
+  Villa.lobby(current,user.username);
   renderPlayers(current,user.username,playerAction);
   $('roomStatus').classList.toggle('ok',current.canStart);
   $('roomStatus').textContent=players.length<game.capacity ? 'Convide mais '+(game.capacity-players.length)+(game.capacity-players.length===1?' pessoa.':' pessoas.') :
@@ -2444,6 +3009,28 @@ start();
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1.5A5.5 5.5 0 0 1 10 14h4a5.5 5.5 0 0 1 5.5 5.5V21"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 15v2"/></symbol>
+    <symbol id="hamlet" viewBox="0 0 240 145">
+      <defs>
+        <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#312456"/><stop offset="1" stop-color="#bc80b8"/></linearGradient>
+        <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffbd4"/><stop offset="1" stop-color="#ffc271"/></linearGradient>
+        <path id="pine" d="M0 0l-7 16 4-2-9 16 8-2-12 17h32L4 28l8 2-9-16 4 2Z"/>
+        <g id="cabin"><path fill="#533263" d="M-20 0v-26L0-44l20 18V0Z"/><path fill="#261c48" d="M-26-23 0-49l26 26-5 2L0-40l-21 19Z"/>
+          <path fill="#ffce78" d="M-14-19h7v8h-7zm21 0h7v8H7zm-10-9h6v6h-6z"/><path fill="#28163e" d="M-4 0v-11a4 4 0 0 1 8 0V0Z"/></g>
+      </defs>
+      <ellipse cx="120" cy="73" rx="111" ry="69" fill="url(#dusk)"/>
+      <circle cx="135" cy="58" r="52" fill="#ffdaad" opacity=".12"/>
+      <circle cx="135" cy="58" r="43" fill="url(#gold)"/>
+      <path fill="#fff4ce" d="m58 32 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm136 6 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm-112-22 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+      <path fill="#583e81" d="m10 85 45-29 23 19 12-7 35 19 45-19 10 8 22-13 29 21-35 29H36Z"/>
+      <path fill="#141738" d="M10 84Q51 88 94 103l97-18h40c-12 70-208 78-221-1Z"/>
+      <g fill="#21204c"><use href="#pine" transform="translate(49 46) scale(1.45)"/><use href="#pine" transform="translate(25 63)"/><use href="#pine" transform="translate(196 38) scale(1.65)"/><use href="#pine" transform="translate(220 65)"/></g>
+      <path fill="#382859" d="M91 109V66l15-33 15 33v43Z"/><path fill="#151739" d="m85 68 21-48 21 48Z"/><circle cx="106" cy="78" r="6" fill="#ffda80"/>
+      <use href="#cabin" transform="translate(71 110) scale(.84)"/><use href="#cabin" transform="translate(171 109) scale(.91)"/>
+      <use href="#cabin" transform="translate(127 123) scale(1.24)"/>
+      <path fill="#171c3c" d="M35 107q43-3 85 14 29-11 80-15-69 70-165 1Z"/>
+      <path fill="#9587d1" d="M119 120h9l-13 7 21 6-8 8h-19l10-7-15-7Z"/>
+      <g fill="#10162f"><use href="#pine" transform="translate(83 85) scale(.95)"/><use href="#pine" transform="translate(161 79) scale(1.1)"/></g>
+    </symbol>
     <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="hide" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5.5A10.2 10.2 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.5 4.5M15.5 18.3A10.3 10.3 0 0 1 12 19C5.5 19 2 12 2 12a17 17 0 0 1 3.5-4.5M10 10a3 3 0 0 0 4 4"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></symbol>
@@ -2529,6 +3116,7 @@ start();
               <button id="copyLink" aria-label="Copiar link" class="secondary small"><svg aria-hidden="true"><use href="#link"/></svg><span>Copiar link</span></button>
             </div>
           </div>
+          <div id="vilaLobby" hidden></div>
           <div class="row"><h3>Jogadores</h3><span id="playerHint" hidden>Toque no nome</span><span id="counter"></span></div>
           <ul id="players" aria-live="polite"></ul>
           <p class="roomStatus" id="roomStatus" role="status"></p>
@@ -2550,6 +3138,7 @@ start();
             </div>
           </div>
           <div id="roundMessage" role="status"><h3 id="headline"></h3><p id="hint"></p></div>
+          <section id="vilaTable" hidden aria-label="Vila"></section>
           <section id="dogTable" hidden aria-label="Mesa de cartas">
             <div id="dogBoard">
               <div id="dogSeats"></div>
@@ -2612,12 +3201,16 @@ start();
         <!-- fim da arena -->
       </section>
       <p id="message" role="alert" hidden></p>
-      <div class="build" id="buildId" aria-label="Versão da página">Hub v0.6.0</div>
+      <div class="build" id="buildId" aria-label="Versão da página">Hub v0.7.0</div>
       <noscript>Ative o JavaScript para entrar no Hub de Jogos.</noscript>
     </article>
   </main>
   <aside id="cardTip" role="tooltip" hidden></aside>
   <div id="dogAlert" role="status" aria-live="assertive" aria-atomic="true" hidden></div>
+  <dialog id="vilaDialog" aria-labelledby="vilaTitle">
+    <div class="dogRow"><h2 id="vilaTitle"></h2><button type="button" id="vilaClose" class="x" aria-label="Fechar">×</button></div>
+    <div id="vilaBody"></div>
+  </dialog>
   <dialog id="seatOrder" class="dogDialog" aria-labelledby="orderTitle">
     <div class="dogRow"><h2 id="orderTitle">Ordem da mesa</h2><button class="x" aria-label="Fechar">×</button></div>
     <div id="orderList"></div>
@@ -2640,7 +3233,7 @@ start();
   <dialog id="dogGuide" class="dogDialog" aria-labelledby="guideTitle">
     <div class="dogRow"><h2 id="guideTitle">Como jogar</h2><button class="x" aria-label="Fechar">×</button></div>
     <div id="guideBody">
-      <p><b>Seja o último na disputa.</b> Você começa com sete cartas, incluindo um Desarme. Toque em um avatar para ver a ordem dos jogadores.</p>
+      <p><b>Seja o último na disputa.</b> Você começa com oito cartas, incluindo um Desarme. Toque em um avatar para ver a ordem dos jogadores.</p>
       <p><b>Sua vez dura 1 minuto.</b> Use quantas cartas quiser, uma após a outra. Normalmente, compre uma carta para terminar ou use Pular turno. Ao zerar o relógio, você compra uma carta automaticamente.</p>
       <p><b>Junte os cinco sabores.</b> X-doguinho, Rosquinha, Taco-pug, Pizza e Sorvetinho formam um conjunto. O servidor descarta um de cada e cria um Desarme extra na sua mão. Dá para repetir. Dois iguais também podem ser usados para roubar uma carta aleatória.</p>
       <p><b>Ataques se somam.</b> Você passa a vez e envia duas compras à próxima pessoa, além das compras de Ataque que ainda devia. Pular turno tira só uma. A cada compra pendente você tem um minuto e pode usar cartas. Dois Ataques e um Pular deixam três compras.</p>
